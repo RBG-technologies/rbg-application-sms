@@ -45,6 +45,8 @@ import { Student, StudentStatus, UpdateStudentPayload } from '../../types/studen
 import { AttendanceRecordDto, AttendanceSummaryDto } from '../../types/attendance';
 import { studentExamApi } from '../../api/studentExamApi';
 import { Student360ExamPerformance } from '../../types/exam';
+import { feeApi } from '../../api/feeApi';
+import { StudentFeeProfile } from '../../types/fee';
 import { useAuth } from '../../context/AuthContext';
 
 export const StudentDetailsPage: React.FC = () => {
@@ -104,6 +106,7 @@ export const StudentDetailsPage: React.FC = () => {
       // Fetch Attendance Data
       loadAttendance(data.id);
       loadExamPerformance(data.id);
+      loadFees(data.id);
     } catch (err: any) {
       setAlertMsg({ type: 'error', message: err.response?.data?.message || 'Failed to load student profile' });
     } finally {
@@ -112,6 +115,20 @@ export const StudentDetailsPage: React.FC = () => {
   }, [id]);
 
   const [examPerformance, setExamPerformance] = useState<Student360ExamPerformance | null>(null);
+  const [feeProfile, setFeeProfile] = useState<StudentFeeProfile | null>(null);
+  const [feeLoading, setFeeLoading] = useState(false);
+
+  const loadFees = async (studentId: number) => {
+    try {
+      setFeeLoading(true);
+      const data = await feeApi.getStudentFees(studentId);
+      setFeeProfile(data);
+    } catch (err) {
+      console.error('Failed to load student fee profile', err);
+    } finally {
+      setFeeLoading(false);
+    }
+  };
 
   const loadExamPerformance = async (studentId: number) => {
     try {
@@ -328,6 +345,7 @@ export const StudentDetailsPage: React.FC = () => {
           <Tab label="Batch & Course" />
           <Tab label="Attendance History" />
           <Tab label="Examinations" />
+          <Tab label="Fees & Payments" />
         </Tabs>
       </Paper>
 
@@ -456,13 +474,26 @@ export const StudentDetailsPage: React.FC = () => {
                   </Paper>
                 </Grid>
                 <Grid item xs={12} sm={6} md={2.4}>
-                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+                  <Paper
+                    variant="outlined"
+                    sx={{
+                      p: 2,
+                      textAlign: 'center',
+                      bgcolor: '#f8fafc',
+                      cursor: 'pointer',
+                      '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' },
+                    }}
+                    onClick={() => setTabValue(6)}
+                  >
                     <PaymentsIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
                     <Typography variant="caption" display="block" color="text.secondary">
                       Tuition & Fees
                     </Typography>
-                    <Typography variant="subtitle2" color="text.secondary">
-                      Phase 8 Module
+                    <Typography variant="subtitle2" fontWeight={800} color={feeProfile && feeProfile.totalBalance > 0 ? '#d97706' : '#16a34a'}>
+                      {feeProfile ? `₹${feeProfile.totalPaid.toLocaleString('en-IN')}` : '₹0'}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {feeProfile ? (feeProfile.totalBalance > 0 ? `₹${feeProfile.totalBalance.toLocaleString('en-IN')} pending` : 'Paid in Full') : 'No Fees'}
                     </Typography>
                   </Paper>
                 </Grid>
@@ -931,6 +962,182 @@ export const StudentDetailsPage: React.FC = () => {
               )}
             </CardContent>
           </Card>
+        </Stack>
+      )}
+
+      {/* Tab 7: Fees & Payments */}
+      {tabValue === 6 && (
+        <Stack spacing={3}>
+          {feeLoading ? (
+            <Box sx={{ textAlign: 'center', py: 6 }}>
+              <CircularProgress />
+            </Box>
+          ) : !feeProfile ? (
+            <Alert severity="info">No fee records found for this student.</Alert>
+          ) : (
+            <>
+              {/* Financial Banner Cards */}
+              <Grid container spacing={2.5}>
+                <Grid item xs={12} sm={6} md={3}>
+                  <Card sx={{ borderRadius: 2.5, borderLeft: '4px solid #2563eb' }}>
+                    <CardContent sx={{ py: 2 }}>
+                      <Typography variant="caption" color="text.secondary" fontWeight={700}>
+                        TOTAL PAYABLE
+                      </Typography>
+                      <Typography variant="h5" fontWeight={800} color="#1e293b" sx={{ mt: 0.5 }}>
+                        ₹{feeProfile.totalFees.toLocaleString('en-IN')}
+                      </Typography>
+                    </CardContent>
+                  </Card>
+                </Grid>
+
+                <Grid item xs={12} sm={6} md={3}>
+                  <Card sx={{ borderRadius: 2.5, borderLeft: '4px solid #16a34a' }}>
+                    <CardContent sx={{ py: 2 }}>
+                      <Typography variant="caption" color="text.secondary" fontWeight={700}>
+                        TOTAL PAID
+                      </Typography>
+                      <Typography variant="h5" fontWeight={800} color="#16a34a" sx={{ mt: 0.5 }}>
+                        ₹{feeProfile.totalPaid.toLocaleString('en-IN')}
+                      </Typography>
+                    </CardContent>
+                  </Card>
+                </Grid>
+
+                <Grid item xs={12} sm={6} md={3}>
+                  <Card sx={{ borderRadius: 2.5, borderLeft: `4px solid ${feeProfile.totalBalance > 0 ? '#d97706' : '#16a34a'}` }}>
+                    <CardContent sx={{ py: 2 }}>
+                      <Typography variant="caption" color="text.secondary" fontWeight={700}>
+                        OUTSTANDING BALANCE
+                      </Typography>
+                      <Typography variant="h5" fontWeight={800} color={feeProfile.totalBalance > 0 ? '#d97706' : '#16a34a'} sx={{ mt: 0.5 }}>
+                        ₹{feeProfile.totalBalance.toLocaleString('en-IN')}
+                      </Typography>
+                    </CardContent>
+                  </Card>
+                </Grid>
+
+                <Grid item xs={12} sm={6} md={3}>
+                  <Card sx={{ borderRadius: 2.5, borderLeft: '4px solid #64748b' }}>
+                    <CardContent sx={{ py: 2 }}>
+                      <Typography variant="caption" color="text.secondary" fontWeight={700}>
+                        OVERALL STATUS
+                      </Typography>
+                      <Box sx={{ mt: 1 }}>
+                        <Chip
+                          label={feeProfile.overallStatus}
+                          color={
+                            feeProfile.overallStatus === 'PAID'
+                              ? 'success'
+                              : feeProfile.overallStatus === 'PARTIALLY_PAID'
+                              ? 'info'
+                              : feeProfile.overallStatus === 'OVERDUE'
+                              ? 'error'
+                              : 'warning'
+                          }
+                          sx={{ fontWeight: 800 }}
+                        />
+                      </Box>
+                    </CardContent>
+                  </Card>
+                </Grid>
+              </Grid>
+
+              {/* Fee Accounts Table */}
+              <Card sx={{ borderRadius: 3 }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                    <Typography variant="h6" fontWeight={700} color="#0f172a">
+                      Fee Accounts ({feeProfile.fees.length})
+                    </Typography>
+                    {hasPermission('FEE_CREATE') && (
+                      <Button
+                        variant="contained"
+                        size="small"
+                        onClick={() => navigate('/fees/create')}
+                        sx={{ bgcolor: '#1e40af', textTransform: 'none' }}
+                      >
+                        Add New Fee
+                      </Button>
+                    )}
+                  </Stack>
+
+                  <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+                    <Table size="small">
+                      <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                        <TableRow>
+                          <TableCell sx={{ fontWeight: 700 }}>Fee Type</TableCell>
+                          <TableCell sx={{ fontWeight: 700 }}>Description</TableCell>
+                          <TableCell align="right" sx={{ fontWeight: 700 }}>Final Fee</TableCell>
+                          <TableCell align="right" sx={{ fontWeight: 700 }}>Paid</TableCell>
+                          <TableCell align="right" sx={{ fontWeight: 700 }}>Balance</TableCell>
+                          <TableCell sx={{ fontWeight: 700 }}>Due Date</TableCell>
+                          <TableCell align="center" sx={{ fontWeight: 700 }}>Status</TableCell>
+                          <TableCell align="center" sx={{ fontWeight: 700 }}>Action</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {feeProfile.fees.map((f) => (
+                          <TableRow key={f.id} hover>
+                            <TableCell>
+                              <Chip
+                                label={
+                                  f.feeType === 'COURSE_FEE'
+                                    ? 'Main Course'
+                                    : f.feeType === 'JOB_GUARANTEE_FEE'
+                                    ? 'Job Guarantee'
+                                    : 'Other'
+                                }
+                                size="small"
+                                sx={{
+                                  fontWeight: 600,
+                                  bgcolor: f.feeType === 'COURSE_FEE' ? '#e0e7ff' : f.feeType === 'JOB_GUARANTEE_FEE' ? '#dcfce7' : '#f1f5f9',
+                                  color: f.feeType === 'COURSE_FEE' ? '#3730a3' : f.feeType === 'JOB_GUARANTEE_FEE' ? '#166534' : '#475569',
+                                }}
+                              />
+                            </TableCell>
+                            <TableCell>{f.description || '—'}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 600 }}>₹{f.finalAmount.toLocaleString('en-IN')}</TableCell>
+                            <TableCell align="right" sx={{ color: '#16a34a', fontWeight: 600 }}>₹{f.paidAmount.toLocaleString('en-IN')}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 700, color: f.balanceAmount > 0 ? '#d97706' : '#16a34a' }}>
+                              ₹{f.balanceAmount.toLocaleString('en-IN')}
+                            </TableCell>
+                            <TableCell>{f.dueDate || '—'}</TableCell>
+                            <TableCell align="center">
+                              <Chip
+                                label={f.status}
+                                size="small"
+                                color={
+                                  f.status === 'PAID'
+                                    ? 'success'
+                                    : f.status === 'PARTIALLY_PAID'
+                                    ? 'info'
+                                    : f.status === 'OVERDUE'
+                                    ? 'error'
+                                    : 'warning'
+                                }
+                                sx={{ fontWeight: 700 }}
+                              />
+                            </TableCell>
+                            <TableCell align="center">
+                              <Button
+                                size="small"
+                                variant="outlined"
+                                onClick={() => navigate(`/fees/${f.id}`)}
+                                sx={{ textTransform: 'none', py: 0.2 }}
+                              >
+                                Details & Pay
+                              </Button>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </CardContent>
+              </Card>
+            </>
+          )}
         </Stack>
       )}
 

@@ -27,6 +27,13 @@ import { EvaluateAttemptPage } from './pages/exams/EvaluateAttemptPage';
 import { MyExamsPage } from './pages/myExams/MyExamsPage';
 import { TakeExamPage } from './pages/myExams/TakeExamPage';
 import { MyResultsPage } from './pages/myResults/MyResultsPage';
+import { FeeListPage } from './pages/fees/FeeListPage';
+import { CreateFeePage } from './pages/fees/CreateFeePage';
+import { BatchFeeAssignPage } from './pages/fees/BatchFeeAssignPage';
+import { FeeDetailsPage } from './pages/fees/FeeDetailsPage';
+import { PaymentListPage } from './pages/fees/PaymentListPage';
+import { PaymentReceiptPage } from './pages/fees/PaymentReceiptPage';
+import { StudentFeesSelfPage } from './pages/fees/StudentFeesSelfPage';
 
 const theme = createTheme({
   palette: {
@@ -288,11 +295,60 @@ export const App: React.FC = () => {
                   </ProtectedRoute>
                 }
               />
+              {/* Fees & Payments Management (Phase 8) */}
               <Route
                 path="/fees"
                 element={
                   <ProtectedRoute requiredPermission="FEE_VIEW">
-                    <PlaceholderPage title="Fees & Payments" phase="Phase 8" />
+                    <FeeListPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/fees/create"
+                element={
+                  <ProtectedRoute requiredPermission="FEE_CREATE">
+                    <CreateFeePage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/fees/batch-assign"
+                element={
+                  <ProtectedRoute requiredPermission="FEE_CREATE">
+                    <BatchFeeAssignPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/fees/:id"
+                element={
+                  <ProtectedRoute requiredPermission="FEE_VIEW">
+                    <FeeDetailsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/payments"
+                element={
+                  <ProtectedRoute requiredPermission="PAYMENT_VIEW">
+                    <PaymentListPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/payments/:id/receipt"
+                element={
+                  <ProtectedRoute>
+                    <PaymentReceiptPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-fees"
+                element={
+                  <ProtectedRoute requiredPermission="STUDENT_FEE_VIEW">
+                    <StudentFeesSelfPage />
                   </ProtectedRoute>
                 }
               />

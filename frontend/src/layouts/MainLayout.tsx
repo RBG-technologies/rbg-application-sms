@@ -42,6 +42,8 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import QuizIcon from '@mui/icons-material/Quiz';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -95,6 +97,8 @@ export const MainLayout: React.FC = () => {
     { text: 'Coding Tests', icon: <CodeIcon />, path: '/coding', permission: 'CODING_VIEW' },
     { text: 'Assignments', icon: <AssignmentIcon />, path: '/assignments', permission: 'ASSIGNMENT_VIEW' },
     { text: 'Fees', icon: <PaymentsIcon />, path: '/fees', permission: 'FEE_VIEW' },
+    { text: 'Payments', icon: <ReceiptLongIcon />, path: '/payments', permission: 'PAYMENT_VIEW' },
+    { text: 'My Fees', icon: <AccountBalanceWalletIcon />, path: '/my-fees', permission: 'STUDENT_FEE_VIEW' },
     { text: 'Companies', icon: <BusinessIcon />, path: '/companies', permission: 'COMPANY_VIEW' },
     { text: 'Interviews', icon: <MenuBookIcon />, path: '/interviews', permission: 'INTERVIEW_VIEW' },
     { text: 'Placement', icon: <WorkOutlineIcon />, path: '/placement', permission: 'PLACEMENT_VIEW' },
@@ -200,6 +204,9 @@ export const MainLayout: React.FC = () => {
           color: '#1e293b',
           boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)',
           borderBottom: '1px solid #e2e8f0',
+          '@media print': {
+            display: 'none !important',
+          },
         }}
       >
         <Toolbar sx={{ justifyContent: 'space-between' }}>
@@ -253,7 +260,16 @@ export const MainLayout: React.FC = () => {
       </AppBar>
 
       {/* Navigation Drawers */}
-      <Box component="nav" sx={{ width: { md: DRAWER_WIDTH }, flexShrink: { md: 0 } }}>
+      <Box
+        component="nav"
+        sx={{
+          width: { md: DRAWER_WIDTH },
+          flexShrink: { md: 0 },
+          '@media print': {
+            display: 'none !important',
+          },
+        }}
+      >
         {/* Mobile Drawer */}
         <Drawer
           variant="temporary"
@@ -289,6 +305,11 @@ export const MainLayout: React.FC = () => {
           p: 3,
           width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
           mt: '64px',
+          '@media print': {
+            p: 0,
+            m: '0 !important',
+            width: '100% !important',
+          },
         }}
       >
         <Outlet />

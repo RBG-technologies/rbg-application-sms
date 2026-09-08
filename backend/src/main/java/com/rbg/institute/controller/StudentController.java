@@ -17,6 +17,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import com.rbg.institute.dto.fee.StudentFeeProfileDto;
+import com.rbg.institute.service.FeeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -29,6 +31,7 @@ public class StudentController {
 
     private final StudentService studentService;
     private final ExamEvaluationService examEvaluationService;
+    private final FeeService feeService;
 
     @GetMapping
     @PreAuthorize("hasAuthority('STUDENT_VIEW')")
@@ -111,5 +114,14 @@ public class StudentController {
     ) {
         Student360ExamPerformanceDto performance = examEvaluationService.getStudent360ExamPerformance(id);
         return ResponseEntity.ok(ApiResponse.success(performance));
+    }
+
+    @GetMapping("/{id}/fees")
+    @PreAuthorize("hasAuthority('STUDENT_VIEW') or hasAuthority('FEE_VIEW')")
+    public ResponseEntity<ApiResponse<StudentFeeProfileDto>> getStudentFeeProfile(
+            @PathVariable Long id
+    ) {
+        StudentFeeProfileDto profile = feeService.getStudentFeeProfile(id);
+        return ResponseEntity.ok(ApiResponse.success(profile));
     }
 }
