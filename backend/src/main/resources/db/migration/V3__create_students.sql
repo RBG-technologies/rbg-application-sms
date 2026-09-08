@@ -1,0 +1,31 @@
+-- V3: Create Students
+
+CREATE TABLE IF NOT EXISTS `students` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `student_code` VARCHAR(30) NOT NULL UNIQUE,
+    `full_name` VARCHAR(100) NOT NULL,
+    `phone` VARCHAR(20) NOT NULL,
+    `email` VARCHAR(120) NOT NULL,
+    `date_of_birth` DATE NULL,
+    `gender` VARCHAR(20) NOT NULL,
+    `address` TEXT NULL,
+    `emergency_contact` VARCHAR(20) NULL,
+    `qualification` VARCHAR(100) NULL,
+    `stream` VARCHAR(100) NULL,
+    `passed_out_year` INT NULL,
+    `college_name` VARCHAR(200) NULL,
+    `experience_type` VARCHAR(30) NOT NULL DEFAULT 'FRESHER',
+    `job_guarantee` BOOLEAN NOT NULL DEFAULT FALSE,
+    `batch_id` BIGINT NOT NULL,
+    `status` VARCHAR(30) NOT NULL DEFAULT 'ACTIVE',
+    `photo_path` VARCHAR(255) NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `created_by` BIGINT NULL,
+    `updated_by` BIGINT NULL,
+    CONSTRAINT `fk_students_batch` FOREIGN KEY (`batch_id`) REFERENCES `batches` (`id`) ON DELETE RESTRICT,
+    INDEX `idx_students_student_code` (`student_code`),
+    INDEX `idx_students_phone` (`phone`),
+    INDEX `idx_students_email` (`email`),
+    INDEX `idx_students_batch_id` (`batch_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
