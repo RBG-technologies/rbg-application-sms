@@ -73,4 +73,8 @@ public class Student extends BaseEntity {
 
     @Column(name = "photo_path", length = 255)
     private String photoPath;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 }

@@ -39,6 +39,9 @@ import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import QuizIcon from '@mui/icons-material/Quiz';
+import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -85,7 +88,10 @@ export const MainLayout: React.FC = () => {
     { text: 'Courses', icon: <SchoolIcon />, path: '/courses', permission: 'COURSE_VIEW' },
     { text: 'Batches', icon: <ClassIcon />, path: '/batches', permission: 'BATCH_VIEW' },
     { text: 'Attendance', icon: <EventAvailableIcon />, path: '/attendance', permission: 'ATTENDANCE_VIEW' },
+    { text: 'Question Bank', icon: <QuizIcon />, path: '/question-bank', permission: 'QUESTION_VIEW' },
     { text: 'Exams', icon: <AssessmentIcon />, path: '/exams', permission: 'EXAM_VIEW' },
+    { text: 'My Exams', icon: <PlayCircleOutlineIcon />, path: '/my-exams', permission: 'STUDENT_EXAM_TAKE' },
+    { text: 'My Results', icon: <EmojiEventsIcon />, path: '/my-results', permission: 'STUDENT_EXAM_TAKE' },
     { text: 'Coding Tests', icon: <CodeIcon />, path: '/coding', permission: 'CODING_VIEW' },
     { text: 'Assignments', icon: <AssignmentIcon />, path: '/assignments', permission: 'ASSIGNMENT_VIEW' },
     { text: 'Fees', icon: <PaymentsIcon />, path: '/fees', permission: 'FEE_VIEW' },

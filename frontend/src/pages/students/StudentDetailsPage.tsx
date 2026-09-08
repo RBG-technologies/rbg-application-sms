@@ -43,6 +43,8 @@ import { studentApi } from '../../api/studentApi';
 import { attendanceApi } from '../../api/attendanceApi';
 import { Student, StudentStatus, UpdateStudentPayload } from '../../types/student';
 import { AttendanceRecordDto, AttendanceSummaryDto } from '../../types/attendance';
+import { studentExamApi } from '../../api/studentExamApi';
+import { Student360ExamPerformance } from '../../types/exam';
 import { useAuth } from '../../context/AuthContext';
 
 export const StudentDetailsPage: React.FC = () => {
@@ -101,12 +103,24 @@ export const StudentDetailsPage: React.FC = () => {
 
       // Fetch Attendance Data
       loadAttendance(data.id);
+      loadExamPerformance(data.id);
     } catch (err: any) {
       setAlertMsg({ type: 'error', message: err.response?.data?.message || 'Failed to load student profile' });
     } finally {
       setLoading(false);
     }
   }, [id]);
+
+  const [examPerformance, setExamPerformance] = useState<Student360ExamPerformance | null>(null);
+
+  const loadExamPerformance = async (studentId: number) => {
+    try {
+      const data = await studentExamApi.getStudent360ExamPerformance(studentId);
+      setExamPerformance(data);
+    } catch (err) {
+      console.error('Failed to load student exam performance', err);
+    }
+  };
 
   const loadAttendance = async (studentId: number) => {
     try {
@@ -313,6 +327,7 @@ export const StudentDetailsPage: React.FC = () => {
           <Tab label="Education & Career" />
           <Tab label="Batch & Course" />
           <Tab label="Attendance History" />
+          <Tab label="Examinations" />
         </Tabs>
       </Paper>
 
@@ -406,13 +421,26 @@ export const StudentDetailsPage: React.FC = () => {
                   </Paper>
                 </Grid>
                 <Grid item xs={12} sm={6} md={2.4}>
-                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+                  <Paper
+                    variant="outlined"
+                    sx={{
+                      p: 2,
+                      textAlign: 'center',
+                      bgcolor: '#f8fafc',
+                      cursor: 'pointer',
+                      '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' },
+                    }}
+                    onClick={() => setTabValue(5)}
+                  >
                     <AssessmentIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
                     <Typography variant="caption" display="block" color="text.secondary">
                       Examinations
                     </Typography>
-                    <Typography variant="subtitle2" color="text.secondary">
-                      Phase 6 Module
+                    <Typography variant="subtitle2" fontWeight={800} color="#1e40af">
+                      {examPerformance ? `${examPerformance.averagePercentage}% Avg` : 'Active'}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {examPerformance ? `${examPerformance.passedExams} passed / ${examPerformance.totalExams}` : 'Click to view'}
                     </Typography>
                   </Paper>
                 </Grid>
@@ -779,6 +807,128 @@ export const StudentDetailsPage: React.FC = () => {
                   </TableBody>
                 </Table>
               </TableContainer>
+            </CardContent>
+          </Card>
+        </Stack>
+      )}
+
+      {/* Tab 6: Examination Performance (Phase 7 Engine) */}
+      {tabValue === 5 && (
+        <Stack spacing={3}>
+          {/* Metrics summary banner */}
+          <Grid container spacing={2.5}>
+            <Grid item xs={12} sm={6} md={3}>
+              <Card sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ textAlign: 'center', py: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary">
+                    AVERAGE SCORE
+                  </Typography>
+                  <Typography variant="h5" fontWeight={800} color="#1e40af">
+                    {examPerformance ? `${examPerformance.averagePercentage}%` : '0%'}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Card sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ textAlign: 'center', py: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary">
+                    EXAMS ATTEMPTED
+                  </Typography>
+                  <Typography variant="h5" fontWeight={800} color="#0f172a">
+                    {examPerformance ? examPerformance.totalExams : 0}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Card sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ textAlign: 'center', py: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary">
+                    PASSED EXAMS
+                  </Typography>
+                  <Typography variant="h5" fontWeight={800} color="#15803d">
+                    {examPerformance ? examPerformance.passedExams : 0}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Card sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ textAlign: 'center', py: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary">
+                    FAILED EXAMS
+                  </Typography>
+                  <Typography variant="h5" fontWeight={800} color="#dc2626">
+                    {examPerformance ? examPerformance.failedExams : 0}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          </Grid>
+
+          {/* Exam Attempts Performance Table */}
+          <Card sx={{ borderRadius: 3 }}>
+            <CardContent sx={{ p: 3 }}>
+              <Typography variant="h6" fontWeight={700} color="#0f172a" mb={2}>
+                Examination Performance Record
+              </Typography>
+
+              {!examPerformance || examPerformance.records.length === 0 ? (
+                <Paper variant="outlined" sx={{ p: 4, textAlign: 'center', borderRadius: 2 }}>
+                  <Typography variant="body2" color="text.secondary">
+                    No online exam records found for this student yet.
+                  </Typography>
+                </Paper>
+              ) : (
+                <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
+                  <Table>
+                    <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                      <TableRow>
+                        <TableCell sx={{ fontWeight: 700 }}>Exam</TableCell>
+                        <TableCell sx={{ fontWeight: 700 }}>Subject</TableCell>
+                        <TableCell sx={{ fontWeight: 700 }}>Date</TableCell>
+                        <TableCell sx={{ fontWeight: 700 }} align="center">
+                          Marks
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 700 }} align="center">
+                          %
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 700 }} align="center">
+                          Result
+                        </TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {examPerformance.records.map((rec, i) => (
+                        <TableRow key={i} hover>
+                          <TableCell sx={{ fontWeight: 600, color: '#0f172a' }}>{rec.examName}</TableCell>
+                          <TableCell>{rec.subject || '-'}</TableCell>
+                          <TableCell>{rec.examDate}</TableCell>
+                          <TableCell align="center">
+                            {rec.marksObtained != null ? `${rec.marksObtained} / ${rec.maxMarks}` : '--'}
+                          </TableCell>
+                          <TableCell align="center">
+                            {rec.percentage != null ? `${rec.percentage}%` : '--'}
+                          </TableCell>
+                          <TableCell align="center">
+                            {rec.isPublished ? (
+                              <Chip
+                                label={rec.result}
+                                size="small"
+                                color={rec.result === 'PASS' ? 'success' : rec.result === 'FAIL' ? 'error' : 'warning'}
+                                sx={{ fontWeight: 700 }}
+                              />
+                            ) : (
+                              <Chip label="Under Evaluation" size="small" color="warning" sx={{ fontWeight: 600 }} />
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              )}
             </CardContent>
           </Card>
         </Stack>

@@ -7,6 +7,8 @@ import com.rbg.institute.dto.student.StudentStatusUpdateRequest;
 import com.rbg.institute.dto.student.UpdateStudentRequest;
 import com.rbg.institute.enums.StudentStatus;
 import com.rbg.institute.security.CustomUserDetails;
+import com.rbg.institute.dto.onlineexam.Student360ExamPerformanceDto;
+import com.rbg.institute.service.ExamEvaluationService;
 import com.rbg.institute.service.StudentService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -26,6 +28,7 @@ import org.springframework.web.bind.annotation.*;
 public class StudentController {
 
     private final StudentService studentService;
+    private final ExamEvaluationService examEvaluationService;
 
     @GetMapping
     @PreAuthorize("hasAuthority('STUDENT_VIEW')")
@@ -99,5 +102,14 @@ public class StudentController {
         String ipAddress = servletRequest.getRemoteAddr();
         StudentDto updated = studentService.updateStudentStatus(id, request, userDetails.getId(), ipAddress);
         return ResponseEntity.ok(ApiResponse.success("Student status updated successfully", updated));
+    }
+
+    @GetMapping("/{id}/exam-performance")
+    @PreAuthorize("hasAuthority('STUDENT_VIEW') or hasAuthority('RESULT_VIEW')")
+    public ResponseEntity<ApiResponse<Student360ExamPerformanceDto>> getStudentExamPerformance(
+            @PathVariable Long id
+    ) {
+        Student360ExamPerformanceDto performance = examEvaluationService.getStudent360ExamPerformance(id);
+        return ResponseEntity.ok(ApiResponse.success(performance));
     }
 }

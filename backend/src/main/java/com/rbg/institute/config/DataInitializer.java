@@ -70,6 +70,7 @@ public class DataInitializer implements CommandLineRunner {
         createStaffUserIfAbsent("priya", "Priya Sharma (Accounts)", "priya.accounts@rbginstitute.com", "ACCOUNTS");
         createStaffUserIfAbsent("rahul", "Rahul Verma (Placement)", "rahul.placement@rbginstitute.com", "PLACEMENT");
         createStaffUserIfAbsent("viewer01", "Institute Auditor (Viewer)", "auditor@rbginstitute.com", "VIEWER");
+        createStaffUserIfAbsent("student01", "Demo Student", "student01@rbginstitute.com", "STUDENT");
     }
 
     private void createStaffUserIfAbsent(String username, String fullName, String email, String roleName) {

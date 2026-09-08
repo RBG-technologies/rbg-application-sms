@@ -16,6 +16,17 @@ import { AddStudentPage } from './pages/students/AddStudentPage';
 import { StudentDetailsPage } from './pages/students/StudentDetailsPage';
 import { AttendancePage } from './pages/attendance/AttendancePage';
 import { UnauthorizedPage } from './pages/UnauthorizedPage';
+import { QuestionBankPage } from './pages/questionBank/QuestionBankPage';
+import { QuestionFormPage } from './pages/questionBank/QuestionFormPage';
+import { ExamListPage } from './pages/exams/ExamListPage';
+import { ExamFormPage } from './pages/exams/ExamFormPage';
+import { ExamQuestionsPage } from './pages/exams/ExamQuestionsPage';
+import { ExamPreviewPage } from './pages/exams/ExamPreviewPage';
+import { ExamResultsPage } from './pages/exams/ExamResultsPage';
+import { EvaluateAttemptPage } from './pages/exams/EvaluateAttemptPage';
+import { MyExamsPage } from './pages/myExams/MyExamsPage';
+import { TakeExamPage } from './pages/myExams/TakeExamPage';
+import { MyResultsPage } from './pages/myResults/MyResultsPage';
 
 const theme = createTheme({
   palette: {
@@ -77,6 +88,16 @@ export const App: React.FC = () => {
             {/* Public Routes */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
+
+            {/* Standalone Distraction-Free Exam Screen */}
+            <Route
+              path="/exam/:attemptId"
+              element={
+                <ProtectedRoute>
+                  <TakeExamPage />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Protected Routes wrapped in MainLayout */}
             <Route
@@ -150,11 +171,104 @@ export const App: React.FC = () => {
                   </ProtectedRoute>
                 }
               />
+              {/* Question Bank */}
+              <Route
+                path="/question-bank"
+                element={
+                  <ProtectedRoute requiredPermission="QUESTION_VIEW">
+                    <QuestionBankPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/question-bank/create"
+                element={
+                  <ProtectedRoute requiredPermission="QUESTION_CREATE">
+                    <QuestionFormPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/question-bank/:id/edit"
+                element={
+                  <ProtectedRoute requiredPermission="QUESTION_UPDATE">
+                    <QuestionFormPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Online Exam Management */}
               <Route
                 path="/exams"
                 element={
                   <ProtectedRoute requiredPermission="EXAM_VIEW">
-                    <PlaceholderPage title="Exams" phase="Phase 6" />
+                    <ExamListPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/exams/create"
+                element={
+                  <ProtectedRoute requiredPermission="EXAM_CREATE">
+                    <ExamFormPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/exams/:id/edit"
+                element={
+                  <ProtectedRoute requiredPermission="EXAM_UPDATE">
+                    <ExamFormPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/exams/:id/questions"
+                element={
+                  <ProtectedRoute requiredPermission="EXAM_UPDATE">
+                    <ExamQuestionsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/exams/:id/preview"
+                element={
+                  <ProtectedRoute requiredPermission="EXAM_VIEW">
+                    <ExamPreviewPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/exams/:id/results"
+                element={
+                  <ProtectedRoute requiredPermission="RESULT_VIEW">
+                    <ExamResultsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/exams/:id/evaluate/:attemptId"
+                element={
+                  <ProtectedRoute requiredPermission="EXAM_EVALUATE">
+                    <EvaluateAttemptPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Student Exam Portal */}
+              <Route
+                path="/my-exams"
+                element={
+                  <ProtectedRoute>
+                    <MyExamsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-results"
+                element={
+                  <ProtectedRoute>
+                    <MyResultsPage />
                   </ProtectedRoute>
                 }
               />
