@@ -125,3 +125,12 @@ All seeded development staff accounts use password: **`Admin@123`**
 - **Audit Logging**: Sensitive security operations (`LOGIN_SUCCESS`, `LOGIN_FAILURE`, `PASSWORD_CHANGED`, `USER_DEACTIVATED`, etc.) recorded in `audit_logs` without credentials.
 - **SuperAdmin Safeguard**: Protection against accidental lockout—deletion or deactivation of the last active super administrator is blocked.
 - **Frontend Permission Guarding**: Dynamic sidebar navigation and page route authorization with seamless 401 token refresh and 403 access denial handling.
+
+---
+
+## 6. Course & Batch Management (Phase 4)
+
+- **Course Management**: Full CRUD, case-insensitive duplicate prevention, duration and fee validations, active course toggles, and associated batch overview.
+- **Batch Management**: Strictly positive numeric `batchNumber` (e.g. 76 for Phase 5 student ID generation `RBG760001`), course linkage, active course enforcement, date range constraints (`endDate >= startDate`), and status lifecycle (`PLANNED -> ACTIVE -> COMPLETED / CANCELLED`).
+- **Granular Authorization**: `COURSE_VIEW`, `COURSE_CREATE`, `COURSE_UPDATE`, `BATCH_VIEW`, `BATCH_CREATE`, `BATCH_UPDATE`.
+- **Integrated UI**: Responsive Material UI lists with server-side pagination, search, active course dropdowns, status transition modals, and deep links between courses and batches.

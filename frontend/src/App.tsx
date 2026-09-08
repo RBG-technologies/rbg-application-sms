@@ -9,6 +9,8 @@ import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { UsersPage } from './pages/UsersPage';
+import { CourseListPage } from './pages/courses/CourseListPage';
+import { BatchListPage } from './pages/batches/BatchListPage';
 import { UnauthorizedPage } from './pages/UnauthorizedPage';
 
 const theme = createTheme({
@@ -94,20 +96,12 @@ export const App: React.FC = () => {
                 }
               />
 
-              {/* Future Phase Placeholders guarded by permissions */}
-              <Route
-                path="/students"
-                element={
-                  <ProtectedRoute requiredPermission="STUDENT_VIEW">
-                    <PlaceholderPage title="Students" phase="Phase 4" />
-                  </ProtectedRoute>
-                }
-              />
+              {/* Course & Batch Management */}
               <Route
                 path="/courses"
                 element={
                   <ProtectedRoute requiredPermission="COURSE_VIEW">
-                    <PlaceholderPage title="Courses" phase="Phase 4" />
+                    <CourseListPage />
                   </ProtectedRoute>
                 }
               />
@@ -115,7 +109,15 @@ export const App: React.FC = () => {
                 path="/batches"
                 element={
                   <ProtectedRoute requiredPermission="BATCH_VIEW">
-                    <PlaceholderPage title="Batches" phase="Phase 4" />
+                    <BatchListPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/students"
+                element={
+                  <ProtectedRoute requiredPermission="STUDENT_VIEW">
+                    <PlaceholderPage title="Students" phase="Phase 5" />
                   </ProtectedRoute>
                 }
               />
