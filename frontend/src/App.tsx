@@ -1,12 +1,20 @@
 import React from 'react';
-import { ThemeProvider, createTheme, CssBaseline, Box, Typography, Paper, Chip, Container, Stack } from '@mui/material';
-import SchoolIcon from '@mui/icons-material/School';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { ThemeProvider, createTheme, CssBaseline, Box, Typography, Paper } from '@mui/material';
+import ConstructionIcon from '@mui/icons-material/Construction';
+import { AuthProvider } from './context/AuthContext';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { MainLayout } from './layouts/MainLayout';
+import { LoginPage } from './pages/LoginPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { UsersPage } from './pages/UsersPage';
+import { UnauthorizedPage } from './pages/UnauthorizedPage';
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#1e40af', // Deep institute blue
+      main: '#1e40af', // Deep institute navy blue
       light: '#3b82f6',
       dark: '#1e3a8a',
     },
@@ -23,6 +31,9 @@ const theme = createTheme({
     h4: {
       fontWeight: 700,
     },
+    h5: {
+      fontWeight: 600,
+    },
     h6: {
       fontWeight: 600,
     },
@@ -32,59 +43,177 @@ const theme = createTheme({
   },
 });
 
+// Generic placeholder for modules in upcoming phases (Phases 4-10)
+const PlaceholderPage: React.FC<{ title: string; phase: string }> = ({ title, phase }) => (
+  <Box sx={{ p: 4 }}>
+    <Paper sx={{ p: 5, textAlign: 'center', borderRadius: 3, maxWidth: 600, mx: 'auto', mt: 4 }}>
+      <ConstructionIcon sx={{ fontSize: 60, color: 'primary.main', mb: 2 }} />
+      <Typography variant="h5" fontWeight={700} gutterBottom>
+        {title} Module
+      </Typography>
+      <Typography variant="body1" color="text.secondary" paragraph>
+        This module is scheduled for implementation in <strong>{phase}</strong>.
+      </Typography>
+      <Typography variant="caption" color="text.secondary">
+        Authentication, authorization, and permission enforcement for this route are fully active in Phase 3.
+      </Typography>
+    </Paper>
+  </Box>
+);
+
 export const App: React.FC = () => {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#f1f5f9' }}>
-        {/* Top Navbar Header */}
-        <Paper
-          elevation={1}
-          sx={{
-            py: 2,
-            px: 4,
-            bgcolor: '#ffffff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            borderBottom: '1px solid #e2e8f0',
-          }}
-        >
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <SchoolIcon color="primary" sx={{ fontSize: 32 }} />
-            <Typography variant="h6" color="primary">
-              RBG Institute
-            </Typography>
-            <Typography variant="subtitle1" color="text.secondary">
-              | Student Management System
-            </Typography>
-          </Stack>
-          <Chip label="Phase 1: Project Foundation Ready" color="success" size="small" icon={<CheckCircleOutlineIcon />} />
-        </Paper>
+      <BrowserRouter>
+        <AuthProvider>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
-        {/* Main Content Area */}
-        <Container maxWidth="md" sx={{ mt: 6, mb: 6 }}>
-          <Paper elevation={2} sx={{ p: 4, borderRadius: 3, bgcolor: '#ffffff' }}>
-            <Typography variant="h4" gutterBottom color="#0f172a">
-              RBG Institute Student Management System
-            </Typography>
-            <Typography variant="body1" color="text.secondary" paragraph>
-              The enterprise-grade student lifecycle, batch, attendance, examination, coding assessment, assignment, fees, and placement platform.
-            </Typography>
+            {/* Protected Routes wrapped in MainLayout */}
+            <Route
+              element={
+                <ProtectedRoute>
+                  <MainLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
 
-            <Box sx={{ mt: 3, p: 2.5, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #e2e8f0' }}>
-              <Typography variant="subtitle2" color="primary" gutterBottom>
-                CORE ARCHITECTURE VERIFIED
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                • <strong>Frontend:</strong> React 18, TypeScript, Vite, Material UI, Axios, React Router, Zod<br />
-                • <strong>Backend:</strong> Java 21, Spring Boot 3.3, Spring Data JPA, Spring Security, Apache POI<br />
-                • <strong>Database:</strong> MySQL (Relational 3NF with normalized schema, separate student_code RBG760001)
-              </Typography>
-            </Box>
-          </Paper>
-        </Container>
-      </Box>
+              {/* User Management */}
+              <Route
+                path="/users"
+                element={
+                  <ProtectedRoute requiredPermission="USER_VIEW">
+                    <UsersPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Future Phase Placeholders guarded by permissions */}
+              <Route
+                path="/students"
+                element={
+                  <ProtectedRoute requiredPermission="STUDENT_VIEW">
+                    <PlaceholderPage title="Students" phase="Phase 4" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/courses"
+                element={
+                  <ProtectedRoute requiredPermission="COURSE_VIEW">
+                    <PlaceholderPage title="Courses" phase="Phase 4" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/batches"
+                element={
+                  <ProtectedRoute requiredPermission="BATCH_VIEW">
+                    <PlaceholderPage title="Batches" phase="Phase 4" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/attendance"
+                element={
+                  <ProtectedRoute requiredPermission="ATTENDANCE_VIEW">
+                    <PlaceholderPage title="Attendance" phase="Phase 5" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/exams"
+                element={
+                  <ProtectedRoute requiredPermission="EXAM_VIEW">
+                    <PlaceholderPage title="Exams" phase="Phase 6" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/coding"
+                element={
+                  <ProtectedRoute requiredPermission="CODING_VIEW">
+                    <PlaceholderPage title="Coding Assessments" phase="Phase 7" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/assignments"
+                element={
+                  <ProtectedRoute requiredPermission="ASSIGNMENT_VIEW">
+                    <PlaceholderPage title="Assignments" phase="Phase 7" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/fees"
+                element={
+                  <ProtectedRoute requiredPermission="FEE_VIEW">
+                    <PlaceholderPage title="Fees & Payments" phase="Phase 8" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/companies"
+                element={
+                  <ProtectedRoute requiredPermission="COMPANY_VIEW">
+                    <PlaceholderPage title="Companies" phase="Phase 9" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/interviews"
+                element={
+                  <ProtectedRoute requiredPermission="INTERVIEW_VIEW">
+                    <PlaceholderPage title="Interviews" phase="Phase 9" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/placement"
+                element={
+                  <ProtectedRoute requiredPermission="PLACEMENT_VIEW">
+                    <PlaceholderPage title="Placements" phase="Phase 9" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/documents"
+                element={
+                  <ProtectedRoute requiredPermission="DOCUMENT_VIEW">
+                    <PlaceholderPage title="Documents" phase="Phase 10" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/reports"
+                element={
+                  <ProtectedRoute requiredPermission="REPORT_VIEW">
+                    <PlaceholderPage title="Reports & Analytics" phase="Phase 10" />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/settings"
+                element={
+                  <ProtectedRoute requiredPermission="SYSTEM_SETTINGS">
+                    <PlaceholderPage title="System Settings" phase="Phase 10" />
+                  </ProtectedRoute>
+                }
+              />
+            </Route>
+
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </AuthProvider>
+      </BrowserRouter>
     </ThemeProvider>
   );
 };
