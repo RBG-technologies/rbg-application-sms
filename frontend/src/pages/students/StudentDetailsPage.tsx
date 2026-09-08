@@ -1,0 +1,701 @@
+import React, { useEffect, useState, useCallback } from 'react';
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  Grid,
+  IconButton,
+  MenuItem,
+  Paper,
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+  Typography,
+  Alert,
+  CircularProgress,
+  Tooltip,
+} from '@mui/material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import EditIcon from '@mui/icons-material/Edit';
+import PublishedWithChangesIcon from '@mui/icons-material/PublishedWithChanges';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import EventAvailableIcon from '@mui/icons-material/EventAvailable';
+import CodeIcon from '@mui/icons-material/Code';
+import PaymentsIcon from '@mui/icons-material/Payments';
+import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
+import { useParams, useNavigate } from 'react-router-dom';
+import { studentApi } from '../../api/studentApi';
+import { Student, StudentStatus, UpdateStudentPayload } from '../../types/student';
+import { useAuth } from '../../context/AuthContext';
+
+export const StudentDetailsPage: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const { hasPermission } = useAuth();
+
+  const [student, setStudent] = useState<Student | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [tabValue, setTabValue] = useState(0);
+  const [alertMsg, setAlertMsg] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  // Status Change Dialog
+  const [statusDialogOpen, setStatusDialogOpen] = useState(false);
+  const [newStatus, setNewStatus] = useState<StudentStatus>('ACTIVE');
+
+  // Edit Modal State
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editFormData, setEditFormData] = useState({
+    fullName: '',
+    phone: '',
+    email: '',
+    qualification: '',
+    stream: '',
+    passedOutYear: '',
+    collegeName: '',
+    address: '',
+    emergencyContact: '',
+  });
+
+  const fetchStudent = useCallback(async () => {
+    if (!id) return;
+    try {
+      setLoading(true);
+      const data = await studentApi.getStudentById(parseInt(id, 10));
+      setStudent(data);
+      setNewStatus(data.status);
+      setEditFormData({
+        fullName: data.fullName,
+        phone: data.phone,
+        email: data.email,
+        qualification: data.qualification,
+        stream: data.stream || '',
+        passedOutYear: data.passedOutYear?.toString() || '',
+        collegeName: data.collegeName || '',
+        address: data.address || '',
+        emergencyContact: data.emergencyContact || '',
+      });
+    } catch (err: any) {
+      setAlertMsg({ type: 'error', message: err.response?.data?.message || 'Failed to load student profile' });
+    } finally {
+      setLoading(false);
+    }
+  }, [id]);
+
+  useEffect(() => {
+    fetchStudent();
+  }, [fetchStudent]);
+
+  const handleCopyCode = () => {
+    if (student?.studentCode) {
+      navigator.clipboard.writeText(student.studentCode);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  };
+
+  const handleStatusChange = async () => {
+    if (!student) return;
+    try {
+      await studentApi.updateStudentStatus(student.id, newStatus);
+      setAlertMsg({ type: 'success', message: `Status updated to ${newStatus}` });
+      setStatusDialogOpen(false);
+      fetchStudent();
+    } catch (err: any) {
+      setAlertMsg({ type: 'error', message: err.response?.data?.message || 'Failed to update status' });
+    }
+  };
+
+  const handleSaveEdit = async () => {
+    if (!student) return;
+    try {
+      const payload: UpdateStudentPayload = {
+        fullName: editFormData.fullName.trim(),
+        phone: editFormData.phone.trim(),
+        email: editFormData.email.trim(),
+        gender: student.gender,
+        dateOfBirth: student.dateOfBirth,
+        qualification: editFormData.qualification.trim(),
+        stream: editFormData.stream.trim() || undefined,
+        passedOutYear: editFormData.passedOutYear ? parseInt(editFormData.passedOutYear, 10) : undefined,
+        collegeName: editFormData.collegeName.trim() || undefined,
+        address: editFormData.address.trim() || undefined,
+        emergencyContact: editFormData.emergencyContact.trim() || undefined,
+        experienceType: student.experienceType,
+        jobGuarantee: student.jobGuarantee,
+        batchId: student.batchId,
+        status: student.status,
+      };
+      await studentApi.updateStudent(student.id, payload);
+      setAlertMsg({ type: 'success', message: 'Student profile updated successfully' });
+      setEditModalOpen(false);
+      fetchStudent();
+    } catch (err: any) {
+      setAlertMsg({ type: 'error', message: err.response?.data?.message || 'Failed to update student profile' });
+    }
+  };
+
+  if (loading) {
+    return (
+      <Box sx={{ display: 'flex', height: '60vh', alignItems: 'center', justifyContent: 'center' }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (!student) {
+    return (
+      <Box sx={{ p: 4, textAlign: 'center' }}>
+        <Alert severity="error">Student profile not found</Alert>
+        <Button onClick={() => navigate('/students')} sx={{ mt: 2 }} variant="outlined">
+          Back to Students
+        </Button>
+      </Box>
+    );
+  }
+
+  return (
+    <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 1200, mx: 'auto' }}>
+      {/* Back Button */}
+      <Stack direction="row" alignItems="center" spacing={1} mb={2.5}>
+        <IconButton onClick={() => navigate('/students')} sx={{ bgcolor: '#ffffff' }}>
+          <ArrowBackIcon />
+        </IconButton>
+        <Typography variant="body2" color="text.secondary">
+          Back to Student List
+        </Typography>
+      </Stack>
+
+      {alertMsg && (
+        <Alert severity={alertMsg.type} sx={{ mb: 3 }} onClose={() => setAlertMsg(null)}>
+          {alertMsg.message}
+        </Alert>
+      )}
+
+      {/* Prominent 360° Header Banner */}
+      <Card sx={{ p: 3, mb: 3, borderRadius: 3, boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
+        <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ md: 'center' }} gap={2}>
+          <Stack direction="row" spacing={2.5} alignItems="center">
+            <Box
+              sx={{
+                width: 72,
+                height: 72,
+                borderRadius: '50%',
+                bgcolor: '#1e40af',
+                color: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: 28,
+                fontWeight: 700,
+              }}
+            >
+              {student.fullName.charAt(0).toUpperCase()}
+            </Box>
+            <Box>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Typography variant="h5" fontWeight={700} color="#0f172a">
+                  {student.fullName}
+                </Typography>
+                <Chip
+                  label={student.status}
+                  size="small"
+                  color={
+                    student.status === 'ACTIVE'
+                      ? 'success'
+                      : student.status === 'PLACED'
+                      ? 'primary'
+                      : student.status === 'COMPLETED'
+                      ? 'info'
+                      : student.status === 'DROPPED'
+                      ? 'error'
+                      : 'default'
+                  }
+                  sx={{ fontWeight: 700 }}
+                />
+              </Stack>
+              <Stack direction="row" spacing={1} alignItems="center" mt={0.5}>
+                <Chip
+                  label={student.studentCode}
+                  color="primary"
+                  sx={{ bgcolor: '#1e3a8a', fontWeight: 800, fontSize: '0.85rem' }}
+                />
+                <Tooltip title={copied ? 'Copied!' : 'Copy Student ID'}>
+                  <IconButton onClick={handleCopyCode} size="small" color="primary">
+                    <ContentCopyIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+                <Typography variant="body2" color="text.secondary">
+                  | {student.courseName} (Batch #{student.batchNumber})
+                </Typography>
+              </Stack>
+            </Box>
+          </Stack>
+
+          {/* Action Buttons */}
+          {hasPermission('STUDENT_UPDATE') && (
+            <Stack direction="row" spacing={1.5}>
+              <Button
+                variant="outlined"
+                startIcon={<PublishedWithChangesIcon />}
+                onClick={() => setStatusDialogOpen(true)}
+                sx={{ textTransform: 'none' }}
+              >
+                Change Status
+              </Button>
+              <Button
+                variant="contained"
+                startIcon={<EditIcon />}
+                onClick={() => setEditModalOpen(true)}
+                sx={{ bgcolor: '#1e40af', textTransform: 'none' }}
+              >
+                Edit Profile
+              </Button>
+            </Stack>
+          )}
+        </Stack>
+      </Card>
+
+      {/* Tabs Navigation */}
+      <Paper sx={{ mb: 3, borderRadius: 2 }}>
+        <Tabs
+          value={tabValue}
+          onChange={(_, val) => setTabValue(val)}
+          indicatorColor="primary"
+          textColor="primary"
+          variant="scrollable"
+          scrollButtons="auto"
+        >
+          <Tab label="360° Overview" />
+          <Tab label="Personal Details" />
+          <Tab label="Education & Career" />
+          <Tab label="Batch & Course" />
+          <Tab label="Future Modules (Phases 5-9)" disabled />
+        </Tabs>
+      </Paper>
+
+      {/* Tab 1: 360° Overview */}
+      {tabValue === 0 && (
+        <Stack spacing={3}>
+          <Grid container spacing={2.5}>
+            <Grid item xs={12} sm={6} md={3}>
+              <Card sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ textAlign: 'center', py: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary">
+                    STUDENT ID
+                  </Typography>
+                  <Typography variant="h6" fontWeight={800} color="#1e40af">
+                    {student.studentCode}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Card sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ textAlign: 'center', py: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary">
+                    TRAINING BATCH
+                  </Typography>
+                  <Typography variant="h6" fontWeight={700}>
+                    Batch #{student.batchNumber}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Card sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ textAlign: 'center', py: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary">
+                    JOB GUARANTEE
+                  </Typography>
+                  <Typography
+                    variant="h6"
+                    fontWeight={700}
+                    color={student.jobGuarantee ? '#16a34a' : 'text.secondary'}
+                  >
+                    {student.jobGuarantee ? 'Enrolled' : 'Standard'}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Card sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ textAlign: 'center', py: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary">
+                    ENROLLMENT STATUS
+                  </Typography>
+                  <Typography variant="h6" fontWeight={700}>
+                    {student.status}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          </Grid>
+
+          {/* Metric Placeholders Prepared for upcoming phases */}
+          <Card sx={{ borderRadius: 3 }}>
+            <CardContent>
+              <Typography variant="subtitle1" fontWeight={700} color="#0f172a" mb={2}>
+                Academic Lifecycle Integration Metrics
+              </Typography>
+              <Grid container spacing={2}>
+                <Grid item xs={12} sm={6} md={2.4}>
+                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+                    <EventAvailableIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
+                    <Typography variant="caption" display="block" color="text.secondary">
+                      Attendance
+                    </Typography>
+                    <Typography variant="subtitle2" color="text.secondary">
+                      Phase 5 Module
+                    </Typography>
+                  </Paper>
+                </Grid>
+                <Grid item xs={12} sm={6} md={2.4}>
+                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+                    <AssessmentIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
+                    <Typography variant="caption" display="block" color="text.secondary">
+                      Examinations
+                    </Typography>
+                    <Typography variant="subtitle2" color="text.secondary">
+                      Phase 6 Module
+                    </Typography>
+                  </Paper>
+                </Grid>
+                <Grid item xs={12} sm={6} md={2.4}>
+                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+                    <CodeIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
+                    <Typography variant="caption" display="block" color="text.secondary">
+                      Coding Assessments
+                    </Typography>
+                    <Typography variant="subtitle2" color="text.secondary">
+                      Phase 7 Module
+                    </Typography>
+                  </Paper>
+                </Grid>
+                <Grid item xs={12} sm={6} md={2.4}>
+                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+                    <PaymentsIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
+                    <Typography variant="caption" display="block" color="text.secondary">
+                      Tuition & Fees
+                    </Typography>
+                    <Typography variant="subtitle2" color="text.secondary">
+                      Phase 8 Module
+                    </Typography>
+                  </Paper>
+                </Grid>
+                <Grid item xs={12} sm={6} md={2.4}>
+                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+                    <WorkOutlineIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
+                    <Typography variant="caption" display="block" color="text.secondary">
+                      Placements
+                    </Typography>
+                    <Typography variant="subtitle2" color="text.secondary">
+                      Phase 9 Module
+                    </Typography>
+                  </Paper>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+        </Stack>
+      )}
+
+      {/* Tab 2: Personal Details */}
+      {tabValue === 1 && (
+        <Card sx={{ borderRadius: 3 }}>
+          <CardContent sx={{ p: 3 }}>
+            <Typography variant="h6" fontWeight={700} mb={2.5}>
+              Personal Information
+            </Typography>
+            <Grid container spacing={3}>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  FULL NAME
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.fullName}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  GENDER
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.gender}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  PHONE NUMBER
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.phone}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  EMAIL ADDRESS
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.email}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  DATE OF BIRTH
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.dateOfBirth || 'Not specified'}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  EMERGENCY CONTACT
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.emergencyContact || 'None recorded'}
+                </Typography>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography variant="caption" color="text.secondary">
+                  ADDRESS
+                </Typography>
+                <Typography variant="body1">
+                  {student.address || 'No address provided'}
+                </Typography>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Tab 3: Education & Career */}
+      {tabValue === 2 && (
+        <Card sx={{ borderRadius: 3 }}>
+          <CardContent sx={{ p: 3 }}>
+            <Typography variant="h6" fontWeight={700} mb={2.5}>
+              Academic & Career Background
+            </Typography>
+            <Grid container spacing={3}>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  QUALIFICATION
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.qualification}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  STREAM / SPECIALIZATION
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.stream || 'General'}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  YEAR OF PASSING
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.passedOutYear || 'Not recorded'}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  COLLEGE / UNIVERSITY
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.collegeName || 'Not specified'}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  EXPERIENCE PROFILE
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  {student.experienceType}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  JOB GUARANTEE PROGRAM
+                </Typography>
+                <Chip
+                  label={student.jobGuarantee ? 'Enrolled in 100% Job Guarantee' : 'Standard Placement Assistance'}
+                  color={student.jobGuarantee ? 'success' : 'default'}
+                  sx={{ mt: 0.5, fontWeight: 600 }}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Tab 4: Batch & Course Details */}
+      {tabValue === 3 && (
+        <Card sx={{ borderRadius: 3 }}>
+          <CardContent sx={{ p: 3 }}>
+            <Typography variant="h6" fontWeight={700} mb={2.5}>
+              Course & Cohort Assignment
+            </Typography>
+            <Grid container spacing={3}>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  COURSE NAME
+                </Typography>
+                <Typography variant="body1" fontWeight={700} color="#1e40af">
+                  {student.courseName}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  COURSE TUITION FEE
+                </Typography>
+                <Typography variant="body1" fontWeight={600}>
+                  ₹{student.courseFee?.toLocaleString('en-IN') || '0'}
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  ASSIGNED BATCH
+                </Typography>
+                <Typography variant="body1" fontWeight={700}>
+                  Batch #{student.batchNumber} ({student.batchName})
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography variant="caption" color="text.secondary">
+                  DETERMINISTIC ID RULES
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  ID prefix was assigned at registration using <strong>Batch #{student.batchNumber}</strong>.
+                </Typography>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Status Dialog */}
+      <Dialog open={statusDialogOpen} onClose={() => setStatusDialogOpen(false)} maxWidth="xs" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700 }}>Update Student Status</DialogTitle>
+        <DialogContent sx={{ pt: 2 }}>
+          <TextField
+            select
+            fullWidth
+            label="Enrollment Status"
+            value={newStatus}
+            onChange={(e) => setNewStatus(e.target.value as StudentStatus)}
+          >
+            <MenuItem value="ACTIVE">ACTIVE</MenuItem>
+            <MenuItem value="PLACED">PLACED</MenuItem>
+            <MenuItem value="COMPLETED">COMPLETED</MenuItem>
+            <MenuItem value="DROPPED">DROPPED</MenuItem>
+            <MenuItem value="INACTIVE">INACTIVE</MenuItem>
+          </TextField>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button onClick={() => setStatusDialogOpen(false)} color="inherit">
+            Cancel
+          </Button>
+          <Button onClick={handleStatusChange} variant="contained" color="primary">
+            Update Status
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Edit Student Profile Dialog */}
+      <Dialog open={editModalOpen} onClose={() => setEditModalOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700 }}>
+          Edit Profile: {student.fullName} ({student.studentCode})
+        </DialogTitle>
+        <Divider />
+        <DialogContent sx={{ pt: 2.5 }}>
+          <Stack spacing={2}>
+            <TextField
+              label="Full Name"
+              required
+              fullWidth
+              value={editFormData.fullName}
+              onChange={(e) => setEditFormData({ ...editFormData, fullName: e.target.value })}
+            />
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+              <TextField
+                label="Phone Number"
+                required
+                fullWidth
+                value={editFormData.phone}
+                onChange={(e) => setEditFormData({ ...editFormData, phone: e.target.value })}
+              />
+              <TextField
+                label="Email Address"
+                required
+                fullWidth
+                value={editFormData.email}
+                onChange={(e) => setEditFormData({ ...editFormData, email: e.target.value })}
+              />
+            </Stack>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+              <TextField
+                label="Qualification"
+                required
+                fullWidth
+                value={editFormData.qualification}
+                onChange={(e) => setEditFormData({ ...editFormData, qualification: e.target.value })}
+              />
+              <TextField
+                label="Stream"
+                fullWidth
+                value={editFormData.stream}
+                onChange={(e) => setEditFormData({ ...editFormData, stream: e.target.value })}
+              />
+            </Stack>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+              <TextField
+                label="Passed Out Year"
+                type="number"
+                fullWidth
+                value={editFormData.passedOutYear}
+                onChange={(e) => setEditFormData({ ...editFormData, passedOutYear: e.target.value })}
+              />
+              <TextField
+                label="College Name"
+                fullWidth
+                value={editFormData.collegeName}
+                onChange={(e) => setEditFormData({ ...editFormData, collegeName: e.target.value })}
+              />
+            </Stack>
+            <TextField
+              label="Residential Address"
+              fullWidth
+              multiline
+              rows={2}
+              value={editFormData.address}
+              onChange={(e) => setEditFormData({ ...editFormData, address: e.target.value })}
+            />
+          </Stack>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2.5 }}>
+          <Button onClick={() => setEditModalOpen(false)} color="inherit">
+            Cancel
+          </Button>
+          <Button onClick={handleSaveEdit} variant="contained" sx={{ bgcolor: '#1e40af' }}>
+            Save Changes
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
+  );
+};
+
+export default StudentDetailsPage;

@@ -134,3 +134,13 @@ All seeded development staff accounts use password: **`Admin@123`**
 - **Batch Management**: Strictly positive numeric `batchNumber` (e.g. 76 for Phase 5 student ID generation `RBG760001`), course linkage, active course enforcement, date range constraints (`endDate >= startDate`), and status lifecycle (`PLANNED -> ACTIVE -> COMPLETED / CANCELLED`).
 - **Granular Authorization**: `COURSE_VIEW`, `COURSE_CREATE`, `COURSE_UPDATE`, `BATCH_VIEW`, `BATCH_CREATE`, `BATCH_UPDATE`.
 - **Integrated UI**: Responsive Material UI lists with server-side pagination, search, active course dropdowns, status transition modals, and deep links between courses and batches.
+
+---
+
+## 7. Student Management & RBG Student ID Generation (Phase 5)
+
+- **Deterministic Sequential Student ID**: Pattern `RBG + batchNumber + 4-digit sequence` (e.g. `RBG760001`, `RBG760002`). Zero random numbers. Starts at `0001` per batch.
+- **Concurrency & Pessimistic Locking**: Sequence tracked via `batch_student_sequences` with MySQL row-level lock (`PESSIMISTIC_WRITE`). Tested under multi-threaded concurrency.
+- **Student Code Immutability**: The public ID is permanent once issued; profile updates and cohort reassignments never regenerate the code.
+- **Student 360° Profile**: Multi-section registration flow, cascading course-to-batch dropdowns, copyable student ID badges, and a tabbed profile prepared for upcoming modules (Attendance, Exams, Coding, Fees, Placement).
+- **Comprehensive API & Security**: `STUDENT_VIEW`, `STUDENT_CREATE`, `STUDENT_UPDATE` permissions, duplicate phone/email detection, and audit logging.

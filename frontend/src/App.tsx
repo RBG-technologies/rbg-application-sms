@@ -11,6 +11,9 @@ import { ProfilePage } from './pages/ProfilePage';
 import { UsersPage } from './pages/UsersPage';
 import { CourseListPage } from './pages/courses/CourseListPage';
 import { BatchListPage } from './pages/batches/BatchListPage';
+import { StudentListPage } from './pages/students/StudentListPage';
+import { AddStudentPage } from './pages/students/AddStudentPage';
+import { StudentDetailsPage } from './pages/students/StudentDetailsPage';
 import { UnauthorizedPage } from './pages/UnauthorizedPage';
 
 const theme = createTheme({
@@ -113,11 +116,28 @@ export const App: React.FC = () => {
                   </ProtectedRoute>
                 }
               />
+              {/* Student Management */}
               <Route
                 path="/students"
                 element={
                   <ProtectedRoute requiredPermission="STUDENT_VIEW">
-                    <PlaceholderPage title="Students" phase="Phase 5" />
+                    <StudentListPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/students/new"
+                element={
+                  <ProtectedRoute requiredPermission="STUDENT_CREATE">
+                    <AddStudentPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/students/:id"
+                element={
+                  <ProtectedRoute requiredPermission="STUDENT_VIEW">
+                    <StudentDetailsPage />
                   </ProtectedRoute>
                 }
               />
