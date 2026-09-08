@@ -144,3 +144,28 @@ All seeded development staff accounts use password: **`Admin@123`**
 - **Student Code Immutability**: The public ID is permanent once issued; profile updates and cohort reassignments never regenerate the code.
 - **Student 360° Profile**: Multi-section registration flow, cascading course-to-batch dropdowns, copyable student ID badges, and a tabbed profile prepared for upcoming modules (Attendance, Exams, Coding, Fees, Placement).
 - **Comprehensive API & Security**: `STUDENT_VIEW`, `STUDENT_CREATE`, `STUDENT_UPDATE` permissions, duplicate phone/email detection, and audit logging.
+
+---
+
+## 8. Attendance Management & Job Guarantee Cohorts (Phase 6)
+
+- **Dual Program Attendance Architecture**:
+  - **Main Course Attendance**: Filtered by Course and Batch, recording daily attendance for active batch students.
+  - **Job Guarantee Attendance**: Multi-course cohort tracking. A student's main course and batch assignment remain untouched, and their permanent RBG student ID is preserved.
+- **Job Guarantee Enrollment & Candidate Search**:
+  - `[ + Add Student ]` modal allows searching active students across all courses by ID (`RBG...`), name, phone, course, or batch.
+  - Prevents duplicate active enrollment (`409 Conflict`) while allowing historical attendance retention upon deactivation.
+- **Calendar Automation & Day Types**:
+  - **Sunday Detection**: Dynamic recognition of Sundays as non-class days without counting students absent. Supports `SUNDAY_OVERRIDE` when classes or workshops are scheduled.
+  - **Holidays & No-Class**: Institute holidays and declared trainer-unavailable days prevent erroneous absent markings.
+- **Authoritative Business Metrics**:
+  $$\text{Attendance \%} = \frac{\text{PRESENT}}{\text{PRESENT} + \text{ABSENT}} \times 100$$
+  (Approved `LEAVE` is excluded from the denominator; Sundays and Holidays are never counted as absent).
+- **Interactive Daily & Monthly UI**:
+  - Real-time statistics: Total Students, Present Today, Absent Today, Leave, Attendance %.
+  - Quick action controls: *Mark All Present*, *Mark All Absent*, *Mark All Leave*, *Clear*.
+  - Monthly attendance matrix grid with day-by-day status indicators (`P`, `A`, `L`, `S`, `H`, `NC`).
+  - Active attendance history and metrics in the 360° Student Profile.
+- **Transactional & Idempotent API**:
+  - `/api/attendance/bulk` provides atomic batch upserts on unique composite `(student_id, attendance_date, program_type)`.
+  - Reopening an already-marked date loads existing records for safe correction with audit trail logging.

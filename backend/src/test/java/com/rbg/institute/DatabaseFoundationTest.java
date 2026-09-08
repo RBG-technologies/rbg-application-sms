@@ -163,6 +163,10 @@ class DatabaseFoundationTest {
     @Test
     @DisplayName("Verify rejection of duplicate attendance for same student and date")
     void testDuplicateAttendanceRejected() {
+        jdbcTemplate.update("DELETE FROM attendance WHERE student_id IN (SELECT id FROM students WHERE student_code = 'RBG770099')");
+        jdbcTemplate.update("DELETE FROM students WHERE student_code = 'RBG770099'");
+        jdbcTemplate.update("DELETE FROM batches WHERE batch_number = 7777");
+
         Long courseId = jdbcTemplate.queryForObject("SELECT id FROM courses LIMIT 1", Long.class);
         jdbcTemplate.update(
             "INSERT INTO batches (batch_number, batch_name, course_id, start_date, timing, status) VALUES (7777, 'Batch 7777', ?, '2026-01-01', '10 AM', 'ACTIVE')",

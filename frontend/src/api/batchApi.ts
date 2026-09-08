@@ -37,4 +37,9 @@ export const batchApi = {
     const response = await client.patch(`/batches/${id}/status`, { status });
     return response.data.data;
   },
+
+  getBatchesByCourse: async (courseId: number): Promise<Batch[]> => {
+    const response = await client.get('/batches', { params: { courseId, status: 'ACTIVE', size: 100 } });
+    return response.data.data?.content || [];
+  },
 };

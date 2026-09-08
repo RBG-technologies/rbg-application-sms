@@ -28,6 +28,10 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     Page<Student> findByBatchId(Long batchId, Pageable pageable);
 
+    java.util.List<Student> findByBatchId(Long batchId);
+
+    java.util.List<Student> findByBatchIdAndStatus(Long batchId, StudentStatus status);
+
     @Query("SELECT s FROM Student s JOIN s.batch b JOIN b.course c WHERE " +
             "(:batchId IS NULL OR b.id = :batchId) AND " +
             "(:courseId IS NULL OR c.id = :courseId) AND " +

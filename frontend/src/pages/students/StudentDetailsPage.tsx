@@ -22,6 +22,12 @@ import {
   Alert,
   CircularProgress,
   Tooltip,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
@@ -34,7 +40,9 @@ import PaymentsIcon from '@mui/icons-material/Payments';
 import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
 import { useParams, useNavigate } from 'react-router-dom';
 import { studentApi } from '../../api/studentApi';
+import { attendanceApi } from '../../api/attendanceApi';
 import { Student, StudentStatus, UpdateStudentPayload } from '../../types/student';
+import { AttendanceRecordDto, AttendanceSummaryDto } from '../../types/attendance';
 import { useAuth } from '../../context/AuthContext';
 
 export const StudentDetailsPage: React.FC = () => {
@@ -47,6 +55,12 @@ export const StudentDetailsPage: React.FC = () => {
   const [tabValue, setTabValue] = useState(0);
   const [alertMsg, setAlertMsg] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [copied, setCopied] = useState(false);
+
+  // Attendance states
+  const [attSummary, setAttSummary] = useState<AttendanceSummaryDto | null>(null);
+  const [attHistory, setAttHistory] = useState<AttendanceRecordDto[]>([]);
+  const [attLoading, setAttLoading] = useState(false);
+  const [attProgramFilter, setAttProgramFilter] = useState<'ALL' | 'MAIN_COURSE' | 'JOB_GUARANTEE'>('ALL');
 
   // Status Change Dialog
   const [statusDialogOpen, setStatusDialogOpen] = useState(false);
@@ -84,12 +98,31 @@ export const StudentDetailsPage: React.FC = () => {
         address: data.address || '',
         emergencyContact: data.emergencyContact || '',
       });
+
+      // Fetch Attendance Data
+      loadAttendance(data.id);
     } catch (err: any) {
       setAlertMsg({ type: 'error', message: err.response?.data?.message || 'Failed to load student profile' });
     } finally {
       setLoading(false);
     }
   }, [id]);
+
+  const loadAttendance = async (studentId: number) => {
+    try {
+      setAttLoading(true);
+      const [summary, history] = await Promise.all([
+        attendanceApi.getStudentAttendanceSummary(studentId),
+        attendanceApi.getStudentAttendanceHistory(studentId)
+      ]);
+      setAttSummary(summary);
+      setAttHistory(history);
+    } catch (err) {
+      console.error('Failed to load student attendance', err);
+    } finally {
+      setAttLoading(false);
+    }
+  };
 
   useEffect(() => {
     fetchStudent();
@@ -279,7 +312,7 @@ export const StudentDetailsPage: React.FC = () => {
           <Tab label="Personal Details" />
           <Tab label="Education & Career" />
           <Tab label="Batch & Course" />
-          <Tab label="Future Modules (Phases 5-9)" disabled />
+          <Tab label="Attendance History" />
         </Tabs>
       </Paper>
 
@@ -349,13 +382,26 @@ export const StudentDetailsPage: React.FC = () => {
               </Typography>
               <Grid container spacing={2}>
                 <Grid item xs={12} sm={6} md={2.4}>
-                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+                  <Paper
+                    variant="outlined"
+                    sx={{
+                      p: 2,
+                      textAlign: 'center',
+                      bgcolor: '#f8fafc',
+                      cursor: 'pointer',
+                      '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' }
+                    }}
+                    onClick={() => setTabValue(4)}
+                  >
                     <EventAvailableIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
                     <Typography variant="caption" display="block" color="text.secondary">
                       Attendance
                     </Typography>
-                    <Typography variant="subtitle2" color="text.secondary">
-                      Phase 5 Module
+                    <Typography variant="subtitle2" fontWeight={800} color="#1e40af">
+                      {attSummary ? `${attSummary.attendancePercentage}%` : '100%'}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {attSummary ? `${attSummary.present} days present` : 'Active'}
                     </Typography>
                   </Paper>
                 </Grid>
@@ -584,6 +630,158 @@ export const StudentDetailsPage: React.FC = () => {
             </Grid>
           </CardContent>
         </Card>
+      )}
+
+      {/* Tab 5: Attendance History */}
+      {tabValue === 4 && (
+        <Stack spacing={3}>
+          {/* Summary Cards */}
+          <Grid container spacing={2}>
+            <Grid item xs={6} sm={2.4}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc', borderRadius: 2 }}>
+                <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                  TOTAL CLASS DAYS
+                </Typography>
+                <Typography variant="h5" fontWeight={800} color="#0f172a" mt={0.5}>
+                  {attSummary ? attSummary.classDays : 0}
+                </Typography>
+              </Paper>
+            </Grid>
+            <Grid item xs={6} sm={2.4}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f0fdf4', borderRadius: 2 }}>
+                <Typography variant="caption" color="success.main" fontWeight={600}>
+                  PRESENT
+                </Typography>
+                <Typography variant="h5" fontWeight={800} color="success.main" mt={0.5}>
+                  {attSummary ? attSummary.present : 0}
+                </Typography>
+              </Paper>
+            </Grid>
+            <Grid item xs={6} sm={2.4}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#fef2f2', borderRadius: 2 }}>
+                <Typography variant="caption" color="error.main" fontWeight={600}>
+                  ABSENT
+                </Typography>
+                <Typography variant="h5" fontWeight={800} color="error.main" mt={0.5}>
+                  {attSummary ? attSummary.absent : 0}
+                </Typography>
+              </Paper>
+            </Grid>
+            <Grid item xs={6} sm={2.4}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#fffbeb', borderRadius: 2 }}>
+                <Typography variant="caption" color="warning.main" fontWeight={600}>
+                  LEAVE
+                </Typography>
+                <Typography variant="h5" fontWeight={800} color="warning.main" mt={0.5}>
+                  {attSummary ? attSummary.leave : 0}
+                </Typography>
+              </Paper>
+            </Grid>
+            <Grid item xs={12} sm={2.4}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#eff6ff', borderRadius: 2 }}>
+                <Typography variant="caption" color="#1e40af" fontWeight={600}>
+                  ATTENDANCE %
+                </Typography>
+                <Typography variant="h5" fontWeight={800} color="#1e40af" mt={0.5}>
+                  {attSummary ? `${attSummary.attendancePercentage}%` : '100%'}
+                </Typography>
+              </Paper>
+            </Grid>
+          </Grid>
+
+          {/* History Table */}
+          <Card sx={{ borderRadius: 3, border: '1px solid #e2e8f0' }}>
+            <CardContent sx={{ p: 3 }}>
+              <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems="center" mb={2.5} spacing={2}>
+                <Typography variant="h6" fontWeight={700} color="#0f172a">
+                  Attendance Records
+                </Typography>
+                <TextField
+                  select
+                  size="small"
+                  label="Filter Program"
+                  value={attProgramFilter}
+                  onChange={(e) => setAttProgramFilter(e.target.value as any)}
+                  sx={{ minWidth: 170 }}
+                >
+                  <MenuItem value="ALL">All Programs</MenuItem>
+                  <MenuItem value="MAIN_COURSE">Main Course</MenuItem>
+                  <MenuItem value="JOB_GUARANTEE">Job Guarantee</MenuItem>
+                </TextField>
+              </Stack>
+
+              <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+                <Table size="small">
+                  <TableHead>
+                    <TableRow sx={{ bgcolor: '#f8fafc' }}>
+                      <TableCell sx={{ fontWeight: 700 }}>Date</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Program</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Course</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Batch</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Status</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Remarks</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {attLoading ? (
+                      <TableRow>
+                        <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
+                          <CircularProgress size={24} />
+                        </TableCell>
+                      </TableRow>
+                    ) : (
+                      attHistory
+                        .filter((r) => attProgramFilter === 'ALL' || r.programType === attProgramFilter)
+                        .length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={6} align="center" sx={{ py: 4, color: 'text.secondary' }}>
+                            No attendance history records found for this student.
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        attHistory
+                          .filter((r) => attProgramFilter === 'ALL' || r.programType === attProgramFilter)
+                          .map((rec, idx) => (
+                            <TableRow key={idx} hover>
+                              <TableCell sx={{ fontWeight: 600 }}>{rec.attendanceDate}</TableCell>
+                              <TableCell>
+                                <Chip
+                                  label={rec.programType === 'JOB_GUARANTEE' ? 'Job Guarantee' : 'Main Course'}
+                                  size="small"
+                                  color={rec.programType === 'JOB_GUARANTEE' ? 'secondary' : 'default'}
+                                  variant="outlined"
+                                  sx={{ fontWeight: 600 }}
+                                />
+                              </TableCell>
+                              <TableCell>{rec.courseName}</TableCell>
+                              <TableCell>Batch #{rec.batchNumber}</TableCell>
+                              <TableCell>
+                                <Chip
+                                  label={rec.status || 'UNMARKED'}
+                                  size="small"
+                                  color={
+                                    rec.status === 'PRESENT'
+                                      ? 'success'
+                                      : rec.status === 'ABSENT'
+                                      ? 'error'
+                                      : rec.status === 'LEAVE'
+                                      ? 'warning'
+                                      : 'default'
+                                  }
+                                  sx={{ fontWeight: 700 }}
+                                />
+                              </TableCell>
+                              <TableCell>{rec.remarks || '-'}</TableCell>
+                            </TableRow>
+                          ))
+                      )
+                    )}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </CardContent>
+          </Card>
+        </Stack>
       )}
 
       {/* Status Dialog */}

@@ -14,6 +14,7 @@ import { BatchListPage } from './pages/batches/BatchListPage';
 import { StudentListPage } from './pages/students/StudentListPage';
 import { AddStudentPage } from './pages/students/AddStudentPage';
 import { StudentDetailsPage } from './pages/students/StudentDetailsPage';
+import { AttendancePage } from './pages/attendance/AttendancePage';
 import { UnauthorizedPage } from './pages/UnauthorizedPage';
 
 const theme = createTheme({
@@ -145,7 +146,7 @@ export const App: React.FC = () => {
                 path="/attendance"
                 element={
                   <ProtectedRoute requiredPermission="ATTENDANCE_VIEW">
-                    <PlaceholderPage title="Attendance" phase="Phase 5" />
+                    <AttendancePage />
                   </ProtectedRoute>
                 }
               />

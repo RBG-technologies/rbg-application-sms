@@ -151,27 +151,63 @@ CREATE TABLE `students` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -----------------------------------------------------------------------
--- 4. Attendance
+-- 4. Attendance & Job Guarantee Management
 -- -----------------------------------------------------------------------
+
+-- Job Guarantee Enrollments
+DROP TABLE IF EXISTS `job_guarantee_enrollments`;
+CREATE TABLE `job_guarantee_enrollments` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `student_id` BIGINT NOT NULL,
+    `enrollment_date` DATE NOT NULL,
+    `start_date` DATE NOT NULL,
+    `end_date` DATE NULL,
+    `status` VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    `remarks` VARCHAR(255) NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `created_by` BIGINT NULL,
+    `updated_by` BIGINT NULL,
+    CONSTRAINT `fk_jge_student` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE,
+    INDEX `idx_jge_student_id` (`student_id`),
+    INDEX `idx_jge_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Institute Holidays & Calendar Events
+DROP TABLE IF EXISTS `institute_holidays`;
+CREATE TABLE `institute_holidays` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `holiday_date` DATE NOT NULL,
+    `holiday_name` VARCHAR(100) NOT NULL,
+    `day_type` VARCHAR(30) NOT NULL DEFAULT 'HOLIDAY',
+    `program_type` VARCHAR(30) NULL,
+    `remarks` VARCHAR(255) NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `created_by` BIGINT NULL,
+    `updated_by` BIGINT NULL,
+    INDEX `idx_holiday_date` (`holiday_date`),
+    INDEX `idx_holiday_program` (`program_type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Attendance
 DROP TABLE IF EXISTS `attendance`;
 CREATE TABLE `attendance` (
     `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
     `student_id` BIGINT NOT NULL,
-    `batch_id` BIGINT NOT NULL,
     `attendance_date` DATE NOT NULL,
-    `status` ENUM('PRESENT', 'ABSENT', 'LEAVE') NOT NULL,
+    `program_type` VARCHAR(30) NOT NULL DEFAULT 'MAIN_COURSE',
+    `status` VARCHAR(20) NOT NULL,
     `remarks` VARCHAR(255) NULL,
-    `marked_by` BIGINT NOT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    UNIQUE KEY `uk_student_batch_date` (`student_id`, `batch_id`, `attendance_date`),
+    `created_by` BIGINT NULL,
+    `updated_by` BIGINT NULL,
+    CONSTRAINT `uk_attendance_student_date_program` UNIQUE (`student_id`, `attendance_date`, `program_type`),
     CONSTRAINT `fk_attendance_student` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE,
-    CONSTRAINT `fk_attendance_batch` FOREIGN KEY (`batch_id`) REFERENCES `batches` (`id`),
-    CONSTRAINT `fk_attendance_user` FOREIGN KEY (`marked_by`) REFERENCES `users` (`id`),
+    INDEX `idx_attendance_student_id` (`student_id`),
     INDEX `idx_attendance_date` (`attendance_date`),
-    INDEX `idx_attendance_batch` (`batch_id`)
+    INDEX `idx_attendance_program_date` (`program_type`, `attendance_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -----------------------------------------------------------------------
