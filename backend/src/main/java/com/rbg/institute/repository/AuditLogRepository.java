@@ -30,9 +30,9 @@ public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
            "(:search IS NULL OR :search = '' OR " +
            " LOWER(a.entityId) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
            " LOWER(a.description) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
-           " LOWER(a.action) LIKE LOWER(CONCAT('%', :search, '%'))) AND " +
-           "(:fromDate IS NULL OR a.createdAt >= :fromDate) AND " +
-           "(:toDate IS NULL OR a.createdAt <= :toDate)")
+           "LOWER(a.action) LIKE LOWER(CONCAT('%', :search, '%'))) AND " +
+           "a.createdAt >= :fromDate AND " +
+           "a.createdAt <= :toDate")
     Page<AuditLog> searchAuditLogs(
             @Param("userId") Long userId,
             @Param("action") String action,
