@@ -77,8 +77,12 @@ public class AuditService {
 
         Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
 
-        LocalDateTime fromDateTime = req.getFromDate() != null ? req.getFromDate().atStartOfDay() : null;
-        LocalDateTime toDateTime = req.getToDate() != null ? req.getToDate().atTime(LocalTime.MAX) : null;
+        LocalDateTime fromDateTime = req.getFromDate() != null
+                ? req.getFromDate().atStartOfDay()
+                : LocalDateTime.of(1970, 1, 1, 0, 0);
+        LocalDateTime toDateTime = req.getToDate() != null
+                ? req.getToDate().atTime(LocalTime.MAX)
+                : LocalDateTime.of(2999, 12, 31, 23, 59, 59);
 
         String search = (req.getSearch() != null && !req.getSearch().trim().isEmpty()) ? req.getSearch().trim() : null;
         String action = (req.getAction() != null && !req.getAction().trim().isEmpty()) ? req.getAction().trim() : null;
