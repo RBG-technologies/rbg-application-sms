@@ -9,6 +9,7 @@ BEGIN
         SELECT tablename
         FROM pg_tables
         WHERE schemaname = 'public'
+          AND tablename <> 'flyway_schema_history'
     LOOP
         EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', tbl.tablename);
         IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
