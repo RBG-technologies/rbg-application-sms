@@ -1,12 +1,11 @@
 package com.rbg.institute.service;
 
-import com.rbg.institute.dto.student.CreateStudentRequest;
-import com.rbg.institute.dto.student.StudentDto;
-import com.rbg.institute.dto.student.StudentStatusUpdateRequest;
-import com.rbg.institute.dto.student.UpdateStudentRequest;
+import com.rbg.institute.dto.student.*;
 import com.rbg.institute.enums.StudentStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import java.util.List;
 
 public interface StudentService {
 
@@ -29,4 +28,10 @@ public interface StudentService {
     StudentDto updateStudent(Long id, UpdateStudentRequest request, Long currentUserId, String ipAddress);
 
     StudentDto updateStudentStatus(Long id, StudentStatusUpdateRequest request, Long currentUserId, String ipAddress);
+
+    ProfileCompletenessDto getProfileCompleteness(Long studentId);
+
+    DuplicateCheckResponse checkDuplicate(DuplicateCheckRequest request);
+
+    List<StudentTimelineEventDto> getStudentTimeline(Long studentId);
 }

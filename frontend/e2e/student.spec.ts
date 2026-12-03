@@ -29,21 +29,21 @@ test.describe('Phase 5 — Student Management & RBG ID Generation Suite', () => 
     await expect(page).toHaveURL(/.*\/dashboard/);
 
     // 2. Navigate to Students
-    await page.locator('nav >> text=Students').click();
+    await page.getByRole('button', { name: 'Students' }).first().click();
     await expect(page).toHaveURL(/.*\/students/);
-    await expect(page.locator('text=Student Management')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Student Management' })).toBeVisible();
 
     // 3. Open Registration Form
-    await page.click('button:has-text("Add Student")');
+    await page.getByRole('button', { name: 'Add Student' }).click();
     await expect(page).toHaveURL(/.*\/students\/new/);
     await expect(page.locator('text=Register New Student')).toBeVisible();
 
     // 4. Select Course (cascades to Batch dropdown)
-    await page.click('div:has-text("Academic Course") >> [role="combobox"]');
-    await page.locator('li[role="option"]').first().click();
+    await page.getByLabel('Academic Course').click();
+    await page.locator('li[role="option"]:has-text("Automation Testing")').first().click();
 
     // Select Batch
-    await page.click('div:has-text("Training Batch") >> [role="combobox"]');
+    await page.getByLabel('Training Batch').click();
     await page.locator('li[role="option"]').first().click();
 
     // 5. Fill Student Details
@@ -72,8 +72,8 @@ test.describe('Phase 5 — Student Management & RBG ID Generation Suite', () => 
     // 8. Navigate to 360° Student Profile
     await page.click('button:has-text("View Student 360° Profile")');
     await expect(page).toHaveURL(/.*\/students\/\d+/);
-    await expect(page.locator(`text=${studentName}`)).toBeVisible();
-    await expect(page.locator(`text=${generatedCode}`)).toBeVisible();
+    await expect(page.locator(`text=${studentName}`).first()).toBeVisible();
+    await expect(page.locator(`text=${generatedCode}`).first()).toBeVisible();
     await expect(page.locator('text=360° Overview')).toBeVisible();
   });
 
@@ -86,9 +86,9 @@ test.describe('Phase 5 — Student Management & RBG ID Generation Suite', () => 
     await expect(page).toHaveURL(/.*\/dashboard/);
 
     // 2. Navigate to Students
-    await page.locator('nav >> text=Students').click();
+    await page.getByRole('button', { name: 'Students' }).first().click();
     await expect(page).toHaveURL(/.*\/students/);
-    await expect(page.locator('text=Student Management')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Student Management' })).toBeVisible();
 
     // Verify Add Student button is hidden for trainer
     await expect(page.locator('button:has-text("Add Student")')).not.toBeVisible();

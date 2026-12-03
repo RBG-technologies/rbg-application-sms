@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # 1. Database Tier: MySQL 8.0 with persistent storage and health check
+  mysql:
+    image: mysql:8.0
+    container_name: rbg_mysql
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-rbg_technologies}
+      MYSQL_USER: ${MYSQL_USER:-rbg_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - rbg_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - rbg_network
+
+  # 2. Application Tier: Spring Boot 3.3 Backend running on Eclipse Temurin 21 JRE
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rbg_backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-staging}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-rbg_technologies}
+      DB_USERNAME: ${MYSQL_USER:-rbg_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - rbg_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - rbg_network
+
+  # 3. Web & Proxy Tier: React 18 SPA served via Nginx with API reverse proxy
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rbg_frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:80/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - rbg_network
+
+volumes:
+  rbg_mysql_data:
+    name: rbg_mysql_data
+    driver: local
+  rbg_uploads:
+    name: rbg_uploads
+    driver: local
+
+networks:
+  rbg_network:
+    name: rbg_network
+    driver: bridge

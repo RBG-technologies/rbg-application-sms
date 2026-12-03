@@ -1,14 +1,13 @@
 package com.rbg.institute.controller;
 
 import com.rbg.institute.dto.ApiResponse;
-import com.rbg.institute.dto.student.CreateStudentRequest;
-import com.rbg.institute.dto.student.StudentDto;
-import com.rbg.institute.dto.student.StudentStatusUpdateRequest;
-import com.rbg.institute.dto.student.UpdateStudentRequest;
+import com.rbg.institute.dto.fee.StudentFeeProfileDto;
+import com.rbg.institute.dto.onlineexam.Student360ExamPerformanceDto;
+import com.rbg.institute.dto.student.*;
 import com.rbg.institute.enums.StudentStatus;
 import com.rbg.institute.security.CustomUserDetails;
-import com.rbg.institute.dto.onlineexam.Student360ExamPerformanceDto;
 import com.rbg.institute.service.ExamEvaluationService;
+import com.rbg.institute.service.FeeService;
 import com.rbg.institute.service.StudentService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -17,12 +16,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
-import com.rbg.institute.dto.fee.StudentFeeProfileDto;
-import com.rbg.institute.service.FeeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/students")
@@ -78,7 +77,7 @@ public class StudentController {
         String ipAddress = servletRequest.getRemoteAddr();
         StudentDto created = studentService.createStudent(request, userDetails.getId(), ipAddress);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Student created successfully", created));
+                .body(ApiResponse.success("Student registered successfully", created));
     }
 
     @PutMapping("/{id}")
@@ -123,5 +122,27 @@ public class StudentController {
     ) {
         StudentFeeProfileDto profile = feeService.getStudentFeeProfile(id);
         return ResponseEntity.ok(ApiResponse.success(profile));
+    }
+
+    @GetMapping("/{id}/completeness")
+    @PreAuthorize("hasAuthority('STUDENT_VIEW')")
+    public ResponseEntity<ApiResponse<ProfileCompletenessDto>> getProfileCompleteness(@PathVariable Long id) {
+        ProfileCompletenessDto completeness = studentService.getProfileCompleteness(id);
+        return ResponseEntity.ok(ApiResponse.success(completeness));
+    }
+
+    @PostMapping("/check-duplicate")
+    @PreAuthorize("hasAnyAuthority('STUDENT_CREATE', 'STUDENT_UPDATE', 'ROLE_ADMIN', 'ROLE_SUPER_ADMIN', 'ROLE_COUNSELLOR')")
+    public ResponseEntity<ApiResponse<DuplicateCheckResponse>> checkDuplicate(
+            @RequestBody DuplicateCheckRequest request) {
+        DuplicateCheckResponse response = studentService.checkDuplicate(request);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @GetMapping("/{id}/timeline")
+    @PreAuthorize("hasAuthority('STUDENT_VIEW')")
+    public ResponseEntity<ApiResponse<List<StudentTimelineEventDto>>> getStudentTimeline(@PathVariable Long id) {
+        List<StudentTimelineEventDto> timeline = studentService.getStudentTimeline(id);
+        return ResponseEntity.ok(ApiResponse.success(timeline));
     }
 }

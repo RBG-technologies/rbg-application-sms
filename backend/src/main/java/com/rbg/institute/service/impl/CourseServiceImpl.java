@@ -12,6 +12,8 @@ import com.rbg.institute.repository.CourseRepository;
 import com.rbg.institute.service.AuditService;
 import com.rbg.institute.service.CourseService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -37,6 +39,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = "courses", key = "'active'")
     public List<CourseDto> getActiveCourses() {
         return courseRepository.findByActiveTrueOrderByCourseNameAsc().stream()
                 .map(this::mapToDto)
@@ -45,6 +48,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = "courses", key = "#id")
     public CourseDto getCourseById(Long id) {
         Course course = courseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
@@ -53,6 +57,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     @Transactional
+    @CacheEvict(value = "courses", allEntries = true)
     public CourseDto createCourse(CreateCourseRequest request, Long currentUserId, String ipAddress) {
         String trimmedName = request.getCourseName().trim();
         if (courseRepository.existsByCourseNameIgnoreCase(trimmedName)) {
@@ -85,6 +90,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     @Transactional
+    @CacheEvict(value = "courses", allEntries = true)
     public CourseDto updateCourse(Long id, UpdateCourseRequest request, Long currentUserId, String ipAddress) {
         Course course = courseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
@@ -121,6 +127,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     @Transactional
+    @CacheEvict(value = "courses", allEntries = true)
     public CourseDto updateCourseStatus(Long id, Boolean active, Long currentUserId, String ipAddress) {
         Course course = courseRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));

@@ -37,15 +37,23 @@ import AssessmentIcon from '@mui/icons-material/Assessment';
 import DescriptionIcon from '@mui/icons-material/Description';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import SettingsIcon from '@mui/icons-material/Settings';
+import HistoryIcon from '@mui/icons-material/History';
 import LogoutIcon from '@mui/icons-material/Logout';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import QuizIcon from '@mui/icons-material/Quiz';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
+import FactCheckIcon from '@mui/icons-material/FactCheck';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
+import NotificationsIcon from '@mui/icons-material/Notifications';
+import CampaignIcon from '@mui/icons-material/Campaign';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
+import EventNoteIcon from '@mui/icons-material/EventNote';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { GlobalStudentSearch } from '../components/common/GlobalStudentSearch';
+import { NotificationBell } from '../components/notifications/NotificationBell';
 
 const DRAWER_WIDTH = 250;
 
@@ -85,8 +93,9 @@ export const MainLayout: React.FC = () => {
   };
 
   const navItems: NavItem[] = [
-    { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard' },
+    { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard', permission: 'DASHBOARD_VIEW' },
     { text: 'Students', icon: <PeopleIcon />, path: '/students', permission: 'STUDENT_VIEW' },
+    { text: 'Follow-ups', icon: <EventNoteIcon />, path: '/follow-ups', permission: 'FOLLOW_UP_VIEW' },
     { text: 'Courses', icon: <SchoolIcon />, path: '/courses', permission: 'COURSE_VIEW' },
     { text: 'Batches', icon: <ClassIcon />, path: '/batches', permission: 'BATCH_VIEW' },
     { text: 'Attendance', icon: <EventAvailableIcon />, path: '/attendance', permission: 'ATTENDANCE_VIEW' },
@@ -103,9 +112,15 @@ export const MainLayout: React.FC = () => {
     { text: 'Interviews', icon: <MenuBookIcon />, path: '/interviews', permission: 'INTERVIEW_VIEW' },
     { text: 'Placement', icon: <WorkOutlineIcon />, path: '/placement', permission: 'PLACEMENT_VIEW' },
     { text: 'Documents', icon: <DescriptionIcon />, path: '/documents', permission: 'DOCUMENT_VIEW' },
+    { text: 'Eligibility', icon: <FactCheckIcon />, path: '/eligibility', permission: 'ELIGIBILITY_VIEW' },
     { text: 'Reports', icon: <AssessmentIcon />, path: '/reports', permission: 'REPORT_VIEW' },
+    { text: 'Notifications', icon: <NotificationsIcon />, path: '/notifications', permission: 'NOTIFICATION_VIEW' },
+    { text: 'Announcements', icon: <CampaignIcon />, path: '/announcements', permission: 'ANNOUNCEMENT_VIEW' },
+    { text: 'Fee Reminders', icon: <ReceiptLongIcon />, path: '/fee-reminders', permission: 'FEE_VIEW' },
+    { text: 'Attendance Alerts', icon: <WarningAmberIcon />, path: '/low-attendance', permission: 'ATTENDANCE_VIEW' },
     { text: 'Users', icon: <ManageAccountsIcon />, path: '/users', permission: 'USER_VIEW' },
     { text: 'Settings', icon: <SettingsIcon />, path: '/settings', permission: 'SYSTEM_SETTINGS' },
+    { text: 'Audit Logs', icon: <HistoryIcon />, path: '/audit-logs', permission: 'AUDIT_LOG_VIEW' },
   ];
 
   const visibleNavItems = navItems.filter((item) => {
@@ -116,11 +131,25 @@ export const MainLayout: React.FC = () => {
   const drawerContent = (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {/* Drawer Header */}
-      <Toolbar sx={{ px: 2, bgcolor: '#0f172a', color: '#ffffff' }}>
-        <SchoolIcon sx={{ color: '#38bdf8', mr: 1.5, fontSize: 28 }} />
+      <Toolbar sx={{ px: 2, bgcolor: '#0f172a', color: '#ffffff', minHeight: 64 }}>
+        <Box
+          component="img"
+          src="/rbg-emblem.png"
+          alt="RBG Technologies Logo"
+          sx={{
+            width: 44,
+            height: 44,
+            borderRadius: '50%',
+            objectFit: 'cover',
+            mr: 1.5,
+            border: '2px solid rgba(56, 189, 248, 0.45)',
+            boxShadow: '0 0 14px rgba(56, 189, 248, 0.3)',
+            flexShrink: 0,
+          }}
+        />
         <Box>
           <Typography variant="subtitle1" fontWeight={700} lineHeight={1.2}>
-            RBG Institute
+            RBG Technologies
           </Typography>
           <Typography variant="caption" sx={{ color: '#94a3b8' }}>
             Student Management
@@ -220,10 +249,18 @@ export const MainLayout: React.FC = () => {
           </IconButton>
 
           <Typography variant="h6" noWrap component="div" fontWeight={600} sx={{ display: { xs: 'none', sm: 'block' } }}>
-            {navItems.find((n) => n.path === location.pathname)?.text || 'RBG Institute'}
+            {navItems.find((n) => n.path === location.pathname)?.text || 'RBG Technologies'}
           </Typography>
 
-          <Stack direction="row" spacing={2} alignItems="center">
+          {/* Quick Global Student Search */}
+          {hasPermission('STUDENT_VIEW') && (
+            <Box sx={{ mx: 2, display: { xs: 'none', sm: 'block' } }}>
+              <GlobalStudentSearch />
+            </Box>
+          )}
+
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <NotificationBell />
             {user?.roles?.[0] && (
               <Chip
                 label={user.roles[0]}
@@ -231,7 +268,7 @@ export const MainLayout: React.FC = () => {
                 sx={{ bgcolor: '#eff6ff', color: '#1d4ed8', fontWeight: 600 }}
               />
             )}
-            <IconButton onClick={handleMenuOpen} size="small">
+            <IconButton aria-label="account menu" onClick={handleMenuOpen} size="small">
               <Avatar sx={{ bgcolor: '#1e40af', width: 36, height: 36, fontSize: '0.9rem' }}>
                 {user?.fullName ? user.fullName.charAt(0).toUpperCase() : 'U'}
               </Avatar>

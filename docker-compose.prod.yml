@@ -1,0 +1,137 @@
+version: '3.8'
+
+# ==============================================================================
+# RBG Technologies / RBG Institute Student Management System
+# Production Docker Compose Architecture
+# ==============================================================================
+
+services:
+  # 1. Database Tier: MySQL 8.0 (Strictly Internal - NEVER Expose Port 3306 Publicly)
+  mysql:
+    image: mysql:8.0
+    container_name: rbg_prod_mysql
+    restart: always
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-rbg_technologies}
+      MYSQL_USER: ${MYSQL_USER:-rbg_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: ${TIMEZONE:-UTC}
+    volumes:
+      - rbg_prod_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - rbg_prod_network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # 2. Application Tier: Spring Boot 3.3 Backend (Internal Network Only - Port 8080 Not Public)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rbg_prod_backend
+    restart: always
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-rbg_technologies}
+      DB_USERNAME: ${MYSQL_USER:-rbg_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+      UPLOAD_DIR: /app/uploads
+      APP_FRONTEND_URL: ${APP_FRONTEND_URL:-https://sms.rbginstitute.com}
+      SEED_DEMO_USERS: ${SEED_DEMO_USERS:-false}
+      INITIAL_ADMIN_USERNAME: ${INITIAL_ADMIN_USERNAME:-admin}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:-admin@rbginstitute.com}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - rbg_prod_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - rbg_prod_network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # 3. Public Entry Point: React 18 SPA + Nginx Reverse Proxy with TLS/HTTPS
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rbg_prod_frontend
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deployment/nginx/nginx.prod.conf:/etc/nginx/templates/default.conf.template:ro
+      - ./deployment/certbot/conf:/etc/letsencrypt:ro
+      - ./deployment/certbot/www:/var/www/certbot:ro
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:80/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - rbg_prod_network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # 4. Automated Let's Encrypt SSL/TLS Certificate Renewal Engine
+  certbot:
+    image: certbot/certbot:latest
+    container_name: rbg_prod_certbot
+    restart: unless-stopped
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    volumes:
+      - ./deployment/certbot/conf:/etc/letsencrypt
+      - ./deployment/certbot/www:/var/www/certbot
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  rbg_prod_mysql_data:
+    name: rbg_prod_mysql_data
+    driver: local
+  rbg_prod_uploads:
+    name: rbg_prod_uploads
+    driver: local
+
+networks:
+  rbg_prod_network:
+    name: rbg_prod_network
+    driver: bridge

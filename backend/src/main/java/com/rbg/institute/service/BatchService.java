@@ -1,5 +1,6 @@
 package com.rbg.institute.service;
 
+import com.rbg.institute.dto.batch.Batch360Dto;
 import com.rbg.institute.dto.batch.BatchDto;
 import com.rbg.institute.dto.batch.BatchStatusUpdateRequest;
 import com.rbg.institute.dto.batch.CreateBatchRequest;
@@ -17,6 +18,8 @@ public interface BatchService {
     List<BatchDto> getBatchesByCourseId(Long courseId);
 
     BatchDto getBatchById(Long id);
+
+    Batch360Dto getBatch360(Long id);
 
     BatchDto createBatch(CreateBatchRequest request, Long currentUserId, String ipAddress);
 

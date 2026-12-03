@@ -37,19 +37,28 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider tokenProvider;
     private final AuditService auditService;
+    private final com.rbg.institute.security.LoginAttemptService loginAttemptService;
 
     @Override
     @Transactional
     public LoginResponse login(LoginRequest request, String ipAddress) {
         String identifier = request.getUsername().trim();
 
+        // 1. Brute-force lockout verification
+        if (loginAttemptService.isBlocked(identifier)) {
+            auditService.logSecurityEvent(null, "LOGIN_BLOCKED_RATE_LIMIT", identifier, ipAddress);
+            throw new BadCredentialsException("Account is temporarily locked due to consecutive failed login attempts. Please try again in 15 minutes.");
+        }
+
         User user = userRepository.findByUsernameOrEmailWithRolesAndPermissions(identifier)
                 .orElseThrow(() -> {
+                    loginAttemptService.loginFailed(identifier);
                     auditService.logSecurityEvent(null, "LOGIN_FAILURE", identifier, ipAddress);
                     return new BadCredentialsException("Invalid username or password");
                 });
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+            loginAttemptService.loginFailed(identifier);
             auditService.logSecurityEvent(user.getId(), "LOGIN_FAILURE", user.getUsername(), ipAddress);
             throw new BadCredentialsException("Invalid username or password");
         }
@@ -58,6 +67,9 @@ public class AuthServiceImpl implements AuthService {
             auditService.logSecurityEvent(user.getId(), "LOGIN_FAILURE_INACTIVE", user.getUsername(), ipAddress);
             throw new DisabledException("User account is inactive");
         }
+
+        // Reset failed attempt counter upon valid login
+        loginAttemptService.loginSucceeded(identifier);
 
         CustomUserDetails userDetails = new CustomUserDetails(user);
         String accessToken = tokenProvider.generateAccessToken(userDetails);

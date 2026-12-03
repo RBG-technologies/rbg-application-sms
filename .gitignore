@@ -40,6 +40,8 @@ frontend/npm-debug.log*
 frontend/yarn-debug.log*
 frontend/yarn-error.log*
 frontend/pnpm-debug.log*
+frontend/test-results/
+frontend/playwright-report/
 
 # IDE & Editors
 .idea/
@@ -57,6 +59,18 @@ Thumbs.db
 
 # Environment secrets
 .env
+.env.production
+.env.*.production
 *.env.local
 secrets/
 uploads/
+backups/
+deployment/certbot/
+deployment/.deploy.lock
+
+# Certificates & Keys
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12

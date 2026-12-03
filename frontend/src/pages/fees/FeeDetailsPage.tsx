@@ -554,14 +554,59 @@ export const FeeDetailsPage: React.FC = () => {
               </Alert>
             )}
 
+            {/* Student & Course Summary */}
+            <Box sx={{ mb: 2, p: 1.5, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #e2e8f0' }}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Box>
+                  <Typography variant="body2" fontWeight={700} color="#0f172a">
+                    {fee.studentName}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {fee.courseName} | {fee.batchName || `Batch #${fee.batchId}`}
+                  </Typography>
+                </Box>
+                <Chip
+                  label={fee.studentRbgId || `ID #${fee.studentId}`}
+                  size="small"
+                  color="primary"
+                  sx={{ fontWeight: 700 }}
+                />
+              </Stack>
+            </Box>
+
+            {/* Real-time Balance Calculation Preview */}
             <Card sx={{ bgcolor: '#eff6ff', border: '1px solid #bfdbfe', mb: 2.5, borderRadius: 2 }}>
               <CardContent sx={{ py: 1.5 }}>
-                <Typography variant="caption" color="text.secondary" fontWeight={700}>
-                  CURRENT OUTSTANDING BALANCE
-                </Typography>
-                <Typography variant="h5" fontWeight={800} color="#1e40af">
-                  {formatCurrency(fee.balanceAmount)}
-                </Typography>
+                <Grid container spacing={1} alignItems="center">
+                  <Grid item xs={4}>
+                    <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                      Outstanding Before
+                    </Typography>
+                    <Typography variant="body1" fontWeight={700} color="#1e40af">
+                      {formatCurrency(fee.balanceAmount)}
+                    </Typography>
+                  </Grid>
+                  <Grid item xs={4}>
+                    <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                      Payment
+                    </Typography>
+                    <Typography variant="body1" fontWeight={700} color="#16a34a">
+                      {formatCurrency(payAmount || 0)}
+                    </Typography>
+                  </Grid>
+                  <Grid item xs={4}>
+                    <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                      Outstanding After
+                    </Typography>
+                    <Typography
+                      variant="body1"
+                      fontWeight={800}
+                      color={fee.balanceAmount - (payAmount || 0) <= 0 ? '#16a34a' : '#dc2626'}
+                    >
+                      {formatCurrency(Math.max(0, fee.balanceAmount - (payAmount || 0)))}
+                    </Typography>
+                  </Grid>
+                </Grid>
               </CardContent>
             </Card>
 
@@ -633,7 +678,7 @@ export const FeeDetailsPage: React.FC = () => {
             <Button
               type="submit"
               variant="contained"
-              disabled={paying || payAmount <= 0}
+              disabled={paying || payAmount <= 0 || payAmount > fee.balanceAmount}
               sx={{ bgcolor: '#16a34a', fontWeight: 700, '&:hover': { bgcolor: '#15803d' } }}
             >
               {paying ? 'Recording...' : 'Record Payment & Print Receipt'}

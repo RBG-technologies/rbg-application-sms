@@ -27,7 +27,23 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
     boolean existsByReceiptNumber(String receiptNumber);
 
-    @Query("SELECT p FROM Payment p " +
+    @Query(value = "SELECT p FROM Payment p " +
+           "JOIN FETCH p.student s " +
+           "JOIN FETCH p.studentFee sf " +
+           "LEFT JOIN FETCH sf.course c " +
+           "LEFT JOIN FETCH sf.batch b " +
+           "WHERE (:search IS NULL OR :search = '' OR " +
+           "       LOWER(p.receiptNumber) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
+           "       LOWER(s.studentCode) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
+           "       LOWER(s.fullName) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
+           "       LOWER(p.transactionReference) LIKE LOWER(CONCAT('%', :search, '%'))) " +
+           "AND (:courseId IS NULL OR c.id = :courseId) " +
+           "AND (:batchId IS NULL OR b.id = :batchId) " +
+           "AND (:method IS NULL OR p.paymentMethod = :method) " +
+           "AND (:status IS NULL OR p.status = :status) " +
+           "AND (:startDate IS NULL OR p.paymentDate >= :startDate) " +
+           "AND (:endDate IS NULL OR p.paymentDate <= :endDate)",
+           countQuery = "SELECT COUNT(p) FROM Payment p " +
            "JOIN p.student s " +
            "JOIN p.studentFee sf " +
            "LEFT JOIN sf.course c " +
@@ -52,5 +68,21 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
             @Param("startDate") LocalDate startDate,
             @Param("endDate") LocalDate endDate,
             Pageable pageable
+    );
+
+    @Query("SELECT YEAR(p.paymentDate), MONTH(p.paymentDate), SUM(p.amount) " +
+            "FROM Payment p JOIN p.studentFee sf LEFT JOIN sf.course c LEFT JOIN sf.batch b " +
+            "WHERE p.status = 'SUCCESS' " +
+            "AND (:courseId IS NULL OR c.id = :courseId) " +
+            "AND (:batchId IS NULL OR b.id = :batchId) " +
+            "AND (:startDate IS NULL OR p.paymentDate >= :startDate) " +
+            "AND (:endDate IS NULL OR p.paymentDate <= :endDate) " +
+            "GROUP BY YEAR(p.paymentDate), MONTH(p.paymentDate) " +
+            "ORDER BY YEAR(p.paymentDate) ASC, MONTH(p.paymentDate) ASC")
+    List<Object[]> aggregateMonthlyCollections(
+            @Param("courseId") Long courseId,
+            @Param("batchId") Long batchId,
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate
     );
 }

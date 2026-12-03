@@ -15,6 +15,7 @@ import com.rbg.institute.entity.User;
 import com.rbg.institute.enums.*;
 import com.rbg.institute.repository.BatchRepository;
 import com.rbg.institute.repository.CourseRepository;
+import com.rbg.institute.repository.JobGuaranteeEnrollmentRepository;
 import com.rbg.institute.repository.RoleRepository;
 import com.rbg.institute.repository.StudentRepository;
 import com.rbg.institute.repository.UserRepository;
@@ -65,6 +66,9 @@ class AttendanceManagementTest {
     private StudentRepository studentRepository;
 
     @Autowired
+    private JobGuaranteeEnrollmentRepository jobGuaranteeEnrollmentRepository;
+
+    @Autowired
     private UserRepository userRepository;
 
     @Autowired
@@ -87,6 +91,8 @@ class AttendanceManagementTest {
 
     @BeforeEach
     void setUp() throws Exception {
+        jobGuaranteeEnrollmentRepository.deleteAll();
+
         // 1. Setup Admin user
         Role adminRole = roleRepository.findByRoleName("ADMIN").orElseThrow();
         Role trainerRole = roleRepository.findByRoleName("TRAINER").orElseThrow();
@@ -161,6 +167,8 @@ class AttendanceManagementTest {
             b.setStatus(BatchStatus.ACTIVE);
             return batchRepository.save(b);
         });
+        batch76.setCourse(qaCourse);
+        batch76 = batchRepository.save(batch76);
 
         batch77 = batchRepository.findByBatchNumber(77).orElseGet(() -> {
             Batch b = new Batch();
@@ -172,14 +180,16 @@ class AttendanceManagementTest {
             b.setStatus(BatchStatus.ACTIVE);
             return batchRepository.save(b);
         });
+        batch77.setCourse(javaCourse);
+        batch77 = batchRepository.save(batch77);
 
         // 4. Setup Students
         studentRahul = studentRepository.findByStudentCode("RBG760001").orElseGet(() -> {
             Student s = new Student();
             s.setStudentCode("RBG760001");
             s.setFullName("Rahul Sharma");
-            s.setPhone("9876543210");
-            s.setEmail("rahul.sharma@example.com");
+            s.setPhone("9988776655");
+            s.setEmail("rahul.attendance@example.com");
             s.setGender(Gender.MALE);
             s.setExperienceType(ExperienceType.FRESHER);
             s.setBatch(batch76);
@@ -187,6 +197,10 @@ class AttendanceManagementTest {
             s.setJobGuarantee(false);
             return studentRepository.save(s);
         });
+        studentRahul.setBatch(batch76);
+        studentRahul.setPhone("9988776655");
+        studentRahul.setEmail("rahul.attendance@example.com");
+        studentRahul = studentRepository.save(studentRahul);
 
         studentPriya = studentRepository.findByStudentCode("RBG760002").orElseGet(() -> {
             Student s = new Student();

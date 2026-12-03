@@ -41,6 +41,11 @@ public class CreateBatchRequest {
     @Size(max = 100, message = "Trainer name cannot exceed 100 characters")
     private String trainerName;
 
+    private Long trainerUserId;
+
+    @Builder.Default
+    private Integer maxCapacity = 30;
+
     @Builder.Default
     private BatchStatus status = BatchStatus.PLANNED;
 }

@@ -25,6 +25,11 @@ public class BatchDto {
     private LocalDate endDate;
     private String timing;
     private String trainerName;
+    private Long trainerUserId;
+    private String trainerUserName;
+    private Integer maxCapacity;
+    private Integer enrolledStudents;
+    private Integer availableSeats;
     private BatchStatus status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

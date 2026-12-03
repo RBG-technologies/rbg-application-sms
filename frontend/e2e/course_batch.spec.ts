@@ -26,7 +26,7 @@ test.describe('Phase 4 — Course & Batch Management Suite', () => {
     await expect(page).toHaveURL(/.*\/dashboard/);
 
     // 2. Navigate to Courses
-    await page.locator('nav >> text=Courses').click();
+    await page.getByRole('button', { name: 'Courses' }).first().click();
     await expect(page).toHaveURL(/.*\/courses/);
     await expect(page.locator('text=Course Management')).toBeVisible();
 
@@ -36,9 +36,9 @@ test.describe('Phase 4 — Course & Batch Management Suite', () => {
 
     // 4. Fill form
     const randomCourseName = `Automated Testing Course ${Date.now()}`;
-    await page.fill('input[placeholder*="Java Full Stack"]', randomCourseName);
-    await page.fill('input[placeholder*="6 Months"]', '6 Months');
-    await page.fill('input[type="number"]', '45000');
+    await page.getByLabel(/^Course Name/).fill(randomCourseName);
+    await page.getByLabel(/^Duration/).fill('6 Months');
+    await page.getByLabel(/^Standard Course Fee/).fill('45000');
     await page.click('button:has-text("Create Course")');
 
     // 5. Verify success notification and course in list
@@ -55,7 +55,7 @@ test.describe('Phase 4 — Course & Batch Management Suite', () => {
     await expect(page).toHaveURL(/.*\/dashboard/);
 
     // 2. Navigate to Batches
-    await page.locator('nav >> text=Batches').click();
+    await page.getByRole('button', { name: 'Batches' }).first().click();
     await expect(page).toHaveURL(/.*\/batches/);
     await expect(page.locator('text=Batch Management')).toBeVisible();
 
@@ -63,12 +63,17 @@ test.describe('Phase 4 — Course & Batch Management Suite', () => {
     await page.click('button:has-text("Add Batch")');
     await expect(page.locator('text=Schedule New Batch')).toBeVisible();
 
-    // 4. Fill batch form with positive numeric batch number
+    // 4. Fill batch form with positive numeric batch number and select course
     const uniqueBatchNumber = Math.floor(1000 + Math.random() * 9000);
-    await page.fill('input[placeholder="76"]', uniqueBatchNumber.toString());
-    await page.fill('input[placeholder*="Java Full Stack - Morning 76"]', `Batch ${uniqueBatchNumber} Morning`);
-    await page.fill('input[placeholder="10:00 AM - 12:00 PM"]', '10:00 AM - 12:00 PM');
-    await page.fill('input[placeholder="Trainer name"]', 'John Trainer');
+    await page.getByLabel(/^Batch Number/).fill(uniqueBatchNumber.toString());
+
+    // Select course from dropdown
+    await page.getByLabel(/^Academic Course/).click();
+    await page.locator('.MuiMenuItem-root').first().click();
+
+    await page.getByLabel(/^Batch Name/).fill(`Batch ${uniqueBatchNumber} Morning`);
+    await page.getByLabel(/^Daily Timing/).fill('10:00 AM - 12:00 PM');
+    await page.getByLabel(/^Start Date/).fill('2026-10-01');
 
     await page.click('button:has-text("Create Batch")');
 
@@ -86,14 +91,14 @@ test.describe('Phase 4 — Course & Batch Management Suite', () => {
     await expect(page).toHaveURL(/.*\/dashboard/);
 
     // 2. Navigate to Courses
-    await page.locator('nav >> text=Courses').click();
+    await page.getByRole('button', { name: 'Courses' }).first().click();
     await expect(page).toHaveURL(/.*\/courses/);
     await expect(page.locator('text=Course Management')).toBeVisible();
     // Verify Add Course button is not visible for trainer
     await expect(page.locator('button:has-text("Add Course")')).not.toBeVisible();
 
     // 3. Navigate to Batches
-    await page.locator('nav >> text=Batches').click();
+    await page.getByRole('button', { name: 'Batches' }).first().click();
     await expect(page).toHaveURL(/.*\/batches/);
     await expect(page.locator('text=Batch Management')).toBeVisible();
     // Verify Add Batch button is not visible for trainer

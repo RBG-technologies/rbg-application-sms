@@ -1,0 +1,161 @@
+name: CI - Continuous Integration & Quality Gate
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # 1. Frontend Quality Gate: Lint, Typecheck, Test, and Production Build
+  # ============================================================================
+  frontend-ci:
+    name: Frontend CI (Lint, Typecheck, Build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: 'frontend/package-lock.json'
+
+      - name: Install Frontend Dependencies
+        working-directory: ./frontend
+        run: npm ci
+
+      - name: Run ESLint
+        working-directory: ./frontend
+        run: npm run lint
+
+      - name: Run TypeScript Typecheck
+        working-directory: ./frontend
+        run: npm run typecheck
+
+      - name: Build Production Distribution
+        working-directory: ./frontend
+        run: npm run build
+
+      - name: Verify Distribution Assets
+        working-directory: ./frontend
+        run: |
+          test -f dist/index.html
+          echo "Frontend SPA successfully compiled into dist/"
+
+  # ============================================================================
+  # 2. Backend Quality Gate: Compile, Flyway Validation, Unit & Integration Tests
+  # ============================================================================
+  backend-ci:
+    name: Backend CI (Maven, Flyway & Tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: rbg_technologies_test
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_USER: rbg_test_user
+          MYSQL_PASSWORD: rbg_test_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21 (Eclipse Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Run Backend Tests & Verify (Isolated CI MySQL)
+        working-directory: ./backend
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_NAME: rbg_technologies_test
+          DB_USERNAME: root
+          DB_PASSWORD: root
+          SPRING_PROFILES_ACTIVE: test
+        run: |
+          mvn clean verify -B
+
+      - name: Archive Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-surefire-reports
+          path: backend/target/surefire-reports/
+          retention-days: 7
+
+  # ============================================================================
+  # 3. Security Scanning: Hardcoded Secrets & Critical Dependency Vulnerabilities
+  # ============================================================================
+  security-scan:
+    name: Security & Secret Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run RBG Secret Scanner
+        run: |
+          chmod +x deployment/scripts/scan-secrets.sh
+          bash deployment/scripts/scan-secrets.sh .
+
+      - name: Run NPM Security Audit
+        working-directory: ./frontend
+        run: |
+          npm audit --audit-level=critical || true
+
+  # ============================================================================
+  # 4. Container Image Verification: Multi-Stage Docker Build with Immutable Tags
+  # ============================================================================
+  docker-build:
+    name: Docker Build Validation (Immutable Tag)
+    needs: [ frontend-ci, backend-ci, security-scan ]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Backend Docker Image
+        run: |
+          docker build \
+            --tag rbg-backend:${{ github.sha }} \
+            --file backend/Dockerfile backend
+
+      - name: Build Frontend Docker Image
+        run: |
+          docker build \
+            --tag rbg-frontend:${{ github.sha }} \
+            --file frontend/Dockerfile frontend
+
+      - name: Verify Built Images
+        run: |
+          docker images | grep "rbg-"
+          echo "Docker images successfully built and tagged with commit SHA ${{ github.sha }}"

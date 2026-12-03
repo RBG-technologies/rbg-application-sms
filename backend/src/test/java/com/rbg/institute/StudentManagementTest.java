@@ -16,6 +16,7 @@ import com.rbg.institute.enums.StudentStatus;
 import com.rbg.institute.repository.BatchRepository;
 import com.rbg.institute.repository.CourseRepository;
 import com.rbg.institute.repository.RoleRepository;
+import com.rbg.institute.repository.StudentRepository;
 import com.rbg.institute.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -49,6 +50,9 @@ class StudentManagementTest {
     private MockMvc mockMvc;
 
     @Autowired
+    private StudentRepository studentRepository;
+
+    @Autowired
     private BatchRepository batchRepository;
 
     @Autowired
@@ -73,6 +77,9 @@ class StudentManagementTest {
 
     @BeforeEach
     void setUp() throws Exception {
+        studentRepository.findByPhone("9876543210").ifPresent(studentRepository::delete);
+        studentRepository.findByEmail("rahul.sharma@example.com").ifPresent(studentRepository::delete);
+
         Role adminRole = roleRepository.findByRoleName("ADMIN").orElseThrow();
         Role trainerRole = roleRepository.findByRoleName("TRAINER").orElseThrow();
 

@@ -1,5 +1,5 @@
 import client from './client';
-import { Batch, BatchStatus, CreateBatchPayload, UpdateBatchPayload } from '../types/batch';
+import { Batch, Batch360, BatchStatus, CreateBatchPayload, UpdateBatchPayload } from '../types/batch';
 
 interface GetBatchesParams {
   courseId?: number;
@@ -20,6 +20,11 @@ export const batchApi = {
 
   getBatchById: async (id: number): Promise<Batch> => {
     const response = await client.get(`/batches/${id}`);
+    return response.data.data;
+  },
+
+  getBatch360: async (id: number): Promise<Batch360> => {
+    const response = await client.get(`/batches/${id}/360`);
     return response.data.data;
   },
 

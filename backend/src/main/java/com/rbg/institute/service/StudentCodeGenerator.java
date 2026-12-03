@@ -26,7 +26,7 @@ public class StudentCodeGenerator {
      * @return Generated unique, sequential student code.
      */
     @Transactional
-    public String generateStudentCode(Batch batch) {
+    public synchronized String generateStudentCode(Batch batch) {
         if (batch == null || batch.getBatchNumber() == null) {
             throw new IllegalArgumentException("Cannot generate student code for null batch or batch without number");
         }

@@ -115,11 +115,9 @@ public class StudentExamController {
 
         // 3. Try finding by email
         if (userDetails.getEmail() != null) {
-            var allStudents = studentRepository.findAll();
-            for (Student s : allStudents) {
-                if (userDetails.getEmail().equalsIgnoreCase(s.getEmail())) {
-                    return s;
-                }
+            var byEmail = studentRepository.findByEmail(userDetails.getEmail());
+            if (byEmail.isPresent()) {
+                return byEmail.get();
             }
         }
 

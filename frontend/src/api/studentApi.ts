@@ -1,5 +1,15 @@
 import client from './client';
-import { CreateStudentPayload, Student, StudentStatus, UpdateStudentPayload } from '../types/student';
+import {
+  CreateStudentPayload,
+  DuplicateCheckResult,
+  ProfileCompleteness,
+  Student,
+  StudentImportPreview,
+  StudentImportResult,
+  StudentStatus,
+  StudentTimelineEvent,
+  UpdateStudentPayload,
+} from '../types/student';
 
 interface GetStudentsParams {
   search?: string;
@@ -42,6 +52,66 @@ export const studentApi = {
 
   updateStudentStatus: async (id: number, status: StudentStatus): Promise<Student> => {
     const response = await client.patch(`/students/${id}/status`, { status });
+    return response.data.data;
+  },
+
+  // Phase 20: Completeness, Duplicate Check, Timeline
+  getProfileCompleteness: async (id: number): Promise<ProfileCompleteness> => {
+    const response = await client.get(`/students/${id}/completeness`);
+    return response.data.data;
+  },
+
+  checkDuplicate: async (phone?: string, email?: string, excludeStudentId?: number): Promise<DuplicateCheckResult> => {
+    const response = await client.post('/students/check-duplicate', {
+      phone,
+      email,
+      excludeStudentId,
+    });
+    return response.data.data;
+  },
+
+  getStudentTimeline: async (id: number): Promise<StudentTimelineEvent[]> => {
+    const response = await client.get(`/students/${id}/timeline`);
+    return response.data.data;
+  },
+
+  // Phase 20: Bulk Import
+  downloadImportTemplate: async (): Promise<void> => {
+    const response = await client.get('/students/import/template', {
+      responseType: 'blob',
+    });
+    const blob = new Blob([response.data], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
+    const downloadUrl = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.setAttribute('download', 'Student_Import_Template.xlsx');
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(downloadUrl);
+  },
+
+  previewImport: async (file: File): Promise<StudentImportPreview> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await client.post('/students/import/preview', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data.data;
+  },
+
+  executeImport: async (file: File): Promise<StudentImportResult> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await client.post('/students/import/execute', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
     return response.data.data;
   },
 };

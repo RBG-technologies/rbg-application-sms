@@ -28,7 +28,7 @@ public class StudentSelfFeeController {
     private final PaymentService paymentService;
     private final StudentRepository studentRepository;
 
-    @GetMapping("/my-profile")
+    @GetMapping({"/my-profile", "/my-fees"})
     @PreAuthorize("hasAuthority('STUDENT_FEE_VIEW')")
     public ResponseEntity<ApiResponse<StudentFeeProfileDto>> getMyFeeProfile(
             @AuthenticationPrincipal CustomUserDetails userDetails

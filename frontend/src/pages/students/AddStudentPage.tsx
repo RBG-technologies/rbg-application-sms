@@ -32,7 +32,7 @@ import { courseApi } from '../../api/courseApi';
 import { batchApi } from '../../api/batchApi';
 import { Course } from '../../types/course';
 import { Batch } from '../../types/batch';
-import { CreateStudentPayload, ExperienceType, Gender, Student } from '../../types/student';
+import { CreateStudentPayload, ExperienceType, Gender, Student, DuplicateMatch } from '../../types/student';
 
 export const AddStudentPage: React.FC = () => {
   const navigate = useNavigate();
@@ -67,6 +67,33 @@ export const AddStudentPage: React.FC = () => {
   const [createdStudent, setCreatedStudent] = useState<Student | null>(null);
   const [successDialogOpen, setSuccessDialogOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Duplicate Check State
+  const [duplicateWarning, setDuplicateWarning] = useState<{
+    phone?: DuplicateMatch;
+    email?: DuplicateMatch;
+  }>({});
+
+  const checkDuplicateField = async (type: 'phone' | 'email', value: string) => {
+    if (!value || value.trim().length < 5) return;
+    try {
+      const res = await studentApi.checkDuplicate(
+        type === 'phone' ? value.trim() : undefined,
+        type === 'email' ? value.trim() : undefined
+      );
+      if (res.duplicateFound && res.matches && res.matches.length > 0) {
+        setDuplicateWarning((prev) => ({ ...prev, [type]: res.matches[0] }));
+      } else {
+        setDuplicateWarning((prev) => {
+          const next = { ...prev };
+          delete next[type];
+          return next;
+        });
+      }
+    } catch {
+      // Non-blocking background check
+    }
+  };
 
   // Fetch active courses and batches
   useEffect(() => {
@@ -324,10 +351,25 @@ export const AddStudentPage: React.FC = () => {
                     fullWidth
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onBlur={() => checkDuplicateField('phone', formData.phone)}
                     error={Boolean(formErrors.phone)}
                     helperText={formErrors.phone || 'Unique primary candidate phone'}
                     placeholder="e.g. 9876543210"
                   />
+                  {duplicateWarning.phone && (
+                    <Alert severity="warning" sx={{ mt: 1, py: 0.5 }}>
+                      <Typography variant="caption" display="block">
+                        Possible duplicate student found: <strong>{duplicateWarning.phone.fullName}</strong> ({duplicateWarning.phone.studentCode}).
+                      </Typography>
+                      <Button
+                        size="small"
+                        onClick={() => navigate(`/students/${duplicateWarning.phone?.id}`)}
+                        sx={{ p: 0, fontSize: '0.7rem', textTransform: 'none' }}
+                      >
+                        View Existing Student
+                      </Button>
+                    </Alert>
+                  )}
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
@@ -337,10 +379,25 @@ export const AddStudentPage: React.FC = () => {
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onBlur={() => checkDuplicateField('email', formData.email)}
                     error={Boolean(formErrors.email)}
                     helperText={formErrors.email || 'Candidate official email'}
                     placeholder="e.g. rahul@example.com"
                   />
+                  {duplicateWarning.email && (
+                    <Alert severity="warning" sx={{ mt: 1, py: 0.5 }}>
+                      <Typography variant="caption" display="block">
+                        Possible duplicate student found: <strong>{duplicateWarning.email.fullName}</strong> ({duplicateWarning.email.studentCode}).
+                      </Typography>
+                      <Button
+                        size="small"
+                        onClick={() => navigate(`/students/${duplicateWarning.email?.id}`)}
+                        sx={{ p: 0, fontSize: '0.7rem', textTransform: 'none' }}
+                      >
+                        View Existing Student
+                      </Button>
+                    </Alert>
+                  )}
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField

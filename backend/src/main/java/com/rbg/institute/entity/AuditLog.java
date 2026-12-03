@@ -33,6 +33,9 @@ public class AuditLog {
     @Column(name = "entity_id", length = 50)
     private String entityId;
 
+    @Column(name = "description", length = 255)
+    private String description;
+
     @Column(name = "old_values", columnDefinition = "JSON")
     private String oldValues;
 
@@ -42,7 +45,17 @@ public class AuditLog {
     @Column(name = "ip_address", length = 50)
     private String ipAddress;
 
+    @Column(name = "user_agent", length = 255)
+    private String userAgent;
+
+    @Column(name = "status", nullable = false, length = 20)
+    private String status = "SUCCESS";
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", insertable = false, updatable = false)
+    private User user;
 }

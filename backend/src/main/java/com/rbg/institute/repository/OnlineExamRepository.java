@@ -36,4 +36,13 @@ public interface OnlineExamRepository extends JpaRepository<OnlineExam, Long> {
     List<OnlineExam> findByBatchIdAndStatusIn(Long batchId, Collection<OnlineExamStatus> statuses);
 
     List<OnlineExam> findByBatchId(Long batchId);
+
+    @Query("SELECT e.status, COUNT(e) FROM OnlineExam e " +
+            "WHERE (:courseId IS NULL OR e.course.id = :courseId) " +
+            "AND (:batchId IS NULL OR e.batch.id = :batchId) " +
+            "GROUP BY e.status")
+    List<Object[]> countExamsGroupedByStatus(
+            @Param("courseId") Long courseId,
+            @Param("batchId") Long batchId
+    );
 }

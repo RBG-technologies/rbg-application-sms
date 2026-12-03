@@ -22,9 +22,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
+import lombok.extern.slf4j.Slf4j;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ExamEvaluationServiceImpl implements ExamEvaluationService {
@@ -37,6 +39,7 @@ public class ExamEvaluationServiceImpl implements ExamEvaluationService {
     private final UserRepository userRepository;
     private final AuditService auditService;
     private final ObjectMapper objectMapper;
+    private final com.rbg.institute.service.NotificationService notificationService;
 
     @Override
     @Transactional(readOnly = true)
@@ -246,6 +249,12 @@ public class ExamEvaluationServiceImpl implements ExamEvaluationService {
         onlineExamRepository.save(exam);
 
         auditService.logEvent(trainerUserId, "RESULT_PUBLISHED", "OnlineExam", examId.toString(), null, "Results published for: " + exam.getExamName(), null);
+
+        try {
+            notificationService.notifyResultsPublished(examId);
+        } catch (Exception e) {
+            log.warn("Fail-safe: Failed to trigger notification for published results on exam {}: {}", examId, e.getMessage());
+        }
     }
 
     @Override

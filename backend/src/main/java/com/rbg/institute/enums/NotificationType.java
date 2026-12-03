@@ -1,0 +1,13 @@
+package com.rbg.institute.enums;
+
+public enum NotificationType {
+    FEE_REMINDER,
+    LOW_ATTENDANCE,
+    EXAM_REMINDER,
+    EXAM_PUBLISHED,
+    RESULT_PUBLISHED,
+    PAYMENT_RECEIVED,
+    GENERAL_ANNOUNCEMENT,
+    FOLLOW_UP_DUE,
+    CERTIFICATE_GENERATED
+}

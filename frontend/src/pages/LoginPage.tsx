@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import {
   Box,
-  Card,
-  CardContent,
   TextField,
   Button,
   Typography,
@@ -10,29 +8,33 @@ import {
   IconButton,
   InputAdornment,
   Stack,
-  Divider,
   Chip,
   CircularProgress,
+  Checkbox,
+  FormControlLabel,
+  Container,
 } from '@mui/material';
-import SchoolIcon from '@mui/icons-material/School';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import SecurityIcon from '@mui/icons-material/Security';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { CodeExecutionBackground } from '../components/common/CodeExecutionBackground';
 
 export const LoginPage: React.FC = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-
-  const from = (location.state as any)?.from?.pathname || '/dashboard';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,8 +47,21 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
 
     try {
-      await login(username.trim(), password);
-      navigate(from, { replace: true });
+      const loginData = await login(username.trim(), password);
+      const isStudent =
+        loginData.user?.roles?.includes('STUDENT') &&
+        !loginData.user?.roles?.some((r) =>
+          ['SUPER_ADMIN', 'ADMIN', 'TRAINER', 'ACCOUNTS', 'COUNSELLOR', 'PLACEMENT', 'VIEWER'].includes(r)
+        );
+
+      const requestedPath = (location.state as any)?.from?.pathname;
+      const defaultDest = isStudent ? '/my-exams' : '/dashboard';
+      const destination =
+        requestedPath && requestedPath !== '/' && requestedPath !== '/dashboard'
+          ? requestedPath
+          : defaultDest;
+
+      navigate(destination, { replace: true });
     } catch (err: any) {
       setErrorMsg(err.response?.data?.message || err.message || 'Invalid username or password');
     } finally {
@@ -63,137 +78,602 @@ export const LoginPage: React.FC = () => {
   return (
     <Box
       sx={{
-        minHeight: '100vh',
+        height: '100vh',
+        maxHeight: '100vh',
+        width: '100vw',
+        overflow: 'hidden',
+        position: 'relative',
+        bgcolor: '#060913',
+        color: '#ffffff',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        bgcolor: '#0f172a', // Deep slate navy background
-        p: 2,
+        p: { xs: 2, md: 4 },
+        boxSizing: 'border-box',
+        backgroundImage: `
+          radial-gradient(circle at 20% 35%, rgba(0, 240, 255, 0.08) 0%, transparent 45%),
+          radial-gradient(circle at 80% 30%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
+          radial-gradient(circle at 50% 85%, rgba(37, 99, 235, 0.09) 0%, transparent 55%),
+          radial-gradient(circle at 35% 45%, rgba(239, 68, 68, 0.06) 0%, transparent 35%)
+        `,
       }}
     >
-      <Card
+      {/* Ambient Animated Glow Orbs */}
+      <Box
         sx={{
-          maxWidth: 440,
-          width: '100%',
-          borderRadius: 3,
-          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2)',
-          bgcolor: '#ffffff',
-          overflow: 'hidden',
+          position: 'absolute',
+          top: '-10%',
+          left: '12%',
+          width: '450px',
+          height: '450px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(239, 68, 68, 0.12) 0%, transparent 70%)',
+          filter: 'blur(70px)',
+          pointerEvents: 'none',
+          animation: 'orbFloatRed 14s ease-in-out infinite alternate',
+          '@keyframes orbFloatRed': {
+            '0%': { transform: 'translate(0, 0) scale(1)' },
+            '100%': { transform: 'translate(30px, 40px) scale(1.1)' },
+          },
+        }}
+      />
+
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '25%',
+          left: '5%',
+          width: '380px',
+          height: '380px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%)',
+          filter: 'blur(75px)',
+          pointerEvents: 'none',
+          animation: 'orbFloatGreen 16s ease-in-out infinite alternate',
+          '@keyframes orbFloatGreen': {
+            '0%': { transform: 'translate(0, 0) scale(1)' },
+            '100%': { transform: 'translate(40px, -30px) scale(1.1)' },
+          },
+        }}
+      />
+
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '10%',
+          right: '10%',
+          width: '500px',
+          height: '500px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%)',
+          filter: 'blur(80px)',
+          pointerEvents: 'none',
+          animation: 'orbFloatBlue 12s ease-in-out infinite alternate',
+          '@keyframes orbFloatBlue': {
+            '0%': { transform: 'translate(0, 0) scale(1)' },
+            '100%': { transform: 'translate(-40px, 40px) scale(1.08)' },
+          },
+        }}
+      />
+
+      {/* Live Animated Code Execution Background (Java & Playwright) */}
+      <CodeExecutionBackground />
+
+      {/* Main Two-Column Container - Perfectly Fit, No Scroll */}
+      <Container
+        maxWidth="lg"
+        sx={{
+          position: 'relative',
+          zIndex: 5,
+          py: 0,
         }}
       >
-        {/* Header Banner */}
-        <Box sx={{ bgcolor: '#1e40af', py: 3.5, px: 3, textAlign: 'center', color: '#ffffff' }}>
-          <SchoolIcon sx={{ fontSize: 44, color: '#38bdf8', mb: 1 }} />
-          <Typography variant="h5" fontWeight={700} letterSpacing={0.5}>
-            RBG INSTITUTE
-          </Typography>
-          <Typography variant="body2" sx={{ color: '#bfdbfe', mt: 0.5 }}>
-            Student Management System
-          </Typography>
-        </Box>
-
-        <CardContent sx={{ p: 4 }}>
-          {errorMsg && (
-            <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
-              {errorMsg}
-            </Alert>
-          )}
-
-          <form onSubmit={handleSubmit}>
-            <Stack spacing={2.5}>
-              <TextField
-                id="username-input"
-                label="Username or Email"
-                variant="outlined"
-                fullWidth
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                autoComplete="username"
-                autoFocus
-                disabled={loading}
-              />
-
-              <TextField
-                id="password-input"
-                label="Password"
-                type={showPassword ? 'text' : 'password'}
-                variant="outlined"
-                fullWidth
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
-                disabled={loading}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton
-                        aria-label="toggle password visibility"
-                        onClick={() => setShowPassword(!showPassword)}
-                        edge="end"
-                      >
-                        {showPassword ? <VisibilityOff /> : <Visibility />}
-                      </IconButton>
-                    </InputAdornment>
-                  ),
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: '1.05fr 0.95fr' },
+            gap: { xs: 3, md: 6, lg: 8 },
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {/* Left Column: Clean Glowing Logo & RBG Technologies */}
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: { xs: 'center', md: 'flex-start' },
+              textAlign: { xs: 'center', md: 'left' },
+              pl: { md: 2 },
+            }}
+          >
+            {/* Full-Size Glowing RGB Emblem */}
+            <Box
+              sx={{
+                position: 'relative',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                mb: 2.5,
+              }}
+            >
+              {/* Pulsing neon glow aura */}
+              <Box
+                sx={{
+                  position: 'absolute',
+                  width: { xs: 170, sm: 200, md: 220 },
+                  height: { xs: 170, sm: 200, md: 220 },
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(124, 58, 237, 0.18) 50%, transparent 75%)',
+                  filter: 'blur(28px)',
+                  animation: 'neonPulse 4s ease-in-out infinite alternate',
+                  '@keyframes neonPulse': {
+                    '0%': { transform: 'scale(0.95)', opacity: 0.7 },
+                    '100%': { transform: 'scale(1.1)', opacity: 1 },
+                  },
                 }}
               />
 
-              <Button
-                type="submit"
-                variant="contained"
-                size="large"
-                fullWidth
-                disabled={loading}
-                startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <LockOutlinedIcon />}
+              {/* The high-tech glowing emblem */}
+              <Box
+                component="img"
+                src="/rbg-emblem.png"
+                alt="RBG Technologies Logo"
                 sx={{
-                  py: 1.4,
-                  bgcolor: '#1e40af',
-                  fontWeight: 600,
-                  fontSize: '1rem',
-                  borderRadius: 2,
-                  '&:hover': { bgcolor: '#1e3a8a' },
+                  width: { xs: 150, sm: 180, md: 200 },
+                  height: { xs: 150, sm: 180, md: 200 },
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  position: 'relative',
+                  zIndex: 2,
+                  boxShadow: '0 0 40px rgba(56, 189, 248, 0.5), 0 0 80px rgba(37, 99, 235, 0.25)',
+                  border: '2px solid rgba(56, 189, 248, 0.45)',
+                  transition: 'transform 0.4s ease',
+                  '&:hover': {
+                    transform: 'scale(1.03)',
+                  },
+                }}
+              />
+            </Box>
+
+            {/* Clean Brand Typography */}
+            <Box>
+              <Typography
+                variant="h2"
+                sx={{
+                  fontWeight: 900,
+                  letterSpacing: -0.5,
+                  fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.2rem' },
+                  lineHeight: 1.1,
+                  color: '#ffffff',
                 }}
               >
-                {loading ? 'Authenticating...' : 'Sign In'}
-              </Button>
-            </Stack>
-          </form>
+                RBG{' '}
+                <Box
+                  component="span"
+                  sx={{
+                    fontWeight: 300,
+                    letterSpacing: { xs: 2, sm: 3 },
+                    color: '#e2e8f0',
+                  }}
+                >
+                  TECHNOLOGIES
+                </Box>
+              </Typography>
 
-          {/* Quick Demo Credentials */}
-          <Divider sx={{ my: 3 }}>
-            <Typography variant="caption" color="text.secondary">
-              DEMO CREDENTIALS (PASSWORD: Admin@123)
-            </Typography>
-          </Divider>
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 600,
+                  letterSpacing: { xs: 3, sm: 4 },
+                  color: '#94a3b8',
+                  fontSize: { xs: '0.8rem', sm: '0.95rem' },
+                  mt: 0.75,
+                  textTransform: 'uppercase',
+                }}
+              >
+                Student Management System
+              </Typography>
 
-          <Stack direction="row" spacing={1} justifyContent="center" flexWrap="wrap" gap={1}>
-            <Chip
-              label="Super Admin"
-              size="small"
-              onClick={() => handleQuickFill('admin', 'Admin@123')}
-              sx={{ cursor: 'pointer', bgcolor: '#e0e7ff', color: '#3730a3', fontWeight: 600 }}
-            />
-            <Chip
-              label="Trainer (John)"
-              size="small"
-              onClick={() => handleQuickFill('john', 'Admin@123')}
-              sx={{ cursor: 'pointer', bgcolor: '#ecfdf5', color: '#065f46', fontWeight: 600 }}
-            />
-            <Chip
-              label="Accounts (Priya)"
-              size="small"
-              onClick={() => handleQuickFill('priya', 'Admin@123')}
-              sx={{ cursor: 'pointer', bgcolor: '#fef3c7', color: '#92400e', fontWeight: 600 }}
-            />
-            <Chip
-              label="Placement (Rahul)"
-              size="small"
-              onClick={() => handleQuickFill('rahul', 'Admin@123')}
-              sx={{ cursor: 'pointer', bgcolor: '#fce7f3', color: '#9d174d', fontWeight: 600 }}
-            />
-          </Stack>
-        </CardContent>
-      </Card>
+              {/* Subtle Tri-Color Accent Line */}
+              <Box
+                sx={{
+                  width: { xs: 120, sm: 150 },
+                  height: '3px',
+                  borderRadius: '2px',
+                  mt: 1.75,
+                  mx: { xs: 'auto', md: '0' },
+                  background: 'linear-gradient(90deg, #ef4444 0%, #3b82f6 50%, #10b981 100%)',
+                  boxShadow: '0 0 10px rgba(59, 130, 246, 0.5)',
+                }}
+              />
+            </Box>
+          </Box>
+
+          {/* Right Column: Clean & Compact Glassmorphic Sign-In Card */}
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: { xs: 'center', md: 'flex-end' },
+              width: '100%',
+            }}
+          >
+            <Box
+              sx={{
+                width: '100%',
+                maxWidth: 380,
+                borderRadius: 3.5,
+                p: { xs: 2.5, sm: 3.5 },
+                background: 'rgba(15, 23, 42, 0.65)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                boxShadow: `
+                  0 20px 50px -10px rgba(0, 0, 0, 0.7),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.15),
+                  0 0 30px rgba(56, 189, 248, 0.1)
+                `,
+                position: 'relative',
+                overflow: 'hidden',
+                '&::before': {
+                  content: '""',
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: '2.5px',
+                  background: 'linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%)',
+                },
+              }}
+            >
+              {/* Header inside Card */}
+              <Box sx={{ mb: 2.5 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.5 }}>
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      fontWeight: 700,
+                      color: '#38bdf8',
+                      letterSpacing: 1.5,
+                      fontSize: '0.7rem',
+                    }}
+                  >
+                    WELCOME BACK
+                  </Typography>
+
+                  <Chip
+                    size="small"
+                    icon={<SecurityIcon sx={{ fontSize: '12px !important', color: '#93c5fd' }} />}
+                    label="Secure"
+                    sx={{
+                      bgcolor: 'rgba(30, 58, 138, 0.35)',
+                      color: '#bfdbfe',
+                      border: '1px solid rgba(59, 130, 246, 0.25)',
+                      fontSize: '0.65rem',
+                      fontWeight: 600,
+                      height: 20,
+                    }}
+                  />
+                </Stack>
+
+                <Typography
+                  variant="h5"
+                  sx={{
+                    fontWeight: 800,
+                    letterSpacing: -0.3,
+                    color: '#ffffff',
+                    lineHeight: 1.2,
+                  }}
+                >
+                  Sign In
+                </Typography>
+                <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+                  to your RBG account
+                </Typography>
+              </Box>
+
+              {/* Error Alert */}
+              {errorMsg && (
+                <Alert
+                  severity="error"
+                  variant="filled"
+                  sx={{
+                    mb: 2,
+                    py: 0.5,
+                    borderRadius: 2,
+                    bgcolor: 'rgba(239, 68, 68, 0.2)',
+                    color: '#fca5a5',
+                    border: '1px solid rgba(239, 68, 68, 0.4)',
+                    backdropFilter: 'blur(8px)',
+                    fontSize: '0.75rem',
+                  }}
+                >
+                  {errorMsg}
+                </Alert>
+              )}
+
+              {/* Compact Form */}
+              <form onSubmit={handleSubmit}>
+                <Stack spacing={2}>
+                  {/* Username Field */}
+                  <Box>
+                    <Typography
+                      variant="caption"
+                      sx={{ color: '#94a3b8', fontWeight: 600, mb: 0.5, display: 'block', fontSize: '0.72rem' }}
+                    >
+                      Username or Email
+                    </Typography>
+                    <TextField
+                      id="username-input"
+                      name="username"
+                      placeholder="Enter username"
+                      size="small"
+                      fullWidth
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      autoComplete="username"
+                      autoFocus
+                      disabled={loading}
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <PersonOutlineIcon sx={{ color: '#64748b', fontSize: 18 }} />
+                          </InputAdornment>
+                        ),
+                      }}
+                      sx={{
+                        '& .MuiOutlinedInput-root': {
+                          bgcolor: 'rgba(15, 23, 42, 0.6)',
+                          borderRadius: 2,
+                          color: '#ffffff',
+                          fontSize: '0.875rem',
+                          height: 40,
+                          '& input': {
+                            color: '#ffffff',
+                            '&:-webkit-autofill': {
+                              WebkitBoxShadow: '0 0 0 1000px #0f172a inset !important',
+                              boxShadow: '0 0 0 1000px #0f172a inset !important',
+                              WebkitTextFillColor: '#ffffff !important',
+                              caretColor: '#ffffff !important',
+                              transition: 'background-color 5000s ease-in-out 0s',
+                            },
+                          },
+                          '& fieldset': {
+                            borderColor: 'rgba(255, 255, 255, 0.15)',
+                          },
+                          '&:hover fieldset': {
+                            borderColor: 'rgba(56, 189, 248, 0.5)',
+                          },
+                          '&.Mui-focused fieldset': {
+                            borderColor: '#38bdf8',
+                            boxShadow: '0 0 10px rgba(56, 189, 248, 0.25)',
+                          },
+                        },
+                      }}
+                    />
+                  </Box>
+
+                  {/* Password Field */}
+                  <Box>
+                    <Typography
+                      variant="caption"
+                      sx={{ color: '#94a3b8', fontWeight: 600, mb: 0.5, display: 'block', fontSize: '0.72rem' }}
+                    >
+                      Password
+                    </Typography>
+                    <TextField
+                      id="password-input"
+                      name="password"
+                      placeholder="••••••••"
+                      type={showPassword ? 'text' : 'password'}
+                      size="small"
+                      fullWidth
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      autoComplete="current-password"
+                      disabled={loading}
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <LockOutlinedIcon sx={{ color: '#64748b', fontSize: 18 }} />
+                          </InputAdornment>
+                        ),
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton
+                              aria-label="toggle password visibility"
+                              onClick={() => setShowPassword(!showPassword)}
+                              edge="end"
+                              size="small"
+                              sx={{ color: '#94a3b8' }}
+                            >
+                              {showPassword ? <VisibilityOff sx={{ fontSize: 18 }} /> : <Visibility sx={{ fontSize: 18 }} />}
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      }}
+                      sx={{
+                        '& .MuiOutlinedInput-root': {
+                          bgcolor: 'rgba(15, 23, 42, 0.6)',
+                          borderRadius: 2,
+                          color: '#ffffff',
+                          fontSize: '0.875rem',
+                          height: 40,
+                          '& input': {
+                            color: '#ffffff',
+                            '&:-webkit-autofill': {
+                              WebkitBoxShadow: '0 0 0 1000px #0f172a inset !important',
+                              boxShadow: '0 0 0 1000px #0f172a inset !important',
+                              WebkitTextFillColor: '#ffffff !important',
+                              caretColor: '#ffffff !important',
+                              transition: 'background-color 5000s ease-in-out 0s',
+                            },
+                          },
+                          '& fieldset': {
+                            borderColor: 'rgba(255, 255, 255, 0.15)',
+                          },
+                          '&:hover fieldset': {
+                            borderColor: 'rgba(56, 189, 248, 0.5)',
+                          },
+                          '&.Mui-focused fieldset': {
+                            borderColor: '#38bdf8',
+                            boxShadow: '0 0 10px rgba(56, 189, 248, 0.25)',
+                          },
+                        },
+                      }}
+                    />
+                  </Box>
+
+                  {/* Remember Me & Forgot Password */}
+                  <Stack direction="row" justifyContent="space-between" alignItems="center">
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          checked={rememberMe}
+                          onChange={(e) => setRememberMe(e.target.checked)}
+                          size="small"
+                          sx={{
+                            color: '#475569',
+                            p: 0.5,
+                            '&.Mui-checked': { color: '#38bdf8' },
+                          }}
+                        />
+                      }
+                      label={<Typography variant="caption" sx={{ color: '#94a3b8', fontSize: '0.72rem' }}>Remember me</Typography>}
+                    />
+
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        color: '#38bdf8',
+                        cursor: 'pointer',
+                        fontWeight: 600,
+                        fontSize: '0.72rem',
+                        '&:hover': { textDecoration: 'underline' },
+                      }}
+                      onClick={() => setErrorMsg('Contact your administrator to reset credentials.')}
+                    >
+                      Forgot password?
+                    </Typography>
+                  </Stack>
+
+                  {/* Compact Gradient Submit Button */}
+                  <Button
+                    id="login-button"
+                    type="submit"
+                    variant="contained"
+                    fullWidth
+                    disabled={loading}
+                    endIcon={
+                      loading ? <CircularProgress size={16} color="inherit" /> : <ArrowForwardIcon sx={{ fontSize: 18 }} />
+                    }
+                    sx={{
+                      py: 1.1,
+                      borderRadius: 2.5,
+                      background: 'linear-gradient(90deg, #0284c7 0%, #2563eb 50%, #7c3aed 100%)',
+                      color: '#ffffff',
+                      fontWeight: 700,
+                      fontSize: '0.9rem',
+                      textTransform: 'none',
+                      letterSpacing: 0.4,
+                      boxShadow: '0 4px 18px rgba(37, 99, 235, 0.35)',
+                      transition: 'all 0.25s ease',
+                      '&:hover': {
+                        background: 'linear-gradient(90deg, #0369a1 0%, #1d4ed8 50%, #6d28d9 100%)',
+                        boxShadow: '0 6px 24px rgba(37, 99, 235, 0.55)',
+                        transform: 'translateY(-1px)',
+                      },
+                    }}
+                  >
+                    {loading ? 'Authenticating...' : 'Sign In'}
+                  </Button>
+                </Stack>
+              </form>
+
+              {/* Quick Demo Credentials */}
+              <Box sx={{ mt: 2.5, pt: 2, borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: '#64748b',
+                    display: 'block',
+                    textAlign: 'center',
+                    mb: 1,
+                    letterSpacing: 0.8,
+                    fontWeight: 700,
+                    fontSize: '0.65rem',
+                  }}
+                >
+                  DEMO ROLES (PASSWORD: Admin@123)
+                </Typography>
+
+                <Stack direction="row" spacing={0.75} justifyContent="center" flexWrap="wrap" gap={0.75}>
+                  <Chip
+                    label="Admin"
+                    size="small"
+                    onClick={() => handleQuickFill('admin', 'Admin@123')}
+                    sx={{
+                      cursor: 'pointer',
+                      bgcolor: 'rgba(99, 102, 241, 0.15)',
+                      color: '#a5b4fc',
+                      border: '1px solid rgba(99, 102, 241, 0.25)',
+                      fontWeight: 600,
+                      fontSize: '0.68rem',
+                      height: 22,
+                      '&:hover': { bgcolor: 'rgba(99, 102, 241, 0.3)' },
+                    }}
+                  />
+                  <Chip
+                    label="Trainer"
+                    size="small"
+                    onClick={() => handleQuickFill('john', 'Admin@123')}
+                    sx={{
+                      cursor: 'pointer',
+                      bgcolor: 'rgba(16, 185, 129, 0.15)',
+                      color: '#6ee7b7',
+                      border: '1px solid rgba(16, 185, 129, 0.25)',
+                      fontWeight: 600,
+                      fontSize: '0.68rem',
+                      height: 22,
+                      '&:hover': { bgcolor: 'rgba(16, 185, 129, 0.3)' },
+                    }}
+                  />
+                  <Chip
+                    label="Accounts"
+                    size="small"
+                    onClick={() => handleQuickFill('priya', 'Admin@123')}
+                    sx={{
+                      cursor: 'pointer',
+                      bgcolor: 'rgba(245, 158, 11, 0.15)',
+                      color: '#fcd34d',
+                      border: '1px solid rgba(245, 158, 11, 0.25)',
+                      fontWeight: 600,
+                      fontSize: '0.68rem',
+                      height: 22,
+                      '&:hover': { bgcolor: 'rgba(245, 158, 11, 0.3)' },
+                    }}
+                  />
+                  <Chip
+                    label="Placement"
+                    size="small"
+                    onClick={() => handleQuickFill('rahul', 'Admin@123')}
+                    sx={{
+                      cursor: 'pointer',
+                      bgcolor: 'rgba(236, 72, 153, 0.15)',
+                      color: '#f472b6',
+                      border: '1px solid rgba(236, 72, 153, 0.25)',
+                      fontWeight: 600,
+                      fontSize: '0.68rem',
+                      height: 22,
+                      '&:hover': { bgcolor: 'rgba(236, 72, 153, 0.3)' },
+                    }}
+                  />
+                </Stack>
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+      </Container>
     </Box>
   );
 };

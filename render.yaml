@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: rbg-institute-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: DB_HOST
+        value: aws-0-ap-south-1.pooler.supabase.com
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        value: postgres
+      - key: DB_USERNAME
+        value: postgres.sbareisapirnaizftxuj
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
+      - key: APP_FRONTEND_URL
+        value: https://rbg-institute-sms.vercel.app
+      - key: SEED_DEMO_USERS
+        value: "true"
+      - key: INITIAL_ADMIN_USERNAME
+        value: admin
+      - key: INITIAL_ADMIN_PASSWORD
+        value: Admin@123
+      - key: INITIAL_ADMIN_EMAIL
+        value: admin@rbginstitute.com
+

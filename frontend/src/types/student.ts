@@ -66,3 +66,68 @@ export interface UpdateStudentPayload {
   status?: StudentStatus;
   photoPath?: string;
 }
+
+export interface ProfileCompleteness {
+  studentId: number;
+  score: number;
+  completedFields: string[];
+  missingFields: string[];
+  statusLevel: 'EXCELLENT' | 'GOOD' | 'INCOMPLETE';
+}
+
+export interface DuplicateMatch {
+  id: number;
+  studentCode: string;
+  fullName: string;
+  phone: string;
+  email: string;
+  batchNumber: number;
+  matchField: string;
+}
+
+export interface DuplicateCheckResult {
+  duplicateFound: boolean;
+  matches: DuplicateMatch[];
+}
+
+export interface StudentTimelineEvent {
+  id: string;
+  eventType: string;
+  title: string;
+  description: string;
+  status: string;
+  timestamp: string;
+  iconType: string;
+  badgeColor: string;
+}
+
+export interface ImportRowPreview {
+  rowNumber: number;
+  fullName: string;
+  phone: string;
+  email: string;
+  courseName: string;
+  batchNumber: number;
+  qualification: string;
+  experienceType: string;
+  jobGuarantee: boolean;
+  isValid: boolean;
+  isDuplicate: boolean;
+  errors: string[];
+}
+
+export interface StudentImportPreview {
+  totalRows: number;
+  validRows: number;
+  invalidRows: number;
+  duplicateRows: number;
+  rows: ImportRowPreview[];
+}
+
+export interface StudentImportResult {
+  totalAttempted: number;
+  successfullyImported: number;
+  skippedCount: number;
+  generatedStudentCodes: string[];
+  errorMessages: string[];
+}

@@ -1,6 +1,7 @@
 package com.rbg.institute.controller;
 
 import com.rbg.institute.dto.ApiResponse;
+import com.rbg.institute.dto.batch.Batch360Dto;
 import com.rbg.institute.dto.batch.BatchDto;
 import com.rbg.institute.dto.batch.BatchStatusUpdateRequest;
 import com.rbg.institute.dto.batch.CreateBatchRequest;
@@ -49,6 +50,13 @@ public class BatchController {
     public ResponseEntity<ApiResponse<BatchDto>> getBatchById(@PathVariable Long id) {
         BatchDto batch = batchService.getBatchById(id);
         return ResponseEntity.ok(ApiResponse.success(batch));
+    }
+
+    @GetMapping("/{id}/360")
+    @PreAuthorize("hasAuthority('BATCH_VIEW')")
+    public ResponseEntity<ApiResponse<Batch360Dto>> getBatch360(@PathVariable Long id) {
+        Batch360Dto batch360 = batchService.getBatch360(id);
+        return ResponseEntity.ok(ApiResponse.success(batch360));
     }
 
     @PostMapping

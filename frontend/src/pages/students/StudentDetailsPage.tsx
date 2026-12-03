@@ -21,6 +21,7 @@ import {
   Typography,
   Alert,
   CircularProgress,
+  LinearProgress,
   Tooltip,
   Table,
   TableBody,
@@ -37,17 +38,31 @@ import AssessmentIcon from '@mui/icons-material/Assessment';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import CodeIcon from '@mui/icons-material/Code';
 import PaymentsIcon from '@mui/icons-material/Payments';
-import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
 import { useParams, useNavigate } from 'react-router-dom';
 import { studentApi } from '../../api/studentApi';
 import { attendanceApi } from '../../api/attendanceApi';
-import { Student, StudentStatus, UpdateStudentPayload } from '../../types/student';
+import { Student, StudentStatus, UpdateStudentPayload, ProfileCompleteness } from '../../types/student';
 import { AttendanceRecordDto, AttendanceSummaryDto } from '../../types/attendance';
 import { studentExamApi } from '../../api/studentExamApi';
 import { Student360ExamPerformance } from '../../types/exam';
 import { feeApi } from '../../api/feeApi';
 import { StudentFeeProfile } from '../../types/fee';
 import { useAuth } from '../../context/AuthContext';
+import FactCheckIcon from '@mui/icons-material/FactCheck';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import DateRangeOutlinedIcon from '@mui/icons-material/DateRangeOutlined';
+import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined';
+import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
+import WorkOutlineOutlinedIcon from '@mui/icons-material/WorkOutlineOutlined';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import { StudentEligibility, EligibilityContext } from '../../types/eligibility';
+import eligibilityApi from '../../api/eligibilityApi';
+import EligibilityStatusChip from '../../components/eligibility/EligibilityStatusChip';
+import { StudentDocumentsTab } from '../../components/students/StudentDocumentsTab';
+import { StudentFollowUpsTab } from '../../components/students/StudentFollowUpsTab';
+import { StudentTimelineTab } from '../../components/students/StudentTimelineTab';
+import { StudentCertificateTab } from '../../components/students/StudentCertificateTab';
 
 export const StudentDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -107,6 +122,8 @@ export const StudentDetailsPage: React.FC = () => {
       loadAttendance(data.id);
       loadExamPerformance(data.id);
       loadFees(data.id);
+      loadEligibility(data.id, 'GENERAL');
+      loadCompleteness(data.id);
     } catch (err: any) {
       setAlertMsg({ type: 'error', message: err.response?.data?.message || 'Failed to load student profile' });
     } finally {
@@ -114,9 +131,38 @@ export const StudentDetailsPage: React.FC = () => {
     }
   }, [id]);
 
+  const [completeness, setCompleteness] = useState<ProfileCompleteness | null>(null);
+
+  const loadCompleteness = async (studentId: number) => {
+    try {
+      const comp = await studentApi.getProfileCompleteness(studentId);
+      setCompleteness(comp);
+    } catch (err) {
+      console.error('Failed to load profile completeness', err);
+    }
+  };
+
   const [examPerformance, setExamPerformance] = useState<Student360ExamPerformance | null>(null);
   const [feeProfile, setFeeProfile] = useState<StudentFeeProfile | null>(null);
   const [feeLoading, setFeeLoading] = useState(false);
+
+  // Eligibility State
+  const [eligibility, setEligibility] = useState<StudentEligibility | null>(null);
+  const [eligibilityLoading, setEligibilityLoading] = useState(false);
+  const [eligibilityContext, setEligibilityContext] = useState<EligibilityContext>('GENERAL');
+
+  const loadEligibility = async (studentId: number, ctx: EligibilityContext = 'GENERAL') => {
+    try {
+      setEligibilityLoading(true);
+      const data = await eligibilityApi.getStudentEligibility(studentId, ctx);
+      setEligibility(data);
+    } catch (err) {
+      console.error('Failed to load student eligibility', err);
+      setEligibility(null);
+    } finally {
+      setEligibilityLoading(false);
+    }
+  };
 
   const loadFees = async (studentId: number) => {
     try {
@@ -302,6 +348,34 @@ export const StudentDetailsPage: React.FC = () => {
                   | {student.courseName} (Batch #{student.batchNumber})
                 </Typography>
               </Stack>
+              {completeness && (
+                <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mt: 1 }}>
+                  <Typography variant="caption" fontWeight={700} color="text.secondary">
+                    PROFILE COMPLETENESS:
+                  </Typography>
+                  <Box sx={{ width: 120 }}>
+                    <LinearProgress
+                      variant="determinate"
+                      value={completeness.score}
+                      color={completeness.score >= 80 ? 'success' : completeness.score >= 50 ? 'warning' : 'error'}
+                      sx={{ height: 8, borderRadius: 4 }}
+                    />
+                  </Box>
+                  <Chip
+                    label={`${completeness.score}%`}
+                    size="small"
+                    color={completeness.score >= 80 ? 'success' : completeness.score >= 50 ? 'warning' : 'error'}
+                    sx={{ fontWeight: 800, height: 20, fontSize: '0.7rem' }}
+                  />
+                  {completeness.missingFields && completeness.missingFields.length > 0 && (
+                    <Tooltip title={`Missing: ${completeness.missingFields.join(', ')}`}>
+                      <Typography variant="caption" color="text.secondary" sx={{ textDecoration: 'underline', cursor: 'help' }}>
+                        ({completeness.missingFields.length} field{completeness.missingFields.length > 1 ? 's' : ''} to complete)
+                      </Typography>
+                    </Tooltip>
+                  )}
+                </Stack>
+              )}
             </Box>
           </Stack>
 
@@ -327,6 +401,58 @@ export const StudentDetailsPage: React.FC = () => {
             </Stack>
           )}
         </Stack>
+
+        {/* Instant 360° Top-Level KPI Summary */}
+        <Grid container spacing={2} sx={{ mt: 2, pt: 2, borderTop: '1px solid #e2e8f0' }}>
+          <Grid item xs={6} sm={3}>
+            <Typography variant="caption" color="text.secondary" fontWeight={700}>
+              ATTENDANCE
+            </Typography>
+            <Typography
+              variant="h6"
+              fontWeight={800}
+              color={attSummary && attSummary.attendancePercentage >= 80 ? '#16a34a' : '#dc2626'}
+            >
+              {attSummary ? `${attSummary.attendancePercentage.toFixed(1)}%` : '—'}
+            </Typography>
+          </Grid>
+          <Grid item xs={6} sm={3}>
+            <Typography variant="caption" color="text.secondary" fontWeight={700}>
+              EXAMS AVERAGE
+            </Typography>
+            <Typography
+              variant="h6"
+              fontWeight={800}
+              color={examPerformance && examPerformance.averagePercentage >= 70 ? '#16a34a' : '#2563eb'}
+            >
+              {examPerformance ? `${examPerformance.averagePercentage.toFixed(1)}%` : '—'}
+            </Typography>
+          </Grid>
+          <Grid item xs={6} sm={3}>
+            <Typography variant="caption" color="text.secondary" fontWeight={700}>
+              OUTSTANDING FEE
+            </Typography>
+            <Typography
+              variant="h6"
+              fontWeight={800}
+              color={feeProfile && feeProfile.totalBalance > 0 ? '#dc2626' : '#16a34a'}
+            >
+              {feeProfile ? `₹${feeProfile.totalBalance.toLocaleString('en-IN')}` : '—'}
+            </Typography>
+          </Grid>
+          <Grid item xs={6} sm={3}>
+            <Typography variant="caption" color="text.secondary" fontWeight={700}>
+              ELIGIBILITY
+            </Typography>
+            <Box sx={{ mt: 0.5 }}>
+              {eligibility ? (
+                <EligibilityStatusChip status={eligibility.overallStatus} />
+              ) : (
+                <Typography variant="body2" color="text.secondary">—</Typography>
+              )}
+            </Box>
+          </Grid>
+        </Grid>
       </Card>
 
       {/* Tabs Navigation */}
@@ -346,6 +472,11 @@ export const StudentDetailsPage: React.FC = () => {
           <Tab label="Attendance History" />
           <Tab label="Examinations" />
           <Tab label="Fees & Payments" />
+          <Tab label="Eligibility" />
+          <Tab label="Documents" />
+          <Tab label="Follow-ups & Notes" />
+          <Tab label="Timeline" />
+          <Tab label="Certificate" />
         </Tabs>
       </Paper>
 
@@ -498,13 +629,60 @@ export const StudentDetailsPage: React.FC = () => {
                   </Paper>
                 </Grid>
                 <Grid item xs={12} sm={6} md={2.4}>
-                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
-                    <WorkOutlineIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
+                  <Paper
+                    variant="outlined"
+                    sx={{
+                      p: 2,
+                      textAlign: 'center',
+                      bgcolor:
+                        eligibility?.overallStatus === 'ELIGIBLE'
+                          ? '#f6fdf9'
+                          : eligibility?.overallStatus === 'NOT_ELIGIBLE'
+                          ? '#fdf7f7'
+                          : '#f8fafc',
+                      cursor: 'pointer',
+                      borderColor:
+                        eligibility?.overallStatus === 'ELIGIBLE'
+                          ? 'success.light'
+                          : eligibility?.overallStatus === 'NOT_ELIGIBLE'
+                          ? 'error.light'
+                          : 'divider',
+                      '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' },
+                    }}
+                    onClick={() => setTabValue(7)}
+                  >
+                    <FactCheckIcon
+                      color={
+                        eligibility?.overallStatus === 'ELIGIBLE'
+                          ? 'success'
+                          : eligibility?.overallStatus === 'NOT_ELIGIBLE'
+                          ? 'error'
+                          : 'primary'
+                      }
+                      sx={{ fontSize: 28, mb: 0.5 }}
+                    />
                     <Typography variant="caption" display="block" color="text.secondary">
-                      Placements
+                      Eligibility Engine
                     </Typography>
-                    <Typography variant="subtitle2" color="text.secondary">
-                      Phase 9 Module
+                    <Typography
+                      variant="subtitle2"
+                      fontWeight={800}
+                      color={
+                        eligibility?.overallStatus === 'ELIGIBLE'
+                          ? 'success.main'
+                          : eligibility?.overallStatus === 'NOT_ELIGIBLE'
+                          ? 'error.main'
+                          : 'text.secondary'
+                      }
+                    >
+                      {eligibilityLoading ? 'Evaluating...' : eligibility ? eligibility.overallStatus : 'Check Rules'}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {eligibility?.reasons && eligibility.reasons.length > 0
+                        ? `${eligibility.reasons.length} issue(s) detected`
+                        : eligibility?.overallStatus === 'ELIGIBLE'
+                        ? 'All rules passed'
+                        : 'Click to evaluate'}
                     </Typography>
                   </Paper>
                 </Grid>
@@ -1139,6 +1317,372 @@ export const StudentDetailsPage: React.FC = () => {
             </>
           )}
         </Stack>
+      )}
+
+      {/* Tab 8: Eligibility Engine (tabValue === 7) */}
+      {tabValue === 7 && (
+        <Stack spacing={3}>
+          {/* Eligibility Header Card */}
+          <Card sx={{ borderRadius: 3, border: '1px solid #e2e8f0' }}>
+            <CardContent sx={{ p: 3 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2, mb: 3 }}>
+                <Box>
+                  <Typography variant="h6" fontWeight={700} color="#0f172a">
+                    Automated Eligibility Assessment
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Dynamic rule evaluation determining student qualification based on live attendance, exam performance, fees, and program enrollment.
+                  </Typography>
+                </Box>
+                <Stack direction="row" spacing={1.5} alignItems="center">
+                  <TextField
+                    select
+                    size="small"
+                    label="Evaluation Context"
+                    value={eligibilityContext}
+                    onChange={(e) => {
+                      const newCtx = e.target.value as EligibilityContext;
+                      setEligibilityContext(newCtx);
+                      if (student?.id) {
+                        loadEligibility(student.id, newCtx);
+                      }
+                    }}
+                    sx={{ minWidth: 200 }}
+                  >
+                    <MenuItem value="GENERAL">General Program</MenuItem>
+                    <MenuItem value="JOB_GUARANTEE">Job Guarantee Context</MenuItem>
+                  </TextField>
+                  <Tooltip title="Re-evaluate from Live Data">
+                    <IconButton
+                      onClick={() => student?.id && loadEligibility(student.id, eligibilityContext)}
+                      disabled={eligibilityLoading}
+                      color="primary"
+                    >
+                      <RefreshIcon />
+                    </IconButton>
+                  </Tooltip>
+                </Stack>
+              </Box>
+
+              {eligibilityLoading ? (
+                <Box sx={{ py: 6, textAlign: 'center' }}>
+                  <CircularProgress size={36} />
+                  <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+                    Evaluating attendance, exam scores, and fee records...
+                  </Typography>
+                </Box>
+              ) : eligibility ? (
+                <>
+                  {/* Overall Result Banner */}
+                  <Paper
+                    elevation={0}
+                    sx={{
+                      p: 2.5,
+                      mb: 3,
+                      borderRadius: 2,
+                      border: '1px solid',
+                      borderColor:
+                        eligibility.overallStatus === 'ELIGIBLE'
+                          ? 'success.light'
+                          : eligibility.overallStatus === 'NOT_ELIGIBLE'
+                          ? 'error.light'
+                          : 'divider',
+                      bgcolor:
+                        eligibility.overallStatus === 'ELIGIBLE'
+                          ? '#f6fdf9'
+                          : eligibility.overallStatus === 'NOT_ELIGIBLE'
+                          ? '#fdf7f7'
+                          : 'grey.50',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: 2,
+                    }}
+                  >
+                    <Box>
+                      <Typography variant="caption" color="text.secondary" fontWeight={700} textTransform="uppercase">
+                        Evaluation Result ({eligibility.context === 'JOB_GUARANTEE' ? 'Job Guarantee Context' : 'General Program Context'})
+                      </Typography>
+                      <Typography variant="h5" fontWeight={800} sx={{ mt: 0.5 }}>
+                        {eligibility.overallStatus === 'ELIGIBLE' ? (
+                          <Box component="span" sx={{ color: 'success.main', display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <CheckCircleOutlineIcon color="success" /> ELIGIBLE FOR ACTIVITIES
+                          </Box>
+                        ) : (
+                          <Box component="span" sx={{ color: 'error.main', display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <HighlightOffIcon color="error" /> NOT ELIGIBLE
+                          </Box>
+                        )}
+                      </Typography>
+                    </Box>
+                    <EligibilityStatusChip status={eligibility.overallStatus} size="medium" />
+                  </Paper>
+
+                  {/* Identified Reasons (if any) */}
+                  {eligibility.reasons && eligibility.reasons.length > 0 ? (
+                    <Box sx={{ mb: 3 }}>
+                      <Alert severity="error" sx={{ borderRadius: 2 }}>
+                        <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 0.5 }}>
+                          Identified Disqualifying Factors:
+                        </Typography>
+                        <Box component="ul" sx={{ pl: 2.5, my: 0 }}>
+                          {eligibility.reasons.map((r, i) => (
+                            <li key={i}>
+                              <Typography variant="body2" fontWeight={600}>
+                                {r}
+                              </Typography>
+                            </li>
+                          ))}
+                        </Box>
+                      </Alert>
+                    </Box>
+                  ) : (
+                    <Box sx={{ mb: 3 }}>
+                      <Alert severity="success" sx={{ borderRadius: 2 }}>
+                        All prerequisite criteria (Attendance, Exams, and Fees) are currently satisfied.
+                      </Alert>
+                    </Box>
+                  )}
+
+                  {/* Rule Cards Grid */}
+                  <Grid container spacing={2.5}>
+                    {/* Attendance */}
+                    <Grid item xs={12} sm={6}>
+                      <Paper
+                        elevation={0}
+                        sx={{
+                          p: 2.5,
+                          borderRadius: 2,
+                          border: '1px solid',
+                          borderColor: eligibility.attendance.eligible ? 'success.200' : 'error.200',
+                          bgcolor: 'background.paper',
+                          height: '100%',
+                        }}
+                      >
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <DateRangeOutlinedIcon color="primary" />
+                            <Typography variant="subtitle1" fontWeight={700}>
+                              Attendance Rule
+                            </Typography>
+                          </Stack>
+                          <EligibilityStatusChip status={eligibility.attendance.status} />
+                        </Box>
+                        <Divider sx={{ my: 1 }} />
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', my: 1 }}>
+                          <Typography variant="body2" color="text.secondary">
+                            Live Attendance %:
+                          </Typography>
+                          <Typography variant="body2" fontWeight={700}>
+                            {eligibility.attendance.actualValue}
+                          </Typography>
+                        </Box>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', my: 1 }}>
+                          <Typography variant="body2" color="text.secondary">
+                            Minimum Required:
+                          </Typography>
+                          <Typography variant="body2" fontWeight={600} color="primary.main">
+                            {eligibility.attendance.requiredValue}
+                          </Typography>
+                        </Box>
+                        {eligibility.attendance.details && (
+                          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+                            {eligibility.attendance.details}
+                          </Typography>
+                        )}
+                      </Paper>
+                    </Grid>
+
+                    {/* Exams */}
+                    <Grid item xs={12} sm={6}>
+                      <Paper
+                        elevation={0}
+                        sx={{
+                          p: 2.5,
+                          borderRadius: 2,
+                          border: '1px solid',
+                          borderColor: eligibility.exam.eligible ? 'success.200' : 'error.200',
+                          bgcolor: 'background.paper',
+                          height: '100%',
+                        }}
+                      >
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <QuizOutlinedIcon color="secondary" />
+                            <Typography variant="subtitle1" fontWeight={700}>
+                              Exam Score Rule
+                            </Typography>
+                          </Stack>
+                          <EligibilityStatusChip status={eligibility.exam.status} />
+                        </Box>
+                        <Divider sx={{ my: 1 }} />
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', my: 1 }}>
+                          <Typography variant="body2" color="text.secondary">
+                            Average Evaluated Score:
+                          </Typography>
+                          <Typography variant="body2" fontWeight={700}>
+                            {eligibility.exam.actualValue}
+                          </Typography>
+                        </Box>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', my: 1 }}>
+                          <Typography variant="body2" color="text.secondary">
+                            Minimum Required:
+                          </Typography>
+                          <Typography variant="body2" fontWeight={600} color="secondary.main">
+                            {eligibility.exam.requiredValue}
+                          </Typography>
+                        </Box>
+                        {eligibility.exam.details && (
+                          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+                            {eligibility.exam.details}
+                          </Typography>
+                        )}
+                      </Paper>
+                    </Grid>
+
+                    {/* Fees */}
+                    <Grid item xs={12} sm={6}>
+                      <Paper
+                        elevation={0}
+                        sx={{
+                          p: 2.5,
+                          borderRadius: 2,
+                          border: '1px solid',
+                          borderColor: eligibility.fees.eligible ? 'success.200' : 'error.200',
+                          bgcolor: 'background.paper',
+                          height: '100%',
+                        }}
+                      >
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <AccountBalanceWalletOutlinedIcon color="success" />
+                            <Typography variant="subtitle1" fontWeight={700}>
+                              Fee Account Rule
+                            </Typography>
+                          </Stack>
+                          <EligibilityStatusChip status={eligibility.fees.status} />
+                        </Box>
+                        <Divider sx={{ my: 1 }} />
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', my: 1 }}>
+                          <Typography variant="body2" color="text.secondary">
+                            Outstanding Balance:
+                          </Typography>
+                          <Typography
+                            variant="body2"
+                            fontWeight={700}
+                            color={eligibility.fees.eligible ? 'success.main' : 'error.main'}
+                          >
+                            {eligibility.fees.actualValue}
+                          </Typography>
+                        </Box>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', my: 1 }}>
+                          <Typography variant="body2" color="text.secondary">
+                            Required Balance:
+                          </Typography>
+                          <Typography variant="body2" fontWeight={600}>
+                            {eligibility.fees.requiredValue}
+                          </Typography>
+                        </Box>
+                        {eligibility.fees.details && (
+                          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+                            {eligibility.fees.details}
+                          </Typography>
+                        )}
+                      </Paper>
+                    </Grid>
+
+                    {/* Job Guarantee */}
+                    <Grid item xs={12} sm={6}>
+                      <Paper
+                        elevation={0}
+                        sx={{
+                          p: 2.5,
+                          borderRadius: 2,
+                          border: '1px solid',
+                          borderColor: eligibility.jobGuarantee?.eligible ? 'success.200' : 'divider',
+                          bgcolor: 'background.paper',
+                          height: '100%',
+                        }}
+                      >
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <WorkOutlineOutlinedIcon color="info" />
+                            <Typography variant="subtitle1" fontWeight={700}>
+                              Job Guarantee Program
+                            </Typography>
+                          </Stack>
+                          {eligibility.jobGuarantee ? (
+                            <EligibilityStatusChip status={eligibility.jobGuarantee.status} />
+                          ) : (
+                            <EligibilityStatusChip status="NOT_EVALUATED" />
+                          )}
+                        </Box>
+                        <Divider sx={{ my: 1 }} />
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', my: 1 }}>
+                          <Typography variant="body2" color="text.secondary">
+                            Enrollment Status:
+                          </Typography>
+                          <Typography variant="body2" fontWeight={700}>
+                            {eligibility.jobGuarantee?.actualValue || 'Not Evaluated'}
+                          </Typography>
+                        </Box>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', my: 1 }}>
+                          <Typography variant="body2" color="text.secondary">
+                            Applicability:
+                          </Typography>
+                          <Typography variant="body2" fontWeight={600}>
+                            {eligibility.jobGuarantee?.requiredValue || 'Required only under Job Guarantee context'}
+                          </Typography>
+                        </Box>
+                        {eligibility.jobGuarantee?.details && (
+                          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+                            {eligibility.jobGuarantee.details}
+                          </Typography>
+                        )}
+                      </Paper>
+                    </Grid>
+                  </Grid>
+
+                  <Box sx={{ mt: 3, textAlign: 'right' }}>
+                    <Button
+                      variant="outlined"
+                      color="primary"
+                      onClick={() => navigate('/eligibility')}
+                      startIcon={<FactCheckIcon />}
+                    >
+                      Open Institute Bulk Eligibility Console
+                    </Button>
+                  </Box>
+                </>
+              ) : (
+                <Alert severity="info">
+                  No eligibility records could be computed for this student.
+                </Alert>
+              )}
+            </CardContent>
+          </Card>
+        </Stack>
+      )}
+
+      {/* Tab 9: Documents */}
+      {tabValue === 8 && student && (
+        <StudentDocumentsTab studentId={student.id} />
+      )}
+
+      {/* Tab 10: Follow-ups & Notes */}
+      {tabValue === 9 && student && (
+        <StudentFollowUpsTab studentId={student.id} />
+      )}
+
+      {/* Tab 11: Timeline */}
+      {tabValue === 10 && student && (
+        <StudentTimelineTab studentId={student.id} />
+      )}
+
+      {/* Tab 12: Certificate & Completion */}
+      {tabValue === 11 && student && (
+        <StudentCertificateTab studentId={student.id} />
       )}
 
       {/* Status Dialog */}

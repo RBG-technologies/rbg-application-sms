@@ -34,6 +34,7 @@ import PublishedWithChangesIcon from '@mui/icons-material/PublishedWithChanges';
 import FilterAltOffIcon from '@mui/icons-material/FilterAltOff';
 import PersonIcon from '@mui/icons-material/Person';
 import SchoolIcon from '@mui/icons-material/School';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { useNavigate } from 'react-router-dom';
 import { studentApi } from '../../api/studentApi';
 import { courseApi } from '../../api/courseApi';
@@ -42,6 +43,7 @@ import { Student, StudentStatus } from '../../types/student';
 import { Course } from '../../types/course';
 import { Batch } from '../../types/batch';
 import { useAuth } from '../../context/AuthContext';
+import { StudentImportDialog } from '../../components/students/StudentImportDialog';
 
 export const StudentListPage: React.FC = () => {
   const navigate = useNavigate();
@@ -56,10 +58,20 @@ export const StudentListPage: React.FC = () => {
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [selectedCourse, setSelectedCourse] = useState<string>('ALL');
   const [selectedBatch, setSelectedBatch] = useState<string>('ALL');
   const [selectedStatus, setSelectedStatus] = useState<string>('ALL');
   const [selectedJobGuarantee, setSelectedJobGuarantee] = useState<string>('ALL');
+
+  // Debounce search by 300ms
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(0);
+    }, 300);
+    return () => clearTimeout(handler);
+  }, [search]);
 
   const [loading, setLoading] = useState(false);
   const [alertMsg, setAlertMsg] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
@@ -68,6 +80,7 @@ export const StudentListPage: React.FC = () => {
   const [statusDialogOpen, setStatusDialogOpen] = useState(false);
   const [studentToChangeStatus, setStudentToChangeStatus] = useState<Student | null>(null);
   const [newStatus, setNewStatus] = useState<StudentStatus>('ACTIVE');
+  const [importOpen, setImportOpen] = useState(false);
 
   // Load Filter Options
   useEffect(() => {
@@ -110,7 +123,7 @@ export const StudentListPage: React.FC = () => {
       const jobGuaranteeParam = selectedJobGuarantee === 'YES' ? true : selectedJobGuarantee === 'NO' ? false : undefined;
 
       const res = await studentApi.getStudents({
-        search: search.trim() || undefined,
+        search: debouncedSearch.trim() || undefined,
         courseId: courseIdParam,
         batchId: batchIdParam,
         status: statusParam,
@@ -130,7 +143,7 @@ export const StudentListPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [page, pageSize, search, selectedCourse, selectedBatch, selectedStatus, selectedJobGuarantee]);
+  }, [page, pageSize, debouncedSearch, selectedCourse, selectedBatch, selectedStatus, selectedJobGuarantee]);
 
   useEffect(() => {
     fetchStudents();
@@ -199,16 +212,28 @@ export const StudentListPage: React.FC = () => {
             Manage student registrations, sequential RBG IDs, academic tracking, and cohort placements.
           </Typography>
         </Box>
-        {hasPermission('STUDENT_CREATE') && (
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            onClick={() => navigate('/students/new')}
-            sx={{ textTransform: 'none', px: 2.5, bgcolor: '#1e40af', fontWeight: 600 }}
-          >
-            Add Student
-          </Button>
-        )}
+        <Stack direction="row" spacing={1.5}>
+          {hasPermission('STUDENT_IMPORT') && (
+            <Button
+              variant="outlined"
+              startIcon={<CloudUploadIcon />}
+              onClick={() => setImportOpen(true)}
+              sx={{ textTransform: 'none', fontWeight: 600 }}
+            >
+              Import Excel
+            </Button>
+          )}
+          {hasPermission('STUDENT_CREATE') && (
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              onClick={() => navigate('/students/new')}
+              sx={{ textTransform: 'none', px: 2.5, bgcolor: '#1e40af', fontWeight: 600 }}
+            >
+              Add Student
+            </Button>
+          )}
+        </Stack>
       </Stack>
 
       {/* Notifications */}
@@ -437,6 +462,7 @@ export const StudentListPage: React.FC = () => {
                         <IconButton
                           size="small"
                           color="primary"
+                          data-testid="view-student-btn"
                           onClick={() => navigate(`/students/${student.id}`)}
                         >
                           <VisibilityIcon fontSize="small" />
@@ -506,6 +532,13 @@ export const StudentListPage: React.FC = () => {
           </Button>
         </DialogActions>
       </Dialog>
+
+      {/* Bulk Student Import Dialog */}
+      <StudentImportDialog
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        onImportSuccess={fetchStudents}
+      />
     </Box>
   );
 };

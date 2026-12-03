@@ -41,5 +41,9 @@ public class UpdateBatchRequest {
     @Size(max = 100, message = "Trainer name cannot exceed 100 characters")
     private String trainerName;
 
+    private Long trainerUserId;
+
+    private Integer maxCapacity;
+
     private BatchStatus status;
 }

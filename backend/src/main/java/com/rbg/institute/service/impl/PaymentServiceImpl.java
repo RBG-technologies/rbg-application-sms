@@ -36,6 +36,7 @@ public class PaymentServiceImpl implements PaymentService {
     private final PaymentReceiptSequenceRepository paymentReceiptSequenceRepository;
     private final UserRepository userRepository;
     private final AuditService auditService;
+    private final com.rbg.institute.service.NotificationService notificationService;
 
     @Override
     @Transactional
@@ -116,6 +117,12 @@ public class PaymentServiceImpl implements PaymentService {
 
         auditService.logEvent(userId, "PAYMENT_CREATED", "Payment", savedPayment.getId().toString(), null,
                 "Recorded payment of " + paymentAmount + " (" + receiptNumber + ") for " + fee.getStudent().getStudentCode(), null);
+
+        try {
+            notificationService.notifyPaymentReceived(savedPayment.getId());
+        } catch (Exception e) {
+            log.warn("Fail-safe: Failed to trigger notification for payment {}: {}", savedPayment.getId(), e.getMessage());
+        }
 
         return mapToDto(savedPayment);
     }

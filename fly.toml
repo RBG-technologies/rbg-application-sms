@@ -1,0 +1,38 @@
+app = "rbg-institute-backend"
+primary_region = "bom"
+
+[build]
+  dockerfile = "backend/Dockerfile"
+
+[env]
+  SPRING_PROFILES_ACTIVE = "postgres"
+  DB_HOST = "aws-0-ap-south-1.pooler.supabase.com"
+  DB_PORT = "5432"
+  DB_NAME = "postgres"
+  DB_USERNAME = "postgres.sbareisapirnaizftxuj"
+  JWT_EXPIRATION_MS = "86400000"
+  APP_FRONTEND_URL = "https://rbg-institute-sms.vercel.app"
+  SEED_DEMO_USERS = "true"
+  INITIAL_ADMIN_USERNAME = "admin"
+  INITIAL_ADMIN_EMAIL = "admin@rbginstitute.com"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "45s"
+    interval = "30s"
+    method = "GET"
+    timeout = "10s"
+    path = "/actuator/health"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
+

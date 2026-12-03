@@ -35,11 +35,13 @@ import CloseIcon from '@mui/icons-material/Close';
 import ClassIcon from '@mui/icons-material/Class';
 import SchoolIcon from '@mui/icons-material/School';
 import PublishedWithChangesIcon from '@mui/icons-material/PublishedWithChanges';
+import GroupsIcon from '@mui/icons-material/Groups';
 import { batchApi } from '../../api/batchApi';
 import { courseApi } from '../../api/courseApi';
 import { Batch, BatchStatus, CreateBatchPayload, UpdateBatchPayload } from '../../types/batch';
 import { Course } from '../../types/course';
 import { useAuth } from '../../context/AuthContext';
+import { Batch360Dialog } from '../../components/batches/Batch360Dialog';
 
 export const BatchListPage: React.FC = () => {
   const { hasPermission } = useAuth();
@@ -68,8 +70,12 @@ export const BatchListPage: React.FC = () => {
     timing: '',
     trainerName: '',
     status: 'PLANNED' as BatchStatus,
+    maxCapacity: '30',
   });
   const [formErrors, setFormErrors] = useState<{ [key: string]: string }>({});
+
+  // Batch 360 Dialog State
+  const [batch360Id, setBatch360Id] = useState<number | null>(null);
 
   // Status Change Dialog State
   const [statusDialogOpen, setStatusDialogOpen] = useState(false);
@@ -136,6 +142,7 @@ export const BatchListPage: React.FC = () => {
       timing: '',
       trainerName: '',
       status: 'PLANNED',
+      maxCapacity: '30',
     });
     setFormErrors({});
     setFormOpen(true);
@@ -153,6 +160,7 @@ export const BatchListPage: React.FC = () => {
       timing: batch.timing,
       trainerName: batch.trainerName || '',
       status: batch.status,
+      maxCapacity: (batch.maxCapacity || 30).toString(),
     });
     setFormErrors({});
     setFormOpen(true);
@@ -188,6 +196,7 @@ export const BatchListPage: React.FC = () => {
     if (!validateForm()) return;
 
     try {
+      const parsedCapacity = formData.maxCapacity ? parseInt(formData.maxCapacity, 10) : 30;
       if (isEditMode && selectedBatch) {
         const payload: UpdateBatchPayload = {
           batchNumber: parseInt(formData.batchNumber, 10),
@@ -198,6 +207,7 @@ export const BatchListPage: React.FC = () => {
           timing: formData.timing.trim(),
           trainerName: formData.trainerName.trim() || undefined,
           status: formData.status,
+          maxCapacity: parsedCapacity,
         };
         await batchApi.updateBatch(selectedBatch.id, payload);
         setAlertMsg({ type: 'success', message: 'Batch updated successfully' });
@@ -211,6 +221,7 @@ export const BatchListPage: React.FC = () => {
           timing: formData.timing.trim(),
           trainerName: formData.trainerName.trim() || undefined,
           status: formData.status,
+          maxCapacity: parsedCapacity,
         };
         await batchApi.createBatch(payload);
         setAlertMsg({ type: 'success', message: 'Batch created successfully' });
@@ -431,6 +442,15 @@ export const BatchListPage: React.FC = () => {
                       <IconButton
                         size="small"
                         color="primary"
+                        data-testid="batch-360-btn"
+                        onClick={() => setBatch360Id(batch.id)}
+                        title="Open Batch 360° Console"
+                      >
+                        <GroupsIcon fontSize="small" />
+                      </IconButton>
+                      <IconButton
+                        size="small"
+                        color="primary"
                         onClick={() => handleViewDetails(batch)}
                         title="View Batch Details"
                       >
@@ -567,6 +587,15 @@ export const BatchListPage: React.FC = () => {
                 value={formData.trainerName}
                 onChange={(e) => setFormData({ ...formData, trainerName: e.target.value })}
                 placeholder="Trainer name"
+              />
+              <TextField
+                label="Max Capacity"
+                type="number"
+                fullWidth
+                value={formData.maxCapacity}
+                onChange={(e) => setFormData({ ...formData, maxCapacity: e.target.value })}
+                helperText="Maximum seats (e.g. 30)"
+                placeholder="30"
               />
             </Stack>
 
@@ -737,6 +766,13 @@ export const BatchListPage: React.FC = () => {
           </Stack>
         )}
       </Drawer>
+
+      {/* Batch 360 Operational Dialog */}
+      <Batch360Dialog
+        open={Boolean(batch360Id)}
+        batchId={batch360Id}
+        onClose={() => setBatch360Id(null)}
+      />
     </Box>
   );
 };

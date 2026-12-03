@@ -66,4 +66,32 @@ public interface StudentFeeRepository extends JpaRepository<StudentFee, Long> {
 
     @Query("SELECT sf FROM StudentFee sf WHERE sf.feeType = 'JOB_GUARANTEE_FEE' AND sf.status <> 'CANCELLED'")
     List<StudentFee> findAllJobGuaranteeFees();
+
+    @Query("SELECT COALESCE(SUM(sf.finalAmount), 0), " +
+            "COALESCE(SUM(sf.paidAmount), 0), " +
+            "COALESCE(SUM(sf.balanceAmount), 0), " +
+            "COALESCE(SUM(CASE WHEN sf.status = 'OVERDUE' THEN sf.balanceAmount ELSE 0 END), 0) " +
+            "FROM StudentFee sf " +
+            "WHERE sf.status <> 'CANCELLED' " +
+            "AND (:courseId IS NULL OR sf.course.id = :courseId) " +
+            "AND (:batchId IS NULL OR sf.batch.id = :batchId)")
+    List<Object[]> aggregateFeeKpi(
+            @Param("courseId") Long courseId,
+            @Param("batchId") Long batchId
+    );
+
+    @Query("SELECT sf.id, s.id, s.studentCode, s.fullName, c.courseName, b.batchNumber, " +
+            "sf.finalAmount, sf.paidAmount, sf.balanceAmount, sf.dueDate, sf.status " +
+            "FROM StudentFee sf JOIN sf.student s LEFT JOIN sf.course c LEFT JOIN sf.batch b " +
+            "WHERE sf.status = 'OVERDUE' " +
+            "AND (:courseId IS NULL OR c.id = :courseId) " +
+            "AND (:batchId IS NULL OR b.id = :batchId) " +
+            "ORDER BY sf.dueDate ASC")
+    List<Object[]> findOverdueFeeItems(
+            @Param("courseId") Long courseId,
+            @Param("batchId") Long batchId
+    );
+
+    @Query("SELECT sf.student.id, COALESCE(SUM(sf.balanceAmount), 0), COUNT(sf) FROM StudentFee sf WHERE sf.student.id IN :studentIds AND sf.status <> 'CANCELLED' GROUP BY sf.student.id")
+    List<Object[]> sumBalanceAmountByStudentIds(@Param("studentIds") List<Long> studentIds);
 }

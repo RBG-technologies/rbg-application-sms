@@ -21,7 +21,7 @@ test.describe('Authentication & Authorization Suite', () => {
   test('Unauthenticated user redirect to /login when visiting protected route', async ({ page }) => {
     await page.goto(`${BASE_URL}/dashboard`);
     await expect(page).toHaveURL(/.*\/login/);
-    await expect(page.locator('text=Sign in to your RBG Institute staff portal')).toBeVisible();
+    await expect(page.locator('text=RBG INSTITUTE')).toBeVisible();
   });
 
   test('Login fails with invalid credentials', async ({ page }) => {
@@ -47,8 +47,8 @@ test.describe('Authentication & Authorization Suite', () => {
     await expect(page.locator('text=System Overview & Quick Navigation')).toBeVisible();
 
     // Admin should see Users management navigation
-    await expect(page.locator('text=Users')).toBeVisible();
-    await expect(page.locator('text=Settings')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Users' }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Settings' }).first()).toBeVisible();
   });
 
   test('Trainer user sees restricted navigation matching TRAINER permissions', async ({ page }) => {
@@ -60,10 +60,10 @@ test.describe('Authentication & Authorization Suite', () => {
     await expect(page).toHaveURL(/.*\/dashboard/);
 
     // Trainer should see Students, Attendance, Exams, Coding
-    await expect(page.locator('text=Students')).toBeVisible();
-    await expect(page.locator('text=Attendance')).toBeVisible();
-    await expect(page.locator('text=Exams')).toBeVisible();
-    await expect(page.locator('text=Coding Tests')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Students' }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Attendance' }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Exams' }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Coding Tests' }).first()).toBeVisible();
 
     // Trainer should NOT see Users management in sidebar
     await expect(page.locator('nav >> text=Users')).not.toBeVisible();
@@ -81,7 +81,7 @@ test.describe('Authentication & Authorization Suite', () => {
     await page.goto(`${BASE_URL}/users`);
     await expect(page).toHaveURL(/.*\/unauthorized/);
     await expect(page.locator('text=Access Denied')).toBeVisible();
-    await expect(page.locator('text=You do not have permission to access this resource')).toBeVisible();
+    await expect(page.locator('text=You do not have permission to perform this action')).toBeVisible();
   });
 
   test('User can log out successfully', async ({ page }) => {

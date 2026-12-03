@@ -3,6 +3,7 @@ package com.rbg.institute.config;
 import com.rbg.institute.entity.Role;
 import com.rbg.institute.entity.User;
 import com.rbg.institute.repository.RoleRepository;
+import com.rbg.institute.repository.StudentRepository;
 import com.rbg.institute.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -26,7 +27,11 @@ public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
+    private final StudentRepository studentRepository;
     private final PasswordEncoder passwordEncoder;
+
+    @Value("${app.seed-demo-users:true}")
+    private boolean seedDemoUsers;
 
     @Value("${app.initial-admin.username:admin}")
     private String adminUsername;
@@ -41,11 +46,19 @@ public class DataInitializer implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
         initializeAdminUser();
-        initializeStaffUsers();
+        if (seedDemoUsers) {
+            initializeStaffUsers();
+        } else {
+            log.info("Demo user seeding is disabled (production profile mode).");
+        }
     }
 
     private void initializeAdminUser() {
         if (!userRepository.existsByUsername(adminUsername)) {
+            if (adminPassword == null || adminPassword.isBlank()) {
+                log.warn("Initial admin password not configured. Skipping automatic Super Admin user initialization.");
+                return;
+            }
             Optional<Role> superAdminRole = roleRepository.findByRoleName("SUPER_ADMIN");
             if (superAdminRole.isPresent()) {
                 User admin = new User();
@@ -58,7 +71,7 @@ public class DataInitializer implements CommandLineRunner {
                 admin.setRoles(Collections.singleton(superAdminRole.get()));
 
                 userRepository.save(admin);
-                log.info("Initialized default Super Admin user: {}", adminUsername);
+                log.info("Initialized Super Admin user: {}", adminUsername);
             } else {
                 log.warn("SUPER_ADMIN role not found. Ensure Flyway migrations have executed.");
             }
@@ -71,6 +84,17 @@ public class DataInitializer implements CommandLineRunner {
         createStaffUserIfAbsent("rahul", "Rahul Verma (Placement)", "rahul.placement@rbginstitute.com", "PLACEMENT");
         createStaffUserIfAbsent("viewer01", "Institute Auditor (Viewer)", "auditor@rbginstitute.com", "VIEWER");
         createStaffUserIfAbsent("student01", "Demo Student", "student01@rbginstitute.com", "STUDENT");
+        userRepository.findByUsername("student01").ifPresent(user -> {
+            if (studentRepository.findByUserId(user.getId()).isEmpty()) {
+                studentRepository.findByEmail(user.getEmail())
+                        .or(() -> studentRepository.findAll().stream().filter(s -> s.getUser() == null).findFirst())
+                        .ifPresent(s -> {
+                            s.setUser(user);
+                            studentRepository.save(s);
+                            log.info("Mapped student {} to demo student user {}", s.getStudentCode(), user.getUsername());
+                        });
+            }
+        });
     }
 
     private void createStaffUserIfAbsent(String username, String fullName, String email, String roleName) {

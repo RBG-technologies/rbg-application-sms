@@ -30,11 +30,26 @@ public class StudentDocument {
     @Column(name = "document_type", nullable = false, length = 50)
     private DocumentType documentType;
 
+    @Column(name = "document_title", length = 255)
+    private String documentTitle;
+
     @Column(name = "file_name", nullable = false, length = 255)
     private String fileName;
 
     @Column(name = "file_path", nullable = false, length = 500)
     private String filePath;
+
+    @Column(name = "file_size")
+    private Long fileSize;
+
+    @Column(name = "mime_type", length = 100)
+    private String mimeType;
+
+    @Column(name = "version", nullable = false)
+    private Integer version = 1;
+
+    @Column(name = "status", nullable = false, length = 20)
+    private String status = "ACTIVE";
 
     @CreationTimestamp
     @Column(name = "uploaded_at", updatable = false)

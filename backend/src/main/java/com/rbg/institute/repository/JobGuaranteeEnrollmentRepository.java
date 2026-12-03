@@ -70,4 +70,7 @@ public interface JobGuaranteeEnrollmentRepository extends JpaRepository<JobGuara
             @Param("search") String search,
             Pageable pageable
     );
+
+    @Query("SELECT jge.student.id FROM JobGuaranteeEnrollment jge WHERE jge.student.id IN :studentIds AND jge.status = 'ACTIVE'")
+    List<Long> findActiveJobGuaranteeStudentIds(@Param("studentIds") List<Long> studentIds);
 }

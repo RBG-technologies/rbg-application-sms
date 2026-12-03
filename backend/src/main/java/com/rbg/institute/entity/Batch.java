@@ -39,6 +39,13 @@ public class Batch extends BaseEntity {
     @Column(name = "trainer_name", length = 100)
     private String trainerName;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "trainer_user_id")
+    private User trainer;
+
+    @Column(name = "max_capacity", nullable = false)
+    private Integer maxCapacity = 30;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 30)
     private BatchStatus status = BatchStatus.ACTIVE;

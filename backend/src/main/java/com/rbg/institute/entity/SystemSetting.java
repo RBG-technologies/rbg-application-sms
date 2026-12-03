@@ -30,6 +30,15 @@ public class SystemSetting {
     @Column(name = "description", length = 255)
     private String description;
 
+    @Column(name = "category", nullable = false, length = 50)
+    private String category = "Application";
+
+    @Column(name = "data_type", nullable = false, length = 20)
+    private String dataType = "STRING";
+
+    @Column(name = "is_editable", nullable = false)
+    private Boolean isEditable = true;
+
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;

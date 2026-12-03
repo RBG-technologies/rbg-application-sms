@@ -1,10 +1,13 @@
 package com.rbg.institute.enums;
 
 public enum DocumentType {
+    AADHAAR_ID,
+    EDUCATION_CERTIFICATE,
     RESUME,
-    CERTIFICATE,
+    PHOTO,
     OFFER_LETTER,
     JOINING_LETTER,
-    PHOTO,
+    EXPERIENCE_CERTIFICATE,
+    CERTIFICATE,
     OTHER
 }

@@ -14,7 +14,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   requiredPermission,
   requiredRole,
 }) => {
-  const { isAuthenticated, isLoading, hasPermission, hasRole } = useAuth();
+  const { user, isAuthenticated, isLoading, hasPermission, hasRole } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
@@ -29,11 +29,20 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
+  const isStudentOnly = user?.roles?.includes('STUDENT') &&
+    !user?.roles?.some(r => ['SUPER_ADMIN', 'ADMIN', 'TRAINER', 'ACCOUNTS', 'COUNSELLOR', 'PLACEMENT', 'VIEWER'].includes(r));
+
   if (requiredPermission && !hasPermission(requiredPermission)) {
+    if (isStudentOnly) {
+      return <Navigate to="/my-exams" replace />;
+    }
     return <Navigate to="/unauthorized" replace />;
   }
 
   if (requiredRole && !hasRole(requiredRole)) {
+    if (isStudentOnly) {
+      return <Navigate to="/my-exams" replace />;
+    }
     return <Navigate to="/unauthorized" replace />;
   }
 

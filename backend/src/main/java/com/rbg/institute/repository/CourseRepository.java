@@ -22,7 +22,11 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     boolean existsByCourseNameIgnoreCaseAndIdNot(String courseName, Long id);
 
+    List<Course> findByActiveTrue();
+
     List<Course> findByActiveTrueOrderByCourseNameAsc();
+
+    long countByActiveTrue();
 
     @Query("SELECT c FROM Course c WHERE " +
             "(:search IS NULL OR :search = '' OR LOWER(c.courseName) LIKE LOWER(CONCAT('%', :search, '%')) OR LOWER(c.description) LIKE LOWER(CONCAT('%', :search, '%'))) " +

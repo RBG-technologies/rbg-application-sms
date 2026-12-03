@@ -9,9 +9,13 @@ spring:
     locations: classpath:db/migration
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:${PORT:8080}}
   servlet:
     context-path: /
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain,application/javascript,text/css
+    min-response-size: 1024
 
 # Custom application properties
 app:
@@ -21,3 +25,8 @@ app:
   upload:
     dir: ${UPLOAD_DIR:./uploads}
     max-file-size: 10MB
+  seed-demo-users: true
+  initial-admin:
+    username: ${INITIAL_ADMIN_USERNAME:admin}
+    password: ${INITIAL_ADMIN_PASSWORD:Admin@123}
+    email: ${INITIAL_ADMIN_EMAIL:admin@rbginstitute.com}

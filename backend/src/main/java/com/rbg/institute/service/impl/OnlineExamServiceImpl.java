@@ -18,12 +18,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import lombok.extern.slf4j.Slf4j;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class OnlineExamServiceImpl implements OnlineExamService {
@@ -37,6 +39,7 @@ public class OnlineExamServiceImpl implements OnlineExamService {
     private final ExamAttemptRepository examAttemptRepository;
     private final SystemSettingRepository systemSettingRepository;
     private final AuditService auditService;
+    private final com.rbg.institute.service.NotificationService notificationService;
 
     @Override
     @Transactional(readOnly = true)
@@ -195,6 +198,12 @@ public class OnlineExamServiceImpl implements OnlineExamService {
         exam.setUpdatedBy(userId);
         OnlineExam saved = onlineExamRepository.save(exam);
         auditService.logEvent(userId, "EXAM_PUBLISHED", "OnlineExam", id.toString(), null, "Status set to PUBLISHED", null);
+
+        try {
+            notificationService.notifyExamPublished(saved.getId());
+        } catch (Exception e) {
+            log.warn("Fail-safe: Failed to trigger notification for published exam {}: {}", saved.getId(), e.getMessage());
+        }
 
         return mapToDetailedDto(saved);
     }
