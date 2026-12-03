@@ -1,5 +1,5 @@
 -- V28: Lock down Supabase Data API exposure by enabling RLS and revoking anon/authenticated table access.
--- Spring Boot connects as the privileged database role (postgres), which continues to manage all tables securely.
+-- Safely no-ops role revocation on standard PostgreSQL hosts (e.g. Railway) where anon/authenticated roles do not exist.
 
 DO $$
 DECLARE
@@ -11,7 +11,11 @@ BEGIN
         WHERE schemaname = 'public'
     LOOP
         EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', tbl.tablename);
-        EXECUTE format('REVOKE ALL ON TABLE public.%I FROM anon, authenticated;', tbl.tablename);
+        IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+            EXECUTE format('REVOKE ALL ON TABLE public.%I FROM anon;', tbl.tablename);
+        END IF;
+        IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+            EXECUTE format('REVOKE ALL ON TABLE public.%I FROM authenticated;', tbl.tablename);
+        END IF;
     END LOOP;
 END $$;
-
