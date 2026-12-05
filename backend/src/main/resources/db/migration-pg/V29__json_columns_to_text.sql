@@ -7,4 +7,3 @@ ALTER TABLE audit_logs
 
 ALTER TABLE exam_answers
     ALTER COLUMN selected_options TYPE TEXT USING selected_options::text;
-
