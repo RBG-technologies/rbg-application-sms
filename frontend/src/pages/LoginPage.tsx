@@ -69,12 +69,6 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const handleQuickFill = (user: string, pass: string) => {
-    setUsername(user);
-    setPassword(pass);
-    setErrorMsg(null);
-  };
-
   return (
     <Box
       sx={{
@@ -589,87 +583,6 @@ export const LoginPage: React.FC = () => {
                   </Button>
                 </Stack>
               </form>
-
-              {/* Quick Demo Credentials */}
-              <Box sx={{ mt: 2.5, pt: 2, borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <Typography
-                  variant="caption"
-                  sx={{
-                    color: '#64748b',
-                    display: 'block',
-                    textAlign: 'center',
-                    mb: 1,
-                    letterSpacing: 0.8,
-                    fontWeight: 700,
-                    fontSize: '0.65rem',
-                  }}
-                >
-                  DEMO ROLES (PASSWORD: Admin@123)
-                </Typography>
-
-                <Stack direction="row" spacing={0.75} justifyContent="center" flexWrap="wrap" gap={0.75}>
-                  <Chip
-                    label="Admin"
-                    size="small"
-                    onClick={() => handleQuickFill('admin', 'Admin@123')}
-                    sx={{
-                      cursor: 'pointer',
-                      bgcolor: 'rgba(99, 102, 241, 0.15)',
-                      color: '#a5b4fc',
-                      border: '1px solid rgba(99, 102, 241, 0.25)',
-                      fontWeight: 600,
-                      fontSize: '0.68rem',
-                      height: 22,
-                      '&:hover': { bgcolor: 'rgba(99, 102, 241, 0.3)' },
-                    }}
-                  />
-                  <Chip
-                    label="Trainer"
-                    size="small"
-                    onClick={() => handleQuickFill('john', 'Admin@123')}
-                    sx={{
-                      cursor: 'pointer',
-                      bgcolor: 'rgba(16, 185, 129, 0.15)',
-                      color: '#6ee7b7',
-                      border: '1px solid rgba(16, 185, 129, 0.25)',
-                      fontWeight: 600,
-                      fontSize: '0.68rem',
-                      height: 22,
-                      '&:hover': { bgcolor: 'rgba(16, 185, 129, 0.3)' },
-                    }}
-                  />
-                  <Chip
-                    label="Accounts"
-                    size="small"
-                    onClick={() => handleQuickFill('priya', 'Admin@123')}
-                    sx={{
-                      cursor: 'pointer',
-                      bgcolor: 'rgba(245, 158, 11, 0.15)',
-                      color: '#fcd34d',
-                      border: '1px solid rgba(245, 158, 11, 0.25)',
-                      fontWeight: 600,
-                      fontSize: '0.68rem',
-                      height: 22,
-                      '&:hover': { bgcolor: 'rgba(245, 158, 11, 0.3)' },
-                    }}
-                  />
-                  <Chip
-                    label="Placement"
-                    size="small"
-                    onClick={() => handleQuickFill('rahul', 'Admin@123')}
-                    sx={{
-                      cursor: 'pointer',
-                      bgcolor: 'rgba(236, 72, 153, 0.15)',
-                      color: '#f472b6',
-                      border: '1px solid rgba(236, 72, 153, 0.25)',
-                      fontWeight: 600,
-                      fontSize: '0.68rem',
-                      height: 22,
-                      '&:hover': { bgcolor: 'rgba(236, 72, 153, 0.3)' },
-                    }}
-                  />
-                </Stack>
-              </Box>
             </Box>
           </Box>
         </Box>

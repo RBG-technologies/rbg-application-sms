@@ -51,7 +51,7 @@ app:
     max-file-size: 10MB
   frontend:
     url: ${APP_FRONTEND_URL:https://rbg-institute-sms.vercel.app}
-  seed-demo-users: ${SEED_DEMO_USERS:true}
+  seed-demo-users: ${SEED_DEMO_USERS:false}
   initial-admin:
     username: ${INITIAL_ADMIN_USERNAME:admin}
     password: ${INITIAL_ADMIN_PASSWORD:Admin@123}
