@@ -27,14 +27,8 @@ import SchoolIcon from '@mui/icons-material/School';
 import PeopleIcon from '@mui/icons-material/People';
 import ClassIcon from '@mui/icons-material/Class';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import AssignmentIcon from '@mui/icons-material/Assignment';
-import CodeIcon from '@mui/icons-material/Code';
-import MenuBookIcon from '@mui/icons-material/MenuBook';
 import PaymentsIcon from '@mui/icons-material/Payments';
-import BusinessIcon from '@mui/icons-material/Business';
-import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
 import AssessmentIcon from '@mui/icons-material/Assessment';
-import DescriptionIcon from '@mui/icons-material/Description';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import SettingsIcon from '@mui/icons-material/Settings';
 import HistoryIcon from '@mui/icons-material/History';
@@ -103,15 +97,9 @@ export const MainLayout: React.FC = () => {
     { text: 'Exams', icon: <AssessmentIcon />, path: '/exams', permission: 'EXAM_VIEW' },
     { text: 'My Exams', icon: <PlayCircleOutlineIcon />, path: '/my-exams', permission: 'STUDENT_EXAM_TAKE' },
     { text: 'My Results', icon: <EmojiEventsIcon />, path: '/my-results', permission: 'STUDENT_EXAM_TAKE' },
-    { text: 'Coding Tests', icon: <CodeIcon />, path: '/coding', permission: 'CODING_VIEW' },
-    { text: 'Assignments', icon: <AssignmentIcon />, path: '/assignments', permission: 'ASSIGNMENT_VIEW' },
     { text: 'Fees', icon: <PaymentsIcon />, path: '/fees', permission: 'FEE_VIEW' },
     { text: 'Payments', icon: <ReceiptLongIcon />, path: '/payments', permission: 'PAYMENT_VIEW' },
     { text: 'My Fees', icon: <AccountBalanceWalletIcon />, path: '/my-fees', permission: 'STUDENT_FEE_VIEW' },
-    { text: 'Companies', icon: <BusinessIcon />, path: '/companies', permission: 'COMPANY_VIEW' },
-    { text: 'Interviews', icon: <MenuBookIcon />, path: '/interviews', permission: 'INTERVIEW_VIEW' },
-    { text: 'Placement', icon: <WorkOutlineIcon />, path: '/placement', permission: 'PLACEMENT_VIEW' },
-    { text: 'Documents', icon: <DescriptionIcon />, path: '/documents', permission: 'DOCUMENT_VIEW' },
     { text: 'Eligibility', icon: <FactCheckIcon />, path: '/eligibility', permission: 'ELIGIBILITY_VIEW' },
     { text: 'Reports', icon: <AssessmentIcon />, path: '/reports', permission: 'REPORT_VIEW' },
     { text: 'Notifications', icon: <NotificationsIcon />, path: '/notifications', permission: 'NOTIFICATION_VIEW' },

@@ -58,7 +58,8 @@ import { ManagementAnalyticsSection } from '../components/dashboard/ManagementAn
 import { formatCurrency, formatPercentage } from '../utils/formatters';
 
 export const DashboardPage: React.FC = () => {
-  const { user, hasPermission } = useAuth();
+  const { user, hasPermission, hasRole } = useAuth();
+  const isSuperAdmin = hasRole('SUPER_ADMIN');
   const navigate = useNavigate();
 
   // Filter state
@@ -103,8 +104,15 @@ export const DashboardPage: React.FC = () => {
     try {
       const promises: Promise<any>[] = [
         dashboardApi.getSummary(filter).then(setSummary),
-        dashboardApi.getRecentActivity(15).then(setActivities).catch(() => setActivities([])),
       ];
+
+      if (isSuperAdmin) {
+        promises.push(
+          dashboardApi.getRecentActivity(15).then(setActivities).catch(() => setActivities([]))
+        );
+      } else {
+        setActivities([]);
+      }
 
       if (hasPermission('ATTENDANCE_VIEW')) {
         promises.push(
@@ -160,7 +168,7 @@ export const DashboardPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [filter, hasPermission]);
+  }, [filter, hasPermission, isSuperAdmin]);
 
   useEffect(() => {
     loadDashboardData();
@@ -631,8 +639,10 @@ export const DashboardPage: React.FC = () => {
       {/* Management & Operations Analytics (Phase 20) */}
       <ManagementAnalyticsSection data={managementData} loading={loading && !managementData} />
 
-      {/* Recent Institute Activities Section */}
-      <RecentActivitySection activities={activities} loading={loading && activities.length === 0} />
+      {/* Recent Institute Activities Section (Super Admin Only) */}
+      {isSuperAdmin && (
+        <RecentActivitySection activities={activities} loading={loading && activities.length === 0} />
+      )}
     </Box>
   );
 };

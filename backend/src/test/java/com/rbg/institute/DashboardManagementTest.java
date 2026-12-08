@@ -334,7 +334,7 @@ class DashboardManagementTest {
     }
 
     @Test
-    @DisplayName("Admin can fetch recent activity audit feed")
+    @DisplayName("Super admin can fetch recent activity audit feed; non-super-admin is forbidden")
     void adminCanFetchRecentActivity() throws Exception {
         mockMvc.perform(get("/api/dashboard/recent-activity")
                         .header("Authorization", "Bearer " + adminToken)
@@ -342,6 +342,11 @@ class DashboardManagementTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data").isArray());
+
+        mockMvc.perform(get("/api/dashboard/recent-activity")
+                        .header("Authorization", "Bearer " + accountsToken)
+                        .param("limit", "10"))
+                .andExpect(status().isForbidden());
     }
 
     @Test

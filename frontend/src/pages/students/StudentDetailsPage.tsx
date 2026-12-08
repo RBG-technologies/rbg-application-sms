@@ -36,7 +36,6 @@ import EditIcon from '@mui/icons-material/Edit';
 import PublishedWithChangesIcon from '@mui/icons-material/PublishedWithChanges';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import CodeIcon from '@mui/icons-material/Code';
 import PaymentsIcon from '@mui/icons-material/Payments';
 import { useParams, useNavigate } from 'react-router-dom';
 import { studentApi } from '../../api/studentApi';
@@ -538,14 +537,14 @@ export const StudentDetailsPage: React.FC = () => {
             </Grid>
           </Grid>
 
-          {/* Metric Placeholders Prepared for upcoming phases */}
+          {/* Academic Lifecycle Integration Metrics */}
           <Card sx={{ borderRadius: 3 }}>
             <CardContent>
               <Typography variant="subtitle1" fontWeight={700} color="#0f172a" mb={2}>
                 Academic Lifecycle Integration Metrics
               </Typography>
               <Grid container spacing={2}>
-                <Grid item xs={12} sm={6} md={2.4}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Paper
                     variant="outlined"
                     sx={{
@@ -569,7 +568,7 @@ export const StudentDetailsPage: React.FC = () => {
                     </Typography>
                   </Paper>
                 </Grid>
-                <Grid item xs={12} sm={6} md={2.4}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Paper
                     variant="outlined"
                     sx={{
@@ -593,18 +592,7 @@ export const StudentDetailsPage: React.FC = () => {
                     </Typography>
                   </Paper>
                 </Grid>
-                <Grid item xs={12} sm={6} md={2.4}>
-                  <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
-                    <CodeIcon color="primary" sx={{ fontSize: 28, mb: 0.5 }} />
-                    <Typography variant="caption" display="block" color="text.secondary">
-                      Coding Assessments
-                    </Typography>
-                    <Typography variant="subtitle2" color="text.secondary">
-                      Phase 7 Module
-                    </Typography>
-                  </Paper>
-                </Grid>
-                <Grid item xs={12} sm={6} md={2.4}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Paper
                     variant="outlined"
                     sx={{
@@ -628,7 +616,7 @@ export const StudentDetailsPage: React.FC = () => {
                     </Typography>
                   </Paper>
                 </Grid>
-                <Grid item xs={12} sm={6} md={2.4}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Paper
                     variant="outlined"
                     sx={{

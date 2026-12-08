@@ -57,6 +57,7 @@ public class DashboardController {
     }
 
     @GetMapping("/recent-activity")
+    @PreAuthorize("hasAuthority('ROLE_SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<List<RecentActivityDto>>> getRecentActivity(
             @RequestParam(defaultValue = "15") int limit
     ) {

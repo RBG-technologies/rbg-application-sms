@@ -449,42 +449,6 @@ export const SettingsPage: React.FC = () => {
                       helperText="Permissible values: 0 to 100"
                     />
                   </Grid>
-
-                  {formData['coding.minimum_percentage'] !== undefined && (
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        id="setting-coding-min"
-                        label="Coding Minimum Percentage (%)"
-                        type="number"
-                        inputProps={{ min: 0, max: 100, step: 0.5 }}
-                        InputProps={{
-                          endAdornment: <InputAdornment position="end">%</InputAdornment>,
-                        }}
-                        value={formData['coding.minimum_percentage'] || '70'}
-                        onChange={(e) => handleInputChange('coding.minimum_percentage', e.target.value)}
-                        helperText="Required benchmark for coding assessments"
-                      />
-                    </Grid>
-                  )}
-
-                  {formData['assignment.minimum_percentage'] !== undefined && (
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        id="setting-assignment-min"
-                        label="Assignment Minimum Percentage (%)"
-                        type="number"
-                        inputProps={{ min: 0, max: 100, step: 0.5 }}
-                        InputProps={{
-                          endAdornment: <InputAdornment position="end">%</InputAdornment>,
-                        }}
-                        value={formData['assignment.minimum_percentage'] || '70'}
-                        onChange={(e) => handleInputChange('assignment.minimum_percentage', e.target.value)}
-                        helperText="Required benchmark for module assignments"
-                      />
-                    </Grid>
-                  )}
                 </Grid>
               </Box>
             )}

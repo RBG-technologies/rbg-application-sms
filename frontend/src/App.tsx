@@ -1,7 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { ThemeProvider, createTheme, CssBaseline, Box, Typography, Paper, CircularProgress } from '@mui/material';
-import ConstructionIcon from '@mui/icons-material/Construction';
+import { ThemeProvider, createTheme, CssBaseline, Box, Typography, CircularProgress } from '@mui/material';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { MainLayout } from './layouts/MainLayout';
@@ -96,24 +95,6 @@ const theme = createTheme({
     borderRadius: 8,
   },
 });
-
-// Generic placeholder for modules in upcoming phases (Phases 4-10)
-const PlaceholderPage: React.FC<{ title: string; phase: string }> = ({ title, phase }) => (
-  <Box sx={{ p: 4 }}>
-    <Paper sx={{ p: 5, textAlign: 'center', borderRadius: 3, maxWidth: 600, mx: 'auto', mt: 4 }}>
-      <ConstructionIcon sx={{ fontSize: 60, color: 'primary.main', mb: 2 }} />
-      <Typography variant="h5" fontWeight={700} gutterBottom>
-        {title} Module
-      </Typography>
-      <Typography variant="body1" color="text.secondary" paragraph>
-        This module is scheduled for implementation in <strong>{phase}</strong>.
-      </Typography>
-      <Typography variant="caption" color="text.secondary">
-        Authentication, authorization, and permission enforcement for this route are fully active in Phase 3.
-      </Typography>
-    </Paper>
-  </Box>
-);
 
 const RootRedirect: React.FC = () => {
   const { user } = useAuth();
@@ -332,22 +313,6 @@ export const App: React.FC = () => {
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path="/coding"
-                element={
-                  <ProtectedRoute requiredPermission="CODING_VIEW">
-                    <PlaceholderPage title="Coding Assessments" phase="Phase 7" />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/assignments"
-                element={
-                  <ProtectedRoute requiredPermission="ASSIGNMENT_VIEW">
-                    <PlaceholderPage title="Assignments" phase="Phase 7" />
-                  </ProtectedRoute>
-                }
-              />
               {/* Fees & Payments Management (Phase 8) */}
               <Route
                 path="/fees"
@@ -402,38 +367,6 @@ export const App: React.FC = () => {
                 element={
                   <ProtectedRoute requiredPermission="STUDENT_FEE_VIEW">
                     <StudentFeesSelfPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/companies"
-                element={
-                  <ProtectedRoute requiredPermission="COMPANY_VIEW">
-                    <PlaceholderPage title="Companies" phase="Phase 9" />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/interviews"
-                element={
-                  <ProtectedRoute requiredPermission="INTERVIEW_VIEW">
-                    <PlaceholderPage title="Interviews" phase="Phase 9" />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/placement"
-                element={
-                  <ProtectedRoute requiredPermission="PLACEMENT_VIEW">
-                    <PlaceholderPage title="Placements" phase="Phase 9" />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/documents"
-                element={
-                  <ProtectedRoute requiredPermission="DOCUMENT_VIEW">
-                    <PlaceholderPage title="Documents" phase="Phase 10" />
                   </ProtectedRoute>
                 }
               />
