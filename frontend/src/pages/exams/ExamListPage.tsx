@@ -162,27 +162,45 @@ export const ExamListPage: React.FC = () => {
   };
 
   return (
-    <Box sx={{ p: { xs: 2, md: 3 } }}>
+    <Box sx={{ pb: 4 }}>
       {/* Header */}
-      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} mb={3}>
+      <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ md: 'center' }} spacing={2} mb={3}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="#344A47">
             Online Examinations
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="#84918F">
             Create, schedule, assign questions, monitor submissions, and evaluate assessments
           </Typography>
         </Box>
-        {hasPermission('EXAM_CREATE') && (
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            onClick={() => navigate('/exams/create')}
-            sx={{ bgcolor: '#1e40af', textTransform: 'none', px: 2.5, fontWeight: 600 }}
-          >
-            Create Exam
-          </Button>
-        )}
+        <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
+          {hasPermission('QUESTION_VIEW') && (
+            <Button
+              variant="outlined"
+              onClick={() => navigate('/question-bank')}
+            >
+              Question Bank
+            </Button>
+          )}
+          {hasPermission('RESULT_VIEW') && (
+            <Button
+              variant="outlined"
+              onClick={() => navigate('/results')}
+            >
+              Exam Results
+            </Button>
+          )}
+          {hasPermission('EXAM_CREATE') && (
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              onClick={() => navigate('/exams/create')}
+              sx={{ px: 2.5 }}
+            >
+              Create Exam
+            </Button>
+          )}
+        </Stack>
       </Stack>
 
       {successMessage && (

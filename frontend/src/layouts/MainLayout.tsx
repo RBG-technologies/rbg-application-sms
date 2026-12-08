@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   AppBar,
+  Avatar,
   Box,
   CssBaseline,
   Divider,
@@ -11,74 +12,159 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Toolbar,
-  Typography,
-  Avatar,
   Menu,
   MenuItem,
-  Chip,
   Stack,
-  useTheme,
+  Toolbar,
+  Tooltip,
+  Typography,
   useMediaQuery,
+  useTheme,
 } from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu';
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import SchoolIcon from '@mui/icons-material/School';
-import PeopleIcon from '@mui/icons-material/People';
-import ClassIcon from '@mui/icons-material/Class';
-import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import PaymentsIcon from '@mui/icons-material/Payments';
-import AssessmentIcon from '@mui/icons-material/Assessment';
-import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
-import SettingsIcon from '@mui/icons-material/Settings';
-import HistoryIcon from '@mui/icons-material/History';
-import LogoutIcon from '@mui/icons-material/Logout';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import QuizIcon from '@mui/icons-material/Quiz';
-import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
-import FactCheckIcon from '@mui/icons-material/FactCheck';
-import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
-import NotificationsIcon from '@mui/icons-material/Notifications';
-import CampaignIcon from '@mui/icons-material/Campaign';
-import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import EventNoteIcon from '@mui/icons-material/EventNote';
-import { useNavigate, useLocation, Outlet } from 'react-router-dom';
+import {
+  Award,
+  BarChart3,
+  BookOpen,
+  CalendarCheck,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  FileCheck2,
+  History,
+  Layers,
+  LayoutDashboard,
+  LogOut,
+  Megaphone,
+  Menu as MenuIcon,
+  Settings,
+  UserCircle,
+  UserCog,
+  Users,
+  Wallet,
+} from 'lucide-react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { GlobalStudentSearch } from '../components/common/GlobalStudentSearch';
 import { NotificationBell } from '../components/notifications/NotificationBell';
 
-const DRAWER_WIDTH = 250;
+const EXPANDED_WIDTH = 260;
+const COLLAPSED_WIDTH = 82;
 
 interface NavItem {
   text: string;
   icon: React.ReactElement;
   path: string;
-  permission?: string;
+  visible: boolean;
+  matchPaths?: string[];
 }
 
 export const MainLayout: React.FC = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { user, logout, hasPermission } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleDrawerToggle = () => {
-    setMobileOpen(!mobileOpen);
+  const drawerWidth = collapsed && !isMobile ? COLLAPSED_WIDTH : EXPANDED_WIDTH;
+
+  const isStaff =
+    hasPermission('DASHBOARD_VIEW') ||
+    hasPermission('STUDENT_VIEW') ||
+    hasPermission('EXAM_VIEW');
+
+  const navItems: NavItem[] = [
+    {
+      text: 'Dashboard',
+      icon: <LayoutDashboard size={18} strokeWidth={1.9} />,
+      path: '/dashboard',
+      visible: hasPermission('DASHBOARD_VIEW'),
+    },
+    {
+      text: 'Students',
+      icon: <Users size={18} strokeWidth={1.9} />,
+      path: '/students',
+      visible: hasPermission('STUDENT_VIEW'),
+      matchPaths: ['/students', '/follow-ups'],
+    },
+    {
+      text: 'Batches',
+      icon: <Layers size={18} strokeWidth={1.9} />,
+      path: '/batches',
+      visible: hasPermission('BATCH_VIEW'),
+    },
+    {
+      text: 'Courses',
+      icon: <BookOpen size={18} strokeWidth={1.9} />,
+      path: '/courses',
+      visible: hasPermission('COURSE_VIEW'),
+    },
+    {
+      text: 'Attendance',
+      icon: <CalendarCheck size={18} strokeWidth={1.9} />,
+      path: '/attendance',
+      visible: hasPermission('ATTENDANCE_VIEW'),
+      matchPaths: ['/attendance', '/low-attendance'],
+    },
+    {
+      text: 'Examinations',
+      icon: <ClipboardList size={18} strokeWidth={1.9} />,
+      path: hasPermission('EXAM_VIEW') ? '/exams' : '/my-exams',
+      visible: hasPermission('EXAM_VIEW') || hasPermission('STUDENT_EXAM_TAKE') || !isStaff,
+      matchPaths: ['/exams', '/question-bank', '/my-exams'],
+    },
+    {
+      text: 'Results',
+      icon: <Award size={18} strokeWidth={1.9} />,
+      path: hasPermission('RESULT_VIEW') ? '/results' : '/my-results',
+      visible: hasPermission('RESULT_VIEW') || hasPermission('STUDENT_EXAM_TAKE') || !isStaff,
+      matchPaths: ['/results', '/my-results'],
+    },
+    {
+      text: 'Fees',
+      icon: <Wallet size={18} strokeWidth={1.9} />,
+      path: hasPermission('FEE_VIEW') ? '/fees' : '/my-fees',
+      visible: hasPermission('FEE_VIEW') || hasPermission('STUDENT_FEE_VIEW'),
+      matchPaths: ['/fees', '/payments', '/fee-reminders', '/my-fees'],
+    },
+    {
+      text: 'Reports',
+      icon: <BarChart3 size={18} strokeWidth={1.9} />,
+      path: '/reports',
+      visible: hasPermission('REPORT_VIEW'),
+    },
+    {
+      text: 'Settings',
+      icon: <Settings size={18} strokeWidth={1.9} />,
+      path: '/settings',
+      visible: hasPermission('SYSTEM_SETTINGS'),
+    },
+  ];
+
+  const visibleNavItems = navItems.filter((item) => item.visible);
+
+  const isNavSelected = (item: NavItem): boolean => {
+    if (item.path === '/results' && location.pathname.includes('/results')) {
+      return true;
+    }
+    if (item.path === '/exams' && location.pathname.includes('/results')) {
+      return false;
+    }
+    if (item.matchPaths) {
+      return item.matchPaths.some(
+        (prefix) => location.pathname === prefix || location.pathname.startsWith(`${prefix}/`)
+      );
+    }
+    return location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
   };
 
-  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMenuClose = () => {
-    setAnchorEl(null);
-  };
+  const handleDrawerToggle = () => setMobileOpen((prev) => !prev);
+  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
+  const handleMenuClose = () => setAnchorEl(null);
 
   const handleLogout = async () => {
     handleMenuClose();
@@ -86,198 +172,421 @@ export const MainLayout: React.FC = () => {
     navigate('/login');
   };
 
-  const navItems: NavItem[] = [
-    { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard', permission: 'DASHBOARD_VIEW' },
-    { text: 'Students', icon: <PeopleIcon />, path: '/students', permission: 'STUDENT_VIEW' },
-    { text: 'Follow-ups', icon: <EventNoteIcon />, path: '/follow-ups', permission: 'FOLLOW_UP_VIEW' },
-    { text: 'Courses', icon: <SchoolIcon />, path: '/courses', permission: 'COURSE_VIEW' },
-    { text: 'Batches', icon: <ClassIcon />, path: '/batches', permission: 'BATCH_VIEW' },
-    { text: 'Attendance', icon: <EventAvailableIcon />, path: '/attendance', permission: 'ATTENDANCE_VIEW' },
-    { text: 'Question Bank', icon: <QuizIcon />, path: '/question-bank', permission: 'QUESTION_VIEW' },
-    { text: 'Exams', icon: <AssessmentIcon />, path: '/exams', permission: 'EXAM_VIEW' },
-    { text: 'My Exams', icon: <PlayCircleOutlineIcon />, path: '/my-exams', permission: 'STUDENT_EXAM_TAKE' },
-    { text: 'My Results', icon: <EmojiEventsIcon />, path: '/my-results', permission: 'STUDENT_EXAM_TAKE' },
-    { text: 'Fees', icon: <PaymentsIcon />, path: '/fees', permission: 'FEE_VIEW' },
-    { text: 'Payments', icon: <ReceiptLongIcon />, path: '/payments', permission: 'PAYMENT_VIEW' },
-    { text: 'My Fees', icon: <AccountBalanceWalletIcon />, path: '/my-fees', permission: 'STUDENT_FEE_VIEW' },
-    { text: 'Eligibility', icon: <FactCheckIcon />, path: '/eligibility', permission: 'ELIGIBILITY_VIEW' },
-    { text: 'Reports', icon: <AssessmentIcon />, path: '/reports', permission: 'REPORT_VIEW' },
-    { text: 'Notifications', icon: <NotificationsIcon />, path: '/notifications', permission: 'NOTIFICATION_VIEW' },
-    { text: 'Announcements', icon: <CampaignIcon />, path: '/announcements', permission: 'ANNOUNCEMENT_VIEW' },
-    { text: 'Fee Reminders', icon: <ReceiptLongIcon />, path: '/fee-reminders', permission: 'FEE_VIEW' },
-    { text: 'Attendance Alerts', icon: <WarningAmberIcon />, path: '/low-attendance', permission: 'ATTENDANCE_VIEW' },
-    { text: 'Users', icon: <ManageAccountsIcon />, path: '/users', permission: 'USER_VIEW' },
-    { text: 'Settings', icon: <SettingsIcon />, path: '/settings', permission: 'SYSTEM_SETTINGS' },
-    { text: 'Audit Logs', icon: <HistoryIcon />, path: '/audit-logs', permission: 'AUDIT_LOG_VIEW' },
-  ];
+  const activeNavLabel =
+    visibleNavItems.find((item) => isNavSelected(item))?.text ||
+    (location.pathname === '/eligibility'
+      ? 'Interview Eligibility'
+      : location.pathname === '/users'
+      ? 'Users'
+      : location.pathname === '/audit-logs'
+      ? 'Audit Logs'
+      : location.pathname === '/announcements'
+      ? 'Announcements'
+      : location.pathname === '/notifications'
+      ? 'Notifications'
+      : location.pathname === '/profile'
+      ? 'Profile'
+      : 'RBG Technologies');
 
-  const visibleNavItems = navItems.filter((item) => {
-    if (!item.permission) return true;
-    return hasPermission(item.permission);
-  });
+  const userInitial = (user?.fullName || user?.username || 'U').charAt(0).toUpperCase();
 
   const drawerContent = (
-    <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      {/* Drawer Header */}
-      <Toolbar sx={{ px: 2, bgcolor: '#0f172a', color: '#ffffff', minHeight: 64 }}>
-        <Box
-          component="img"
-          src="/rbg-emblem.png"
-          alt="RBG Technologies Logo"
+    <Box
+      sx={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        bgcolor: '#36534F',
+        color: '#FFFFFF',
+        overflowX: 'hidden',
+      }}
+    >
+      {/* Institute Logo + Collapse Control */}
+      <Box
+        sx={{
+          px: collapsed && !isMobile ? 1.5 : 2.25,
+          py: 2.25,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: collapsed && !isMobile ? 'center' : 'space-between',
+          gap: 1,
+        }}
+      >
+        <Stack
+          direction="row"
+          spacing={1.5}
+          alignItems="center"
+          onClick={() => navigate('/dashboard')}
+          sx={{ cursor: 'pointer', minWidth: 0 }}
+        >
+          <Box
+            component="img"
+            src="/rbg-emblem.png"
+            alt="RBG Technologies"
+            sx={{
+              width: 38,
+              height: 38,
+              borderRadius: '50%',
+              objectFit: 'cover',
+              border: '2px solid rgba(209, 165, 47, 0.7)',
+              flexShrink: 0,
+            }}
+          />
+          {(!collapsed || isMobile) && (
+            <Box sx={{ minWidth: 0 }}>
+              <Typography
+                variant="subtitle2"
+                fontWeight={700}
+                noWrap
+                sx={{ color: '#FFFFFF', letterSpacing: '-0.01em', lineHeight: 1.25 }}
+              >
+                RBG Technologies
+              </Typography>
+              <Typography
+                variant="caption"
+                noWrap
+                sx={{ color: 'rgba(232, 240, 240, 0.72)', display: 'block', fontSize: '0.7rem' }}
+              >
+                Student Management
+              </Typography>
+            </Box>
+          )}
+        </Stack>
+
+        {!isMobile && (
+          <IconButton
+            size="small"
+            onClick={() => setCollapsed((prev) => !prev)}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            sx={{
+              color: 'rgba(255,255,255,0.8)',
+              bgcolor: 'rgba(255,255,255,0.08)',
+              borderRadius: '10px',
+              width: 28,
+              height: 28,
+              '&:hover': { bgcolor: 'rgba(255,255,255,0.16)', color: '#FFFFFF' },
+            }}
+          >
+            {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+          </IconButton>
+        )}
+      </Box>
+
+      {/* User Profile Block in Sidebar */}
+      <Box
+        sx={{
+          mx: collapsed && !isMobile ? 1.5 : 2,
+          mb: 2,
+          p: collapsed && !isMobile ? 1 : 1.5,
+          borderRadius: '14px',
+          bgcolor: 'rgba(255, 255, 255, 0.08)',
+          border: '1px solid rgba(255, 255, 255, 0.09)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: collapsed && !isMobile ? 'center' : 'flex-start',
+          gap: 1.5,
+        }}
+      >
+        <Avatar
           sx={{
-            width: 44,
-            height: 44,
-            borderRadius: '50%',
-            objectFit: 'cover',
-            mr: 1.5,
-            border: '2px solid rgba(56, 189, 248, 0.45)',
-            boxShadow: '0 0 14px rgba(56, 189, 248, 0.3)',
+            width: 38,
+            height: 38,
+            bgcolor: '#D1A52F',
+            color: '#1F312E',
+            fontWeight: 700,
+            fontSize: '0.95rem',
             flexShrink: 0,
           }}
-        />
-        <Box>
-          <Typography variant="subtitle1" fontWeight={700} lineHeight={1.2}>
-            RBG Technologies
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#94a3b8' }}>
-            Student Management
-          </Typography>
-        </Box>
-      </Toolbar>
-      <Divider />
+        >
+          {userInitial}
+        </Avatar>
+        {(!collapsed || isMobile) && (
+          <Box sx={{ minWidth: 0 }}>
+            <Typography
+              variant="body2"
+              fontWeight={600}
+              noWrap
+              sx={{ color: '#FFFFFF', lineHeight: 1.3 }}
+            >
+              {user?.fullName || user?.username}
+            </Typography>
+            <Typography
+              variant="caption"
+              noWrap
+              sx={{
+                color: 'rgba(232, 240, 240, 0.72)',
+                display: 'block',
+                fontSize: '0.72rem',
+              }}
+            >
+              {user?.email || user?.username}
+            </Typography>
+          </Box>
+        )}
+      </Box>
 
-      {/* Navigation List */}
-      <List sx={{ flexGrow: 1, pt: 1 }}>
+      {/* Clean Compact Navigation */}
+      <List
+        sx={{
+          px: collapsed && !isMobile ? 1.25 : 2,
+          py: 0.5,
+          flexGrow: 1,
+          overflowY: 'auto',
+          '&::-webkit-scrollbar': { width: 4 },
+          '&::-webkit-scrollbar-thumb': {
+            backgroundColor: 'rgba(255,255,255,0.18)',
+            borderRadius: 4,
+          },
+        }}
+      >
         {visibleNavItems.map((item) => {
-          const selected = location.pathname === item.path;
-          return (
-            <ListItem key={item.text} disablePadding sx={{ px: 1, py: 0.25 }}>
-              <ListItemButton
-                onClick={() => {
-                  navigate(item.path);
-                  if (isMobile) setMobileOpen(false);
-                }}
-                selected={selected}
-                sx={{
-                  borderRadius: 2,
-                  '&.Mui-selected': {
-                    bgcolor: '#1e40af',
-                    color: '#ffffff',
-                    '& .MuiListItemIcon-root': {
-                      color: '#ffffff',
-                    },
-                    '&:hover': {
-                      bgcolor: '#1e3a8a',
-                    },
+          const selected = isNavSelected(item);
+          const button = (
+            <ListItemButton
+              onClick={() => {
+                navigate(item.path);
+                if (isMobile) setMobileOpen(false);
+              }}
+              selected={selected}
+              sx={{
+                borderRadius: '14px',
+                mb: 0.6,
+                px: collapsed && !isMobile ? 1.25 : 1.75,
+                py: 1.05,
+                justifyContent: collapsed && !isMobile ? 'center' : 'flex-start',
+                color: selected ? '#36534F' : 'rgba(255, 255, 255, 0.82)',
+                bgcolor: selected ? '#FFFFFF' : 'transparent',
+                transition: 'all 0.2s ease',
+                '&:hover': {
+                  bgcolor: selected ? '#FFFFFF' : 'rgba(255, 255, 255, 0.1)',
+                  color: selected ? '#36534F' : '#FFFFFF',
+                },
+                '&.Mui-selected': {
+                  bgcolor: '#FFFFFF',
+                  color: '#36534F',
+                  boxShadow: '0 4px 14px rgba(17, 31, 29, 0.16)',
+                  '&:hover': {
+                    bgcolor: '#FFFFFF',
                   },
+                },
+              }}
+            >
+              <ListItemIcon
+                sx={{
+                  minWidth: collapsed && !isMobile ? 0 : 34,
+                  color: selected ? '#36534F' : 'rgba(255, 255, 255, 0.82)',
+                  justifyContent: 'center',
                 }}
               >
-                <ListItemIcon sx={{ minWidth: 40, color: selected ? '#ffffff' : '#64748b' }}>
-                  {item.icon}
-                </ListItemIcon>
+                {item.icon}
+              </ListItemIcon>
+              {(!collapsed || isMobile) && (
                 <ListItemText
                   primary={item.text}
                   primaryTypographyProps={{
-                    fontSize: '0.875rem',
-                    fontWeight: selected ? 600 : 500,
+                    fontSize: '0.86rem',
+                    fontWeight: selected ? 700 : 500,
+                    noWrap: true,
                   }}
                 />
-              </ListItemButton>
+              )}
+            </ListItemButton>
+          );
+
+          return (
+            <ListItem key={item.text} disablePadding sx={{ display: 'block' }}>
+              {collapsed && !isMobile ? (
+                <Tooltip title={item.text} placement="right">
+                  {button}
+                </Tooltip>
+              ) : (
+                button
+              )}
             </ListItem>
           );
         })}
       </List>
-
-      <Divider />
-
-      {/* User Info Bar in Sidebar Bottom */}
-      <Box sx={{ p: 2, bgcolor: '#f8fafc' }}>
-        <Typography variant="caption" color="text.secondary">
-          Logged in as:
-        </Typography>
-        <Typography variant="body2" fontWeight={600} noWrap>
-          {user?.fullName || user?.username}
-        </Typography>
-        <Stack direction="row" spacing={0.5} sx={{ mt: 0.5, flexWrap: 'wrap', gap: 0.5 }}>
-          {user?.roles?.slice(0, 2).map((role) => (
-            <Chip key={role} label={role} size="small" color="primary" variant="outlined" sx={{ fontSize: '0.65rem' }} />
-          ))}
-        </Stack>
-      </Box>
     </Box>
   );
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#f8fafc' }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#E8F0F0' }}>
       <CssBaseline />
 
-      {/* Top Navbar */}
+      {/* Minimal Top Bar */}
       <AppBar
         position="fixed"
+        elevation={0}
         sx={{
-          width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
-          ml: { md: `${DRAWER_WIDTH}px` },
-          bgcolor: '#ffffff',
-          color: '#1e293b',
-          boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)',
-          borderBottom: '1px solid #e2e8f0',
+          width: { md: `calc(100% - ${drawerWidth}px)` },
+          ml: { md: `${drawerWidth}px` },
+          bgcolor: '#FFFFFF',
+          color: '#344A47',
+          borderRadius: 0,
+          border: 'none',
+          borderBottom: '1px solid #E5EBEA',
+          boxShadow: 'none',
+          transition: 'width 0.2s ease, margin-left 0.2s ease',
           '@media print': {
             display: 'none !important',
           },
         }}
       >
-        <Toolbar sx={{ justifyContent: 'space-between' }}>
-          <IconButton
-            color="inherit"
-            edge="start"
-            onClick={handleDrawerToggle}
-            sx={{ mr: 2, display: { md: 'none' } }}
-          >
-            <MenuIcon />
-          </IconButton>
+        <Toolbar sx={{ justifyContent: 'space-between', minHeight: 64, px: { xs: 2, sm: 3 } }}>
+          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0 }}>
+            <IconButton
+              color="inherit"
+              edge="start"
+              onClick={handleDrawerToggle}
+              aria-label="Open navigation menu"
+              sx={{ display: { md: 'none' }, color: '#344A47' }}
+            >
+              <MenuIcon size={20} />
+            </IconButton>
 
-          <Typography variant="h6" noWrap component="div" fontWeight={600} sx={{ display: { xs: 'none', sm: 'block' } }}>
-            {navItems.find((n) => n.path === location.pathname)?.text || 'RBG Technologies'}
-          </Typography>
+            <Typography
+              variant="subtitle1"
+              noWrap
+              fontWeight={700}
+              sx={{ color: '#344A47', fontSize: '1rem' }}
+            >
+              {activeNavLabel}
+            </Typography>
+          </Stack>
 
-          {/* Quick Global Student Search */}
-          {hasPermission('STUDENT_VIEW') && (
-            <Box sx={{ mx: 2, display: { xs: 'none', sm: 'block' } }}>
-              <GlobalStudentSearch />
-            </Box>
-          )}
-
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <NotificationBell />
-            {user?.roles?.[0] && (
-              <Chip
-                label={user.roles[0]}
-                size="small"
-                sx={{ bgcolor: '#eff6ff', color: '#1d4ed8', fontWeight: 600 }}
-              />
+          <Stack direction="row" spacing={1.25} alignItems="center">
+            {hasPermission('STUDENT_VIEW') && (
+              <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+                <GlobalStudentSearch />
+              </Box>
             )}
-            <IconButton aria-label="account menu" onClick={handleMenuOpen} size="small">
-              <Avatar sx={{ bgcolor: '#1e40af', width: 36, height: 36, fontSize: '0.9rem' }}>
-                {user?.fullName ? user.fullName.charAt(0).toUpperCase() : 'U'}
+
+            <NotificationBell />
+
+            <IconButton
+              aria-label="account menu"
+              onClick={handleMenuOpen}
+              size="small"
+              sx={{
+                borderRadius: '12px',
+                px: 1,
+                py: 0.5,
+                border: '1px solid #E5EBEA',
+                bgcolor: '#FFFFFF',
+                gap: 0.75,
+                '&:hover': { bgcolor: '#F5F9F8' },
+              }}
+            >
+              <Avatar
+                sx={{
+                  bgcolor: '#36534F',
+                  color: '#FFFFFF',
+                  width: 30,
+                  height: 30,
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                }}
+              >
+                {userInitial}
               </Avatar>
+              <Typography
+                variant="caption"
+                fontWeight={600}
+                sx={{ color: '#344A47', display: { xs: 'none', sm: 'block' } }}
+              >
+                {user?.fullName?.split(' ')[0] || user?.username}
+              </Typography>
+              <ChevronDown size={14} color="#84918F" />
             </IconButton>
           </Stack>
 
-          {/* User dropdown menu */}
           <Menu
             anchorEl={anchorEl}
             open={Boolean(anchorEl)}
             onClose={handleMenuClose}
             transformOrigin={{ horizontal: 'right', vertical: 'top' }}
             anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+            PaperProps={{
+              sx: { mt: 1, minWidth: 210, borderRadius: '14px', border: '1px solid #E5EBEA' },
+            }}
           >
-            <MenuItem onClick={() => { handleMenuClose(); navigate('/profile'); }}>
-              <ListItemIcon><AccountCircleIcon fontSize="small" /></ListItemIcon>
+            <Box sx={{ px: 2, py: 1.25 }}>
+              <Typography variant="body2" fontWeight={700} color="#344A47" noWrap>
+                {user?.fullName || user?.username}
+              </Typography>
+              <Typography variant="caption" color="#84918F" noWrap sx={{ display: 'block' }}>
+                {user?.email || user?.roles?.[0] || ''}
+              </Typography>
+            </Box>
+            <Divider />
+            <MenuItem
+              onClick={() => {
+                handleMenuClose();
+                navigate('/profile');
+              }}
+            >
+              <ListItemIcon>
+                <UserCircle size={16} color="#344A47" />
+              </ListItemIcon>
               My Profile
             </MenuItem>
+            {hasPermission('ELIGIBILITY_VIEW') && (
+              <MenuItem
+                onClick={() => {
+                  handleMenuClose();
+                  navigate('/eligibility');
+                }}
+              >
+                <ListItemIcon>
+                  <FileCheck2 size={16} color="#344A47" />
+                </ListItemIcon>
+                Interview Eligibility
+              </MenuItem>
+            )}
+            {hasPermission('ANNOUNCEMENT_VIEW') && (
+              <MenuItem
+                onClick={() => {
+                  handleMenuClose();
+                  navigate('/announcements');
+                }}
+              >
+                <ListItemIcon>
+                  <Megaphone size={16} color="#344A47" />
+                </ListItemIcon>
+                Announcements
+              </MenuItem>
+            )}
+            {hasPermission('USER_VIEW') && (
+              <MenuItem
+                onClick={() => {
+                  handleMenuClose();
+                  navigate('/users');
+                }}
+              >
+                <ListItemIcon>
+                  <UserCog size={16} color="#344A47" />
+                </ListItemIcon>
+                Staff Users
+              </MenuItem>
+            )}
+            {hasPermission('AUDIT_LOG_VIEW') && (
+              <MenuItem
+                onClick={() => {
+                  handleMenuClose();
+                  navigate('/audit-logs');
+                }}
+              >
+                <ListItemIcon>
+                  <History size={16} color="#344A47" />
+                </ListItemIcon>
+                Audit Logs
+              </MenuItem>
+            )}
             <Divider />
-            <MenuItem onClick={handleLogout} sx={{ color: 'error.main' }}>
-              <ListItemIcon><LogoutIcon fontSize="small" color="error" /></ListItemIcon>
+            <MenuItem onClick={handleLogout} sx={{ color: '#C94A4A' }}>
+              <ListItemIcon>
+                <LogOut size={16} color="#C94A4A" />
+              </ListItemIcon>
               Logout
             </MenuItem>
           </Menu>
@@ -288,14 +597,14 @@ export const MainLayout: React.FC = () => {
       <Box
         component="nav"
         sx={{
-          width: { md: DRAWER_WIDTH },
+          width: { md: drawerWidth },
           flexShrink: { md: 0 },
+          transition: 'width 0.2s ease',
           '@media print': {
             display: 'none !important',
           },
         }}
       >
-        {/* Mobile Drawer */}
         <Drawer
           variant="temporary"
           open={mobileOpen}
@@ -303,18 +612,30 @@ export const MainLayout: React.FC = () => {
           ModalProps={{ keepMounted: true }}
           sx={{
             display: { xs: 'block', md: 'none' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: DRAWER_WIDTH },
+            '& .MuiDrawer-paper': {
+              boxSizing: 'border-box',
+              width: EXPANDED_WIDTH,
+              borderRadius: 0,
+              border: 'none',
+              bgcolor: '#36534F',
+            },
           }}
         >
           {drawerContent}
         </Drawer>
 
-        {/* Permanent Desktop Drawer */}
         <Drawer
           variant="permanent"
           sx={{
             display: { xs: 'none', md: 'block' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: DRAWER_WIDTH, borderRight: '1px solid #e2e8f0' },
+            '& .MuiDrawer-paper': {
+              boxSizing: 'border-box',
+              width: drawerWidth,
+              borderRadius: 0,
+              border: 'none',
+              bgcolor: '#36534F',
+              transition: 'width 0.2s ease',
+            },
           }}
           open
         >
@@ -327,9 +648,11 @@ export const MainLayout: React.FC = () => {
         component="main"
         sx={{
           flexGrow: 1,
-          p: 3,
-          width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
+          p: { xs: 2, sm: 3, md: 3.5 },
+          width: { md: `calc(100% - ${drawerWidth}px)` },
           mt: '64px',
+          minWidth: 0,
+          transition: 'width 0.2s ease',
           '@media print': {
             p: 0,
             m: '0 !important',

@@ -24,6 +24,7 @@ const ExamFormPage = React.lazy(() => import('./pages/exams/ExamFormPage').then(
 const ExamQuestionsPage = React.lazy(() => import('./pages/exams/ExamQuestionsPage').then(m => ({ default: m.ExamQuestionsPage })));
 const ExamPreviewPage = React.lazy(() => import('./pages/exams/ExamPreviewPage').then(m => ({ default: m.ExamPreviewPage })));
 const ExamResultsPage = React.lazy(() => import('./pages/exams/ExamResultsPage').then(m => ({ default: m.ExamResultsPage })));
+const ExamResultsHubPage = React.lazy(() => import('./pages/exams/ExamResultsHubPage').then(m => ({ default: m.ExamResultsHubPage })));
 const EvaluateAttemptPage = React.lazy(() => import('./pages/exams/EvaluateAttemptPage').then(m => ({ default: m.EvaluateAttemptPage })));
 const MyExamsPage = React.lazy(() => import('./pages/myExams/MyExamsPage').then(m => ({ default: m.MyExamsPage })));
 const TakeExamPage = React.lazy(() => import('./pages/myExams/TakeExamPage').then(m => ({ default: m.TakeExamPage })));
@@ -57,8 +58,8 @@ const PageFallbackLoader: React.FC = () => (
       gap: 2,
     }}
   >
-    <CircularProgress size={40} sx={{ color: '#1e40af' }} />
-    <Typography variant="body2" color="text.secondary">
+    <CircularProgress size={36} sx={{ color: '#36534F' }} />
+    <Typography variant="body2" color="#84918F">
       Loading...
     </Typography>
   </Box>
@@ -67,32 +68,238 @@ const PageFallbackLoader: React.FC = () => (
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#1e40af', // Deep institute navy blue
-      light: '#3b82f6',
-      dark: '#1e3a8a',
+      main: '#D1A52F',
+      light: '#DFBC59',
+      dark: '#B68D20',
+      contrastText: '#1F312E',
     },
     secondary: {
-      main: '#0d9488', // Teal accent
+      main: '#36534F',
+      light: '#4B6B66',
+      dark: '#283F3C',
+      contrastText: '#FFFFFF',
     },
     background: {
-      default: '#f8fafc',
-      paper: '#ffffff',
+      default: '#E8F0F0',
+      paper: '#FFFFFF',
+    },
+    text: {
+      primary: '#344A47',
+      secondary: '#84918F',
+    },
+    divider: '#E5EBEA',
+    success: {
+      main: '#2F7A5E',
+      light: '#EAF4EF',
+      dark: '#225A45',
+    },
+    warning: {
+      main: '#D1A52F',
+      light: '#FBF7EB',
+      dark: '#947119',
+    },
+    error: {
+      main: '#C94A4A',
+      light: '#FEF2F2',
+      dark: '#9B3535',
     },
   },
   typography: {
-    fontFamily: '"Inter", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif',
     h4: {
       fontWeight: 700,
+      color: '#344A47',
+      letterSpacing: '-0.02em',
     },
     h5: {
-      fontWeight: 600,
+      fontWeight: 700,
+      color: '#344A47',
+      letterSpacing: '-0.015em',
     },
     h6: {
       fontWeight: 600,
+      color: '#344A47',
+    },
+    subtitle1: {
+      color: '#344A47',
+    },
+    body2: {
+      color: '#344A47',
     },
   },
   shape: {
-    borderRadius: 8,
+    borderRadius: 14,
+  },
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          backgroundColor: '#E8F0F0',
+          color: '#344A47',
+        },
+      },
+    },
+    MuiPaper: {
+      defaultProps: {
+        elevation: 0,
+      },
+      styleOverrides: {
+        root: {
+          borderRadius: 16,
+          backgroundImage: 'none',
+          border: '1px solid #E5EBEA',
+          boxShadow: '0 2px 12px rgba(52, 74, 71, 0.04)',
+        },
+      },
+    },
+    MuiCard: {
+      defaultProps: {
+        elevation: 0,
+      },
+      styleOverrides: {
+        root: {
+          borderRadius: 18,
+          border: '1px solid #E5EBEA',
+          boxShadow: '0 2px 14px rgba(52, 74, 71, 0.045)',
+          transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+        },
+      },
+    },
+    MuiButton: {
+      defaultProps: {
+        disableElevation: true,
+      },
+      styleOverrides: {
+        root: {
+          borderRadius: 12,
+          textTransform: 'none',
+          fontWeight: 600,
+          padding: '7px 16px',
+          transition: 'all 0.2s ease',
+        },
+        containedPrimary: {
+          backgroundColor: '#D1A52F',
+          color: '#1F312E',
+          '&:hover': {
+            backgroundColor: '#C19623',
+            boxShadow: '0 4px 12px rgba(209, 165, 47, 0.28)',
+          },
+        },
+        outlined: {
+          backgroundColor: '#FFFFFF',
+          borderColor: '#E5EBEA',
+          color: '#344A47',
+          '&:hover': {
+            backgroundColor: '#F5F9F8',
+            borderColor: '#CBD8D6',
+          },
+        },
+        containedError: {
+          backgroundColor: '#FEF2F2',
+          color: '#C94A4A',
+          border: '1px solid #FADADA',
+          '&:hover': {
+            backgroundColor: '#FEE2E2',
+          },
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: 12,
+          backgroundColor: '#FFFFFF',
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#E5EBEA',
+          },
+          '&:hover .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#BACAC7',
+          },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#36534F',
+            borderWidth: 1.5,
+          },
+        },
+      },
+    },
+    MuiTableContainer: {
+      styleOverrides: {
+        root: {
+          borderRadius: 14,
+        },
+      },
+    },
+    MuiTableHead: {
+      styleOverrides: {
+        root: {
+          backgroundColor: '#F4F8F7',
+        },
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        head: {
+          color: '#344A47',
+          fontWeight: 700,
+          fontSize: '0.78rem',
+          letterSpacing: '0.02em',
+          borderBottom: '1px solid #E5EBEA',
+          padding: '13px 16px',
+        },
+        body: {
+          color: '#344A47',
+          borderBottom: '1px solid #F0F5F4',
+          padding: '13px 16px',
+        },
+      },
+    },
+    MuiTableRow: {
+      styleOverrides: {
+        root: {
+          transition: 'background-color 0.15s ease',
+          '&:hover': {
+            backgroundColor: '#F9FCFB',
+          },
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          borderRadius: 10,
+          fontWeight: 600,
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 18,
+          border: '1px solid #E5EBEA',
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          textTransform: 'none',
+          fontWeight: 600,
+          color: '#84918F',
+          '&.Mui-selected': {
+            color: '#36534F',
+          },
+        },
+      },
+    },
+    MuiTabs: {
+      styleOverrides: {
+        indicator: {
+          backgroundColor: '#D1A52F',
+          height: 3,
+          borderRadius: 3,
+        },
+      },
+    },
   },
 });
 
@@ -276,6 +483,14 @@ export const App: React.FC = () => {
                 element={
                   <ProtectedRoute requiredPermission="EXAM_VIEW">
                     <ExamPreviewPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/results"
+                element={
+                  <ProtectedRoute requiredPermission="RESULT_VIEW">
+                    <ExamResultsHubPage />
                   </ProtectedRoute>
                 }
               />

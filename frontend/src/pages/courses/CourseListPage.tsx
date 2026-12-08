@@ -224,14 +224,14 @@ export const CourseListPage: React.FC = () => {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ pb: 4 }}>
       {/* Header */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} mb={3} gap={2}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="#344A47">
             Course Management
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="#84918F">
             Manage academic courses, training tracks, duration, fees, and active curricula.
           </Typography>
         </Box>
@@ -240,7 +240,7 @@ export const CourseListPage: React.FC = () => {
             variant="contained"
             startIcon={<AddIcon />}
             onClick={handleOpenCreateModal}
-            sx={{ textTransform: 'none', px: 2.5, bgcolor: '#1e40af', fontWeight: 600 }}
+            sx={{ px: 2.5 }}
           >
             Add Course
           </Button>

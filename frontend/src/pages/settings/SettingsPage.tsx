@@ -33,6 +33,8 @@ import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { settingApi } from '../../api/settingApi';
 
 interface FormValues {
@@ -40,6 +42,8 @@ interface FormValues {
 }
 
 export const SettingsPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { hasPermission } = useAuth();
   const [currentTab, setCurrentTab] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
@@ -213,19 +217,38 @@ export const SettingsPage: React.FC = () => {
   const currentCategory = categories[currentTab];
 
   return (
-    <Box sx={{ p: { xs: 2, md: 3 }, maxWidth: 1100, mx: 'auto' }}>
+    <Box sx={{ pb: 4, maxWidth: 1100, mx: 'auto' }}>
       {/* Header */}
-      <Box sx={{ mb: 3 }}>
-        <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
-          <SettingsIcon color="primary" sx={{ fontSize: 32 }} />
-          <Typography variant="h4" fontWeight={700} color="#0f172a">
-            System Settings
+      <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ md: 'center' }} spacing={2} sx={{ mb: 3 }}>
+        <Box>
+          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 0.5 }}>
+            <SettingsIcon sx={{ fontSize: 28, color: '#36534F' }} />
+            <Typography variant="h5" fontWeight={700} color="#344A47">
+              System Settings
+            </Typography>
+          </Stack>
+          <Typography variant="body2" color="#84918F">
+            Centralized administrative controls, academic rule thresholds, and institute profile configurations.
           </Typography>
+        </Box>
+        <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
+          {hasPermission('USER_VIEW') && (
+            <Button variant="outlined" size="small" onClick={() => navigate('/users')}>
+              Staff Users
+            </Button>
+          )}
+          {hasPermission('ANNOUNCEMENT_VIEW') && (
+            <Button variant="outlined" size="small" onClick={() => navigate('/announcements')}>
+              Announcements
+            </Button>
+          )}
+          {hasPermission('AUDIT_LOG_VIEW') && (
+            <Button variant="outlined" size="small" onClick={() => navigate('/audit-logs')}>
+              Audit Logs
+            </Button>
+          )}
         </Stack>
-        <Typography variant="body1" color="text.secondary">
-          Centralized administrative controls, academic rule thresholds, and institute profile configurations.
-        </Typography>
-      </Box>
+      </Stack>
 
       {/* Alerts */}
       {successMsg && (
