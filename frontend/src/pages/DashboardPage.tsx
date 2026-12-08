@@ -1,260 +1,331 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Box,
-  Typography,
-  Paper,
-  Grid,
-  Stack,
-  Chip,
-  Button,
-  CircularProgress,
   Alert,
+  Avatar,
+  Box,
+  Button,
   Card,
   CardContent,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
+  Chip,
+  Divider,
+  Grid,
+  Paper,
+  Skeleton,
+  Stack,
+  Typography,
 } from '@mui/material';
-import PeopleIcon from '@mui/icons-material/People';
-import SchoolIcon from '@mui/icons-material/School';
-import ClassIcon from '@mui/icons-material/Class';
-import PaymentsIcon from '@mui/icons-material/Payments';
-import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import QuizIcon from '@mui/icons-material/Quiz';
-import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
-import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
+import PeopleOutlineIcon from '@mui/icons-material/PeopleOutline';
+import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
+import EventAvailableOutlinedIcon from '@mui/icons-material/EventAvailableOutlined';
+import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import FactCheckIcon from '@mui/icons-material/FactCheck';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined';
+import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { dashboardApi } from '../api/dashboardApi';
 import eligibilityApi from '../api/eligibilityApi';
-import { courseApi } from '../api/courseApi';
+import { studentApi } from '../api/studentApi';
+import { onlineExamApi } from '../api/onlineExamApi';
 import { batchApi } from '../api/batchApi';
-import { Course } from '../types/course';
-import { Batch } from '../types/batch';
+import { announcementApi } from '../api/announcementApi';
+import { AttendanceAnalytics, DashboardSummary, RecentActivity } from '../types/dashboard';
 import { EligibilitySummary } from '../types/eligibility';
-import {
-  DashboardFilter,
-  DashboardSummary,
-  AttendanceAnalytics,
-  ExamAnalytics,
-  FeeAnalytics,
-  RecentActivity,
-  ManagementAnalytics,
-} from '../types/dashboard';
-import { DashboardFilterBar } from '../components/dashboard/DashboardFilterBar';
-import { DashboardKpiCard } from '../components/dashboard/DashboardKpiCard';
-import { QuickActionsBar } from '../components/dashboard/QuickActionsBar';
-import { DashboardNotificationsWidget } from '../components/dashboard/DashboardNotificationsWidget';
-import { AttendanceSection } from '../components/dashboard/AttendanceSection';
-import { ExamSection } from '../components/dashboard/ExamSection';
-import { FeeSection } from '../components/dashboard/FeeSection';
+import { Student } from '../types/student';
+import { OnlineExamSummary } from '../types/exam';
+import { Batch } from '../types/batch';
+import { Announcement } from '../types/notification';
 import { RecentActivitySection } from '../components/dashboard/RecentActivitySection';
-import { ManagementAnalyticsSection } from '../components/dashboard/ManagementAnalyticsSection';
-import { formatCurrency, formatPercentage } from '../utils/formatters';
+
+interface UpcomingActivityItem {
+  id: string;
+  category: 'Exam' | 'Batch' | 'Announcement';
+  title: string;
+  subtitle: string;
+  dateLabel: string;
+  path: string;
+}
+
+const formatShortDate = (value?: string): string => {
+  if (!value) return '—';
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return value;
+  return new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(parsed);
+};
 
 export const DashboardPage: React.FC = () => {
   const { user, hasPermission, hasRole } = useAuth();
   const isSuperAdmin = hasRole('SUPER_ADMIN');
   const navigate = useNavigate();
 
-  // Filter state
-  const [filter, setFilter] = useState<DashboardFilter>({});
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [batches, setBatches] = useState<Batch[]>([]);
-
-  // Analytics states
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
-  const [attendanceData, setAttendanceData] = useState<AttendanceAnalytics | null>(null);
-  const [examData, setExamData] = useState<ExamAnalytics | null>(null);
-  const [feeData, setFeeData] = useState<FeeAnalytics | null>(null);
-  const [activities, setActivities] = useState<RecentActivity[]>([]);
+  const [todayAttendance, setTodayAttendance] = useState<AttendanceAnalytics | null>(null);
   const [eligibilitySummary, setEligibilitySummary] = useState<EligibilitySummary | null>(null);
-  const [managementData, setManagementData] = useState<ManagementAnalytics | null>(null);
-
-  // Loading & Error states
+  const [recentStudents, setRecentStudents] = useState<Student[]>([]);
+  const [upcomingActivities, setUpcomingActivities] = useState<UpcomingActivityItem[]>([]);
+  const [auditActivities, setAuditActivities] = useState<RecentActivity[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Load course and batch dropdown metadata
-  useEffect(() => {
-    const fetchMetadata = async () => {
-      try {
-        const [cRes, bRes] = await Promise.all([
-          courseApi.getCourses({ active: true, size: 100 }),
-          batchApi.getBatches({ size: 100 }),
-        ]);
-        setCourses(cRes.data?.content || []);
-        setBatches(bRes.data?.content || []);
-      } catch (err) {
-        console.error('Failed to load filter metadata:', err);
-      }
-    };
-    fetchMetadata();
-  }, []);
+  const todayIso = new Date().toISOString().split('T')[0];
+  const currentDateLabel = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date());
 
-  // Fetch all authorized dashboard metrics
   const loadDashboardData = useCallback(async () => {
     setLoading(true);
     setError(null);
-    try {
-      const promises: Promise<any>[] = [
-        dashboardApi.getSummary(filter).then(setSummary),
-      ];
 
-      if (isSuperAdmin) {
-        promises.push(
-          dashboardApi.getRecentActivity(15).then(setActivities).catch(() => setActivities([]))
-        );
-      } else {
-        setActivities([]);
-      }
+    try {
+      const promises: Promise<void>[] = [
+        dashboardApi.getSummary().then(setSummary),
+      ];
 
       if (hasPermission('ATTENDANCE_VIEW')) {
         promises.push(
-          dashboardApi.getAttendanceAnalytics(filter).then(setAttendanceData).catch((e) => {
-            console.warn('Attendance analytics error:', e);
-            setAttendanceData(null);
-          })
-        );
-      }
-
-      if (hasPermission('EXAM_VIEW') || hasPermission('RESULT_VIEW')) {
-        promises.push(
-          dashboardApi.getExamAnalytics(filter).then(setExamData).catch((e) => {
-            console.warn('Exam analytics error:', e);
-            setExamData(null);
-          })
-        );
-      }
-
-      if (hasPermission('FEE_VIEW') || hasPermission('PAYMENT_VIEW')) {
-        promises.push(
-          dashboardApi.getFeeAnalytics(filter).then(setFeeData).catch((e) => {
-            console.warn('Fee analytics error:', e);
-            setFeeData(null);
-          })
+          dashboardApi
+            .getAttendanceAnalytics({ fromDate: todayIso, toDate: todayIso })
+            .then(setTodayAttendance)
+            .catch(() => setTodayAttendance(null))
         );
       }
 
       if (hasPermission('ELIGIBILITY_VIEW')) {
         promises.push(
-          eligibilityApi.getEligibilitySummary({
-            courseId: filter.courseId,
-            batchId: filter.batchId,
-            context: 'GENERAL',
-          }).then(setEligibilitySummary).catch((e) => {
-            console.warn('Eligibility summary error:', e);
-            setEligibilitySummary(null);
-          })
+          eligibilityApi
+            .getEligibilitySummary({ context: 'GENERAL' })
+            .then(setEligibilitySummary)
+            .catch(() => setEligibilitySummary(null))
+        );
+      }
+
+      if (hasPermission('STUDENT_VIEW')) {
+        promises.push(
+          studentApi
+            .getStudents({ page: 0, size: 5, sortBy: 'id', sortDir: 'desc' })
+            .then((res) => setRecentStudents(res.data?.content || []))
+            .catch(() => setRecentStudents([]))
+        );
+      }
+
+      const collected: UpcomingActivityItem[] = [];
+
+      if (hasPermission('EXAM_VIEW')) {
+        promises.push(
+          onlineExamApi
+            .getExams({ page: 0, size: 6, sortBy: 'examDate', sortDir: 'asc' })
+            .then((res) => {
+              const exams: OnlineExamSummary[] = res.data?.content || [];
+              exams
+                .filter((ex) => ex.status !== 'CANCELLED' && ex.examDate >= todayIso)
+                .slice(0, 3)
+                .forEach((ex) => {
+                  collected.push({
+                    id: `exam-${ex.id}`,
+                    category: 'Exam',
+                    title: ex.examName,
+                    subtitle: `${ex.courseName} · Batch #${ex.batchNumber}`,
+                    dateLabel: formatShortDate(ex.examDate),
+                    path: '/exams',
+                  });
+                });
+            })
+            .catch(() => undefined)
+        );
+      }
+
+      if (hasPermission('BATCH_VIEW')) {
+        promises.push(
+          batchApi
+            .getBatches({ page: 0, size: 8, sortBy: 'startDate', sortDir: 'asc' })
+            .then((res) => {
+              const batches: Batch[] = res.data?.content || [];
+              batches
+                .filter((b) => b.status === 'PLANNED' || b.status === 'ACTIVE')
+                .slice(0, 2)
+                .forEach((b) => {
+                  collected.push({
+                    id: `batch-${b.id}`,
+                    category: 'Batch',
+                    title: `${b.batchName} (#${b.batchNumber})`,
+                    subtitle: `${b.courseName}${b.timing ? ` · ${b.timing}` : ''}`,
+                    dateLabel:
+                      b.status === 'PLANNED'
+                        ? `Starts ${formatShortDate(b.startDate)}`
+                        : 'Active batch',
+                    path: '/batches',
+                  });
+                });
+            })
+            .catch(() => undefined)
         );
       }
 
       promises.push(
-        dashboardApi.getManagementAnalytics().then(setManagementData).catch((e) => {
-          console.warn('Management analytics error:', e);
-          setManagementData(null);
-        })
+        announcementApi
+          .getActiveAnnouncements()
+          .then((list: Announcement[]) => {
+            (list || []).slice(0, 2).forEach((ann) => {
+              collected.push({
+                id: `ann-${ann.id}`,
+                category: 'Announcement',
+                title: ann.title,
+                subtitle: ann.message,
+                dateLabel: formatShortDate(ann.publishedAt || ann.createdAt),
+                path: '/announcements',
+              });
+            });
+          })
+          .catch(() => undefined)
       );
 
+      if (isSuperAdmin) {
+        promises.push(
+          dashboardApi
+            .getRecentActivity(15)
+            .then(setAuditActivities)
+            .catch(() => setAuditActivities([]))
+        );
+      } else {
+        setAuditActivities([]);
+      }
+
       await Promise.all(promises);
+      setUpcomingActivities(collected.slice(0, 6));
     } catch (err: any) {
-      console.error('Dashboard load failed:', err);
       setError(err.response?.data?.message || 'Unable to load dashboard data. Please try again.');
     } finally {
       setLoading(false);
     }
-  }, [filter, hasPermission, isSuperAdmin]);
+  }, [hasPermission, isSuperAdmin, todayIso]);
 
   useEffect(() => {
     loadDashboardData();
   }, [loadDashboardData]);
 
-  const handleResetFilter = () => {
-    setFilter({});
+  const totalMarkedToday =
+    (todayAttendance?.summary?.presentCount || 0) +
+    (todayAttendance?.summary?.absentCount || 0) +
+    (todayAttendance?.summary?.leaveCount || 0);
+
+  const attendancePct =
+    totalMarkedToday > 0
+      ? Math.round(todayAttendance?.summary?.overallPercentage || 0)
+      : Math.round(summary?.attendance?.overallPercentage || 0);
+
+  const summaryCards = [
+    {
+      label: 'Total Students',
+      value: summary?.students?.totalStudents ?? 0,
+      support: `${summary?.students?.activeStudents ?? 0} active students`,
+      icon: <PeopleOutlineIcon sx={{ fontSize: 22, color: '#1e40af' }} />,
+      iconBg: '#eff6ff',
+      path: hasPermission('STUDENT_VIEW') ? '/students' : undefined,
+    },
+    {
+      label: 'Active Batches',
+      value: summary?.batches?.activeBatches ?? 0,
+      support: `${summary?.batches?.totalBatches ?? 0} total cohorts`,
+      icon: <ClassOutlinedIcon sx={{ fontSize: 22, color: '#0284c7' }} />,
+      iconBg: '#f0f9ff',
+      path: hasPermission('BATCH_VIEW') ? '/batches' : undefined,
+    },
+    {
+      label: "Today's Attendance",
+      value: `${attendancePct}%`,
+      support:
+        totalMarkedToday > 0
+          ? `${todayAttendance?.summary?.presentCount ?? 0} present today`
+          : 'Overall attendance rate',
+      icon: <EventAvailableOutlinedIcon sx={{ fontSize: 22, color: '#059669' }} />,
+      iconBg: '#ecfdf5',
+      path: hasPermission('ATTENDANCE_VIEW') ? '/attendance' : undefined,
+    },
+    {
+      label: 'Interview Eligible',
+      value: eligibilitySummary ? eligibilitySummary.eligibleCount : '—',
+      support: eligibilitySummary
+        ? `of ${eligibilitySummary.totalEvaluated} evaluated`
+        : 'Eligibility overview',
+      icon: <FactCheckOutlinedIcon sx={{ fontSize: 22, color: '#1e40af' }} />,
+      iconBg: '#eff6ff',
+      path: hasPermission('ELIGIBILITY_VIEW') ? '/eligibility' : undefined,
+    },
+  ];
+
+  const getActivityIcon = (category: UpcomingActivityItem['category']) => {
+    switch (category) {
+      case 'Exam':
+        return { icon: <QuizOutlinedIcon sx={{ fontSize: 18, color: '#1e40af' }} />, bg: '#eff6ff' };
+      case 'Batch':
+        return { icon: <ClassOutlinedIcon sx={{ fontSize: 18, color: '#0284c7' }} />, bg: '#f0f9ff' };
+      default:
+        return { icon: <CampaignOutlinedIcon sx={{ fontSize: 18, color: '#059669' }} />, bg: '#ecfdf5' };
+    }
   };
 
   return (
-    <Box sx={{ pb: 6 }}>
-      {/* Welcome Banner */}
+    <Box sx={{ pb: 5, maxWidth: 1280, mx: 'auto' }}>
+      {/* Clean Minimal Welcome Header */}
       <Paper
         elevation={0}
         sx={{
-          p: 3.5,
-          borderRadius: 3,
-          background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #0369a1 100%)',
-          color: '#ffffff',
+          p: { xs: 2.5, sm: 3 },
           mb: 3,
+          borderRadius: 3,
+          border: '1px solid #e2e8f0',
+          bgcolor: '#ffffff',
         }}
       >
         <Stack
-          direction={{ xs: 'column', md: 'row' }}
+          direction={{ xs: 'column', sm: 'row' }}
           justifyContent="space-between"
-          alignItems={{ xs: 'flex-start', md: 'center' }}
-          spacing={2.5}
-          useFlexGap
+          alignItems={{ xs: 'flex-start', sm: 'center' }}
+          spacing={2}
         >
-          <Stack direction="row" spacing={2.5} alignItems="center" sx={{ minWidth: 0, flex: 1 }}>
-            <Box
-              component="img"
-              src="/rbg-emblem.png"
-              alt="RBG Technologies Logo"
-              sx={{
-                width: { xs: 68, sm: 84 },
-                height: { xs: 68, sm: 84 },
-                borderRadius: '50%',
-                objectFit: 'cover',
-                boxShadow: '0 0 30px rgba(56, 189, 248, 0.5)',
-                border: '2.5px solid rgba(56, 189, 248, 0.45)',
-                flexShrink: 0,
-              }}
-            />
-            <Box sx={{ minWidth: 0 }}>
-              <Typography variant="h4" fontWeight={800} gutterBottom sx={{ letterSpacing: -0.5, lineHeight: 1.2 }}>
-                RBG Technologies Dashboard
-              </Typography>
-              <Typography variant="body1" sx={{ color: '#e0f2fe', fontWeight: 500 }}>
-                Student Management System — System Overview & Quick Navigation
-              </Typography>
-              <Typography variant="caption" sx={{ color: '#bae6fd', display: 'block', mt: 0.5 }}>
-                Overview of institute performance across courses, batches, attendance, exams, and financials.
-              </Typography>
-            </Box>
-          </Stack>
-          <Stack
-            direction="row"
-            spacing={1}
-            useFlexGap
-            alignItems="center"
-            flexWrap="wrap"
-            sx={{ flexShrink: 0 }}
-          >
-            {user?.roles?.map((role) => (
+          <Box sx={{ minWidth: 0 }}>
+            <Typography variant="h5" fontWeight={700} color="#0f172a" sx={{ letterSpacing: -0.3 }}>
+              Welcome back, {user?.fullName || user?.username}
+            </Typography>
+            <Typography variant="body2" color="#64748b" sx={{ mt: 0.4 }}>
+              {currentDateLabel} · Student Management System
+            </Typography>
+          </Box>
+
+          <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ flexShrink: 0 }}>
+            {user?.roles?.slice(0, 1).map((role) => (
               <Chip
                 key={role}
                 label={role}
-                icon={<VerifiedUserIcon style={{ color: '#ffffff' }} />}
-                sx={{ bgcolor: 'rgba(255, 255, 255, 0.2)', color: '#ffffff', fontWeight: 700 }}
+                size="small"
+                sx={{
+                  bgcolor: '#f1f5f9',
+                  color: '#334155',
+                  fontWeight: 600,
+                  fontSize: '0.72rem',
+                }}
               />
             ))}
             <Button
-              variant="contained"
+              variant="outlined"
               size="small"
-              startIcon={<RefreshIcon />}
+              startIcon={<RefreshIcon fontSize="small" />}
               onClick={loadDashboardData}
               disabled={loading}
               sx={{
-                bgcolor: '#ffffff',
-                color: '#1e40af',
-                fontWeight: 700,
                 textTransform: 'none',
+                fontWeight: 600,
+                borderColor: '#cbd5e1',
+                color: '#1e293b',
                 whiteSpace: 'nowrap',
-                flexShrink: 0,
-                '&:hover': { bgcolor: '#f0f9ff' },
               }}
             >
               Refresh
@@ -263,20 +334,6 @@ export const DashboardPage: React.FC = () => {
         </Stack>
       </Paper>
 
-      {/* Quick Actions Shortcuts */}
-      <QuickActionsBar />
-
-      {/* Filter Bar */}
-      <DashboardFilterBar
-        filter={filter}
-        onFilterChange={setFilter}
-        onReset={handleResetFilter}
-        courses={courses}
-        batches={batches}
-        loading={loading}
-      />
-
-      {/* Global Error Banner with Retry */}
       {error && (
         <Alert
           severity="error"
@@ -291,357 +348,255 @@ export const DashboardPage: React.FC = () => {
         </Alert>
       )}
 
-      {/* Loading Spinner */}
-      {loading && !summary && (
-        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8 }}>
-          <CircularProgress size={48} />
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-            Loading institute analytics...
-          </Typography>
-        </Box>
-      )}
-
-      {/* Primary KPI Cards Grid */}
-      {summary && (
-        <Box sx={{ mb: 4 }}>
-          <Typography variant="h6" fontWeight={700} color="#0f172a" sx={{ mb: 2 }}>
-            Institute Key Performance Indicators
-          </Typography>
-
-          <Grid container spacing={2.5}>
-            {/* Student KPIs */}
-            {summary.students && (
-              <>
-                <Grid item xs={12} sm={6} md={3}>
-                  <DashboardKpiCard
-                    title="Total Students"
-                    value={summary.students.totalStudents}
-                    subtitle={`Active: ${summary.students.activeStudents} | Inactive: ${summary.students.inactiveStudents}`}
-                    icon={<PeopleIcon />}
-                    color="#1e40af"
-                    badge={`${summary.students.activeStudents} Active`}
-                    onClick={() => navigate('/students')}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={6} md={3}>
-                  <DashboardKpiCard
-                    title="Active Students"
-                    value={summary.students.activeStudents}
-                    subtitle={`Placed: ${summary.students.placedStudents} | Completed: ${summary.students.completedStudents}`}
-                    icon={<PeopleIcon />}
-                    color="#0284c7"
-                    onClick={() => navigate('/students')}
-                  />
-                </Grid>
-              </>
-            )}
-
-            {/* Courses & Batches KPIs */}
-            {summary.courses && (
-              <Grid item xs={12} sm={6} md={3}>
-                <DashboardKpiCard
-                  title="Courses"
-                  value={summary.courses.totalCourses}
-                  subtitle={`Active: ${summary.courses.activeCourses} | Inactive: ${summary.courses.inactiveCourses}`}
-                  icon={<SchoolIcon />}
-                  color="#7c3aed"
-                  onClick={() => navigate('/courses')}
-                />
-              </Grid>
-            )}
-
-            {summary.batches && (
-              <Grid item xs={12} sm={6} md={3}>
-                <DashboardKpiCard
-                  title="Active Batches"
-                  value={summary.batches.activeBatches}
-                  subtitle={`Total Batches: ${summary.batches.totalBatches}`}
-                  icon={<ClassIcon />}
-                  color="#0d9488"
-                  badge={`${summary.batches.plannedBatches} Planned`}
-                  onClick={() => navigate('/batches')}
-                />
-              </Grid>
-            )}
-
-            {/* Fees KPIs (if authorized) */}
-            {summary.fees && (
-              <>
-                <Grid item xs={12} sm={6} md={3}>
-                  <DashboardKpiCard
-                    title="Fees Collected"
-                    value={formatCurrency(summary.fees.totalCollected)}
-                    subtitle={`Total: ${formatCurrency(summary.fees.totalFees)}`}
-                    icon={<PaymentsIcon />}
-                    color="#16a34a"
-                    onClick={() => navigate('/fees')}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={6} md={3}>
-                  <DashboardKpiCard
-                    title="Outstanding Dues"
-                    value={formatCurrency(summary.fees.totalOutstanding)}
-                    subtitle={`Overdue: ${formatCurrency(summary.fees.totalOverdue)}`}
-                    icon={<PaymentsIcon />}
-                    color="#d97706"
-                    onClick={() => navigate('/fees')}
-                  />
-                </Grid>
-              </>
-            )}
-
-            {/* Attendance & Exams Summary (if authorized) */}
-            {summary.attendance && (
-              <Grid item xs={12} sm={6} md={3}>
-                <DashboardKpiCard
-                  title="Attendance Rate"
-                  value={formatPercentage(summary.attendance.overallPercentage)}
-                  subtitle={`Present: ${summary.attendance.presentCount} | Absent: ${summary.attendance.absentCount}`}
-                  icon={<EventAvailableIcon />}
-                  color="#059669"
-                  badge={`${summary.attendance.leaveCount} Leaves`}
-                  onClick={() => navigate('/attendance')}
-                />
-              </Grid>
-            )}
-
-            {summary.jobGuarantee && (
-              <Grid item xs={12} sm={6} md={3}>
-                <DashboardKpiCard
-                  title="Job Guarantee"
-                  value={summary.jobGuarantee.totalEnrolled}
-                  subtitle={`Active: ${summary.jobGuarantee.activeEnrolled} Enrolled`}
-                  icon={<WorkspacePremiumIcon />}
-                  color="#b45309"
-                  badge="Job Guarantee Program"
-                />
-              </Grid>
-            )}
-
-            {summary.exams && (
-              <Grid item xs={12} sm={6} md={3}>
-                <DashboardKpiCard
-                  title="Exam Average Score"
-                  value={formatPercentage(summary.exams.averageScore)}
-                  subtitle={`Passed: ${summary.exams.passedStudents} | Failed: ${summary.exams.failedStudents}`}
-                  icon={<QuizIcon />}
-                  color="#4f46e5"
-                  badge={`${summary.exams.totalExams} Total Exams`}
-                  onClick={() => navigate('/exams')}
-                />
-              </Grid>
-            )}
-          </Grid>
-        </Box>
-      )}
-
-      {/* Eligibility Engine Overview Widget */}
-      {hasPermission('ELIGIBILITY_VIEW') && eligibilitySummary && (
-        <Box sx={{ mb: 4 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
-            <Stack direction="row" spacing={1} alignItems="center">
-              <FactCheckIcon color="primary" />
-              <Typography variant="h6" fontWeight={700} color="#0f172a">
-                Student Program & Activity Eligibility Overview
-              </Typography>
-            </Stack>
-            <Button
-              size="small"
-              variant="outlined"
-              color="primary"
-              onClick={() => navigate('/eligibility')}
-              sx={{ textTransform: 'none', fontWeight: 600 }}
+      {/* Four Compact Balanced Summary Cards */}
+      <Grid container spacing={2.5} sx={{ mb: 3.5 }}>
+        {summaryCards.map((card) => (
+          <Grid item xs={12} sm={6} lg={3} key={card.label}>
+            <Card
+              elevation={0}
+              onClick={() => card.path && navigate(card.path)}
+              sx={{
+                height: '100%',
+                borderRadius: 3,
+                border: '1px solid #e2e8f0',
+                bgcolor: '#ffffff',
+                cursor: card.path ? 'pointer' : 'default',
+                transition: 'box-shadow 0.2s ease, transform 0.2s ease',
+                '&:hover': card.path
+                  ? {
+                      transform: 'translateY(-2px)',
+                      boxShadow: '0 6px 20px rgba(15, 23, 42, 0.06)',
+                    }
+                  : undefined,
+              }}
             >
-              Open Eligibility Console
-            </Button>
-          </Box>
+              <CardContent sx={{ p: 2.5 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.75}>
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 2,
+                      bgcolor: card.iconBg,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    {card.icon}
+                  </Box>
+                </Stack>
 
-          <Grid container spacing={2.5}>
-            <Grid item xs={12} sm={6} md={3}>
-              <DashboardKpiCard
-                title="Eligible Students"
-                value={eligibilitySummary.eligibleCount}
-                subtitle={`Out of ${eligibilitySummary.totalEvaluated} students evaluated`}
-                icon={<VerifiedUserIcon />}
-                color="#16a34a"
-                badge="All Rules Passed"
-                onClick={() => navigate('/eligibility')}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
-              <DashboardKpiCard
-                title="Not Eligible"
-                value={eligibilitySummary.notEligibleCount}
-                subtitle="Disqualified on one or more rules"
-                icon={<FactCheckIcon />}
-                color="#dc2626"
-                badge="Issues Detected"
-                onClick={() => navigate('/eligibility')}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
-              <DashboardKpiCard
-                title="Attendance Shortfalls"
-                value={eligibilitySummary.attendanceFailures ?? eligibilitySummary.attendanceFailureCount ?? 0}
-                subtitle={`Below ${eligibilitySummary.requiredAttendancePercentage}% minimum requirement`}
-                icon={<EventAvailableIcon />}
-                color="#d97706"
-                onClick={() => navigate('/eligibility')}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
-              <DashboardKpiCard
-                title="Pending Fee Balances"
-                value={eligibilitySummary.feeFailures ?? eligibilitySummary.feeFailureCount ?? 0}
-                subtitle="Students with balance dues > ₹0"
-                icon={<PaymentsIcon />}
-                color="#7c3aed"
-                onClick={() => navigate('/eligibility')}
-              />
-            </Grid>
+                {loading && !summary ? (
+                  <Skeleton width={72} height={36} />
+                ) : (
+                  <Typography variant="h4" fontWeight={700} color="#0f172a" sx={{ lineHeight: 1.15 }}>
+                    {card.value}
+                  </Typography>
+                )}
+
+                <Typography variant="body2" fontWeight={600} color="#334155" sx={{ mt: 0.75 }}>
+                  {card.label}
+                </Typography>
+                <Typography variant="caption" color="#64748b" sx={{ display: 'block', mt: 0.25 }}>
+                  {card.support}
+                </Typography>
+              </CardContent>
+            </Card>
           </Grid>
-        </Box>
-      )}
+        ))}
+      </Grid>
 
-      {/* Courses & Batches Operational Tables */}
-      {summary && (summary.courses || summary.batches) && (
-        <Grid container spacing={3} sx={{ mb: 4 }}>
-          {/* Course-wise Student Distribution */}
-          {summary.courses && (
-            <Grid item xs={12} md={5}>
-              <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
-                <CardContent sx={{ p: 2.5 }}>
-                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a" gutterBottom>
-                    Course Enrollment Distribution
+      {/* Main Content: Two Clean Lists */}
+      <Grid container spacing={3} sx={{ mb: isSuperAdmin ? 3.5 : 0 }}>
+        {/* Recent Students */}
+        <Grid item xs={12} md={6}>
+          <Card elevation={0} sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+            <CardContent sx={{ p: 2.75 }}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                <Box>
+                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+                    Recent Students
                   </Typography>
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
-                    Student counts enrolled per training program
+                  <Typography variant="caption" color="#64748b">
+                    Latest 5 student enrollments
                   </Typography>
+                </Box>
+                {hasPermission('STUDENT_VIEW') && (
+                  <Button
+                    size="small"
+                    endIcon={<ArrowForwardIcon fontSize="small" />}
+                    onClick={() => navigate('/students')}
+                    sx={{ textTransform: 'none', fontWeight: 600 }}
+                  >
+                    View all
+                  </Button>
+                )}
+              </Stack>
 
-                  <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #f1f5f9', borderRadius: 2 }}>
-                    <Table size="small">
-                      <TableHead sx={{ bgcolor: '#f8fafc' }}>
-                        <TableRow>
-                          <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Course</TableCell>
-                          <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>Students</TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        {summary.courses.courseDistribution && summary.courses.courseDistribution.length > 0 ? (
-                          summary.courses.courseDistribution.map((cd) => (
-                            <TableRow key={cd.courseId || cd.courseName} hover>
-                              <TableCell sx={{ fontWeight: 600 }}>{cd.courseName}</TableCell>
-                              <TableCell align="right" sx={{ fontWeight: 700, color: '#1e40af' }}>
-                                {cd.studentCount}
-                              </TableCell>
-                            </TableRow>
-                          ))
-                        ) : (
-                          <TableRow>
-                            <TableCell colSpan={2} align="center" sx={{ color: 'text.secondary', py: 3 }}>
-                              No course records found
-                            </TableCell>
-                          </TableRow>
-                        )}
-                      </TableBody>
-                    </Table>
-                  </TableContainer>
-                </CardContent>
-              </Card>
-            </Grid>
-          )}
+              <Divider sx={{ mb: 1.5 }} />
 
-          {/* Batches Overview */}
-          {summary.batches && (
-            <Grid item xs={12} md={7}>
-              <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
-                <CardContent sx={{ p: 2.5 }}>
-                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a" gutterBottom>
-                    Batches Overview
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
-                    Active and planned student training batches
-                  </Typography>
+              {loading && recentStudents.length === 0 ? (
+                <Stack spacing={1.25}>
+                  {[1, 2, 3, 4].map((n) => (
+                    <Skeleton key={n} height={48} variant="rounded" />
+                  ))}
+                </Stack>
+              ) : recentStudents.length === 0 ? (
+                <Typography variant="body2" color="#64748b" align="center" sx={{ py: 5 }}>
+                  No recent student enrollments found.
+                </Typography>
+              ) : (
+                <Stack divider={<Divider flexItem />} spacing={0.5}>
+                  {recentStudents.slice(0, 5).map((student) => (
+                    <Box
+                      key={student.id}
+                      onClick={() => navigate(`/students/${student.id}`)}
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 1.5,
+                        py: 1.25,
+                        px: 1,
+                        borderRadius: 2,
+                        cursor: 'pointer',
+                        '&:hover': { bgcolor: '#f8fafc' },
+                      }}
+                    >
+                      <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0 }}>
+                        <Avatar
+                          sx={{
+                            width: 34,
+                            height: 34,
+                            bgcolor: '#eff6ff',
+                            color: '#1e40af',
+                            fontWeight: 700,
+                            fontSize: '0.85rem',
+                            flexShrink: 0,
+                          }}
+                        >
+                          {student.fullName.charAt(0).toUpperCase()}
+                        </Avatar>
+                        <Box sx={{ minWidth: 0 }}>
+                          <Typography variant="body2" fontWeight={600} color="#0f172a" noWrap>
+                            {student.fullName}
+                          </Typography>
+                          <Typography variant="caption" color="#64748b" noWrap sx={{ display: 'block' }}>
+                            {student.studentCode} · {student.batchName || `Batch #${student.batchNumber}`}
+                          </Typography>
+                        </Box>
+                      </Stack>
 
-                  <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #f1f5f9', borderRadius: 2 }}>
-                    <Table size="small">
-                      <TableHead sx={{ bgcolor: '#f8fafc' }}>
-                        <TableRow>
-                          <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Batch</TableCell>
-                          <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Course</TableCell>
-                          <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>Students</TableCell>
-                          <TableCell align="center" sx={{ fontWeight: 700, color: '#475569' }}>Status</TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        {summary.batches.batchList && summary.batches.batchList.length > 0 ? (
-                          summary.batches.batchList.slice(0, 6).map((b) => (
-                            <TableRow
-                              key={b.batchId}
-                              hover
-                              sx={{ cursor: 'pointer' }}
-                              onClick={() => navigate('/batches')}
-                            >
-                              <TableCell sx={{ fontWeight: 700, color: '#1e40af' }}>
-                                Batch #{b.batchNumber}
-                              </TableCell>
-                              <TableCell>{b.courseName}</TableCell>
-                              <TableCell align="right" sx={{ fontWeight: 700 }}>
-                                {b.studentCount}
-                              </TableCell>
-                              <TableCell align="center">
-                                <Chip
-                                  label={b.status}
-                                  size="small"
-                                  color={b.status === 'ACTIVE' ? 'success' : b.status === 'PLANNED' ? 'info' : 'default'}
-                                  sx={{ fontWeight: 700, height: 22 }}
-                                />
-                              </TableCell>
-                            </TableRow>
-                          ))
-                        ) : (
-                          <TableRow>
-                            <TableCell colSpan={4} align="center" sx={{ color: 'text.secondary', py: 3 }}>
-                              No batch records found
-                            </TableCell>
-                          </TableRow>
-                        )}
-                      </TableBody>
-                    </Table>
-                  </TableContainer>
-                </CardContent>
-              </Card>
-            </Grid>
-          )}
+                      <Typography variant="caption" color="#64748b" sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
+                        {formatShortDate(student.createdAt)}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Stack>
+              )}
+            </CardContent>
+          </Card>
         </Grid>
-      )}
 
-      {/* Attendance Analytics Section (Permission Protected) */}
-      {hasPermission('ATTENDANCE_VIEW') && (
-        <AttendanceSection data={attendanceData} loading={loading && !attendanceData} />
-      )}
+        {/* Upcoming Activities */}
+        <Grid item xs={12} md={6}>
+          <Card elevation={0} sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+            <CardContent sx={{ p: 2.75 }}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                <Box>
+                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+                    Upcoming Activities
+                  </Typography>
+                  <Typography variant="caption" color="#64748b">
+                    Examinations, batch sessions & announcements
+                  </Typography>
+                </Box>
+                {hasPermission('EXAM_VIEW') && (
+                  <Button
+                    size="small"
+                    endIcon={<ArrowForwardIcon fontSize="small" />}
+                    onClick={() => navigate('/exams')}
+                    sx={{ textTransform: 'none', fontWeight: 600 }}
+                  >
+                    Exams
+                  </Button>
+                )}
+              </Stack>
 
-      {/* Examination Performance Section (Permission Protected) */}
-      {(hasPermission('EXAM_VIEW') || hasPermission('RESULT_VIEW')) && (
-        <ExamSection data={examData} loading={loading && !examData} />
-      )}
+              <Divider sx={{ mb: 1.5 }} />
 
-      {/* Fees & Payment Analytics Section (Permission Protected) */}
-      {(hasPermission('FEE_VIEW') || hasPermission('PAYMENT_VIEW')) && (
-        <FeeSection data={feeData} loading={loading && !feeData} />
-      )}
+              {loading && upcomingActivities.length === 0 ? (
+                <Stack spacing={1.25}>
+                  {[1, 2, 3, 4].map((n) => (
+                    <Skeleton key={n} height={48} variant="rounded" />
+                  ))}
+                </Stack>
+              ) : upcomingActivities.length === 0 ? (
+                <Typography variant="body2" color="#64748b" align="center" sx={{ py: 5 }}>
+                  No upcoming examinations, batch sessions, or announcements.
+                </Typography>
+              ) : (
+                <Stack divider={<Divider flexItem />} spacing={0.5}>
+                  {upcomingActivities.map((item) => {
+                    const iconMeta = getActivityIcon(item.category);
+                    return (
+                      <Box
+                        key={item.id}
+                        onClick={() => navigate(item.path)}
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 1.5,
+                          py: 1.25,
+                          px: 1,
+                          borderRadius: 2,
+                          cursor: 'pointer',
+                          '&:hover': { bgcolor: '#f8fafc' },
+                        }}
+                      >
+                        <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0 }}>
+                          <Box
+                            sx={{
+                              width: 34,
+                              height: 34,
+                              borderRadius: 2,
+                              bgcolor: iconMeta.bg,
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0,
+                            }}
+                          >
+                            {iconMeta.icon}
+                          </Box>
+                          <Box sx={{ minWidth: 0 }}>
+                            <Typography variant="body2" fontWeight={600} color="#0f172a" noWrap>
+                              {item.title}
+                            </Typography>
+                            <Typography variant="caption" color="#64748b" noWrap sx={{ display: 'block' }}>
+                              {item.category} · {item.subtitle}
+                            </Typography>
+                          </Box>
+                        </Stack>
 
-      {/* Notifications & Announcements Overview */}
-      <Box sx={{ mb: 3 }}>
-        <DashboardNotificationsWidget />
-      </Box>
+                        <Typography variant="caption" color="#64748b" sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
+                          {item.dateLabel}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
+                </Stack>
+              )}
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
 
-      {/* Management & Operations Analytics (Phase 20) */}
-      <ManagementAnalyticsSection data={managementData} loading={loading && !managementData} />
-
-      {/* Recent Institute Activities Section (Super Admin Only) */}
+      {/* Recent Institute Activity (Super Admin Only) */}
       {isSuperAdmin && (
-        <RecentActivitySection activities={activities} loading={loading && activities.length === 0} />
+        <RecentActivitySection activities={auditActivities} loading={loading && auditActivities.length === 0} />
       )}
     </Box>
   );
