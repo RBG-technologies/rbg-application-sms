@@ -119,30 +119,21 @@ export const MainLayout: React.FC = () => {
   const drawerContent = (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {/* Drawer Header */}
-      <Toolbar sx={{ px: 2, bgcolor: '#0f172a', color: '#ffffff', minHeight: 64 }}>
+      <Toolbar sx={{ px: 2, bgcolor: '#0f172a', color: '#ffffff', minHeight: 64, justifyContent: 'center' }}>
         <Box
           component="img"
           src="/rbg-emblem.png"
           alt="RBG Technologies Logo"
           sx={{
-            width: 44,
-            height: 44,
+            width: 46,
+            height: 46,
             borderRadius: '50%',
             objectFit: 'cover',
-            mr: 1.5,
             border: '2px solid rgba(56, 189, 248, 0.45)',
             boxShadow: '0 0 14px rgba(56, 189, 248, 0.3)',
             flexShrink: 0,
           }}
         />
-        <Box>
-          <Typography variant="subtitle1" fontWeight={700} lineHeight={1.2}>
-            RBG Technologies
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#94a3b8' }}>
-            Student Management
-          </Typography>
-        </Box>
       </Toolbar>
       <Divider />
 
