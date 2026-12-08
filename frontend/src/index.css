@@ -5,18 +5,17 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #E8F0F0;
-  color: #344A47;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
   min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
 }
 
-/* Chrome/Edge/Safari Dark Autofill Override (scoped to dark auth screen only) */
-.dark-auth-form input:-webkit-autofill,
-.dark-auth-form input:-webkit-autofill:hover,
-.dark-auth-form input:-webkit-autofill:focus,
-.dark-auth-form input:-webkit-autofill:active {
+/* Chrome/Edge/Safari Dark Autofill Background Override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
   box-shadow: 0 0 0 1000px #0f172a inset !important;
   -webkit-text-fill-color: #ffffff !important;

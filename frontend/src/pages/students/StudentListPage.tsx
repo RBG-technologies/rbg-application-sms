@@ -201,39 +201,24 @@ export const StudentListPage: React.FC = () => {
   };
 
   return (
-    <Box sx={{ pb: 4 }}>
+    <Box sx={{ p: 3 }}>
       {/* Header */}
-      <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ md: 'center' }} mb={3} gap={2}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} mb={3} gap={2}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#344A47">
+          <Typography variant="h5" fontWeight={700} color="#0f172a">
             Student Management
           </Typography>
-          <Typography variant="body2" color="#84918F">
+          <Typography variant="body2" color="text.secondary">
             Manage student registrations, sequential RBG IDs, academic tracking, and cohort placements.
           </Typography>
         </Box>
-        <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
-          {hasPermission('FOLLOW_UP_VIEW') && (
-            <Button
-              variant="outlined"
-              onClick={() => navigate('/follow-ups')}
-            >
-              Follow-ups
-            </Button>
-          )}
-          {hasPermission('ELIGIBILITY_VIEW') && (
-            <Button
-              variant="outlined"
-              onClick={() => navigate('/eligibility')}
-            >
-              Eligibility
-            </Button>
-          )}
+        <Stack direction="row" spacing={1.5}>
           {hasPermission('STUDENT_IMPORT') && (
             <Button
               variant="outlined"
               startIcon={<CloudUploadIcon />}
               onClick={() => setImportOpen(true)}
+              sx={{ textTransform: 'none', fontWeight: 600 }}
             >
               Import Excel
             </Button>
@@ -243,7 +228,7 @@ export const StudentListPage: React.FC = () => {
               variant="contained"
               startIcon={<AddIcon />}
               onClick={() => navigate('/students/new')}
-              sx={{ px: 2.5 }}
+              sx={{ textTransform: 'none', px: 2.5, bgcolor: '#1e40af', fontWeight: 600 }}
             >
               Add Student
             </Button>

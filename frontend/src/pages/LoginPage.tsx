@@ -387,7 +387,7 @@ export const LoginPage: React.FC = () => {
               )}
 
               {/* Compact Form */}
-              <form className="dark-auth-form" onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit}>
                 <Stack spacing={2}>
                   {/* Username Field */}
                   <Box>

@@ -47,11 +47,9 @@ import { AddJobGuaranteeStudentModal } from './AddJobGuaranteeStudentModal';
 import { HolidayManagerModal } from './HolidayManagerModal';
 import { MonthlyMatrixView } from './MonthlyMatrixView';
 import { useAuth } from '../../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
 
 export const AttendancePage: React.FC = () => {
   const { hasPermission } = useAuth();
-  const navigate = useNavigate();
 
   // Navigation & view states
   const [activeTab, setActiveTab] = useState<'DAILY' | 'MONTHLY'>('DAILY');
@@ -269,20 +267,20 @@ export const AttendancePage: React.FC = () => {
   const attendancePercentage = considered > 0 ? Math.round((presentCount / considered) * 10000) / 100 : 100;
 
   return (
-    <Box sx={{ pb: 4 }}>
+    <Box sx={{ p: { xs: 2, md: 3 } }}>
       {/* Header */}
-      <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ md: 'center' }} mb={3} spacing={2}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems="center" mb={3} spacing={2}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#344A47" gutterBottom>
+          <Typography variant="h4" fontWeight={800} color="#0f172a" gutterBottom>
             Attendance Management
           </Typography>
-          <Typography variant="body2" color="#84918F">
+          <Typography variant="body2" color="text.secondary">
             Record and manage daily & monthly attendance for Main Courses and Job Guarantee cohorts.
           </Typography>
         </Box>
 
         {/* View and Calendar Action */}
-        <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1.5}>
           <ToggleButtonGroup
             value={activeTab}
             exclusive
@@ -303,16 +301,9 @@ export const AttendancePage: React.FC = () => {
             size="small"
             startIcon={<EventBusyIcon />}
             onClick={() => setHolidayModalOpen(true)}
+            sx={{ textTransform: 'none', bgcolor: '#fff' }}
           >
             Holidays & Overrides
-          </Button>
-
-          <Button
-            variant="outlined"
-            size="small"
-            onClick={() => navigate('/low-attendance')}
-          >
-            Low Attendance Alerts
           </Button>
         </Stack>
       </Stack>
@@ -366,7 +357,7 @@ export const AttendancePage: React.FC = () => {
                 variant="contained"
                 startIcon={<PersonAddIcon />}
                 onClick={() => setAddStudentModalOpen(true)}
-                sx={{ px: 2.5 }}
+                sx={{ bgcolor: '#1e40af', textTransform: 'none', fontWeight: 700, px: 2.5 }}
               >
                 + Add Student
               </Button>
@@ -531,11 +522,11 @@ export const AttendancePage: React.FC = () => {
               </Paper>
             </Grid>
             <Grid item xs={12} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#E8F0F0', borderRadius: 2 }}>
-                <Typography variant="caption" color="#36534F" fontWeight={600}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#eff6ff', borderRadius: 2 }}>
+                <Typography variant="caption" color="#1e40af" fontWeight={600}>
                   ATTENDANCE %
                 </Typography>
-                <Typography variant="h5" fontWeight={800} color="#344A47" mt={0.5}>
+                <Typography variant="h5" fontWeight={800} color="#1e40af" mt={0.5}>
                   {attendancePercentage}%
                 </Typography>
               </Paper>
@@ -601,7 +592,14 @@ export const AttendancePage: React.FC = () => {
                 startIcon={saving ? <CircularProgress size={18} color="inherit" /> : <SaveIcon />}
                 onClick={handleSaveAttendance}
                 disabled={Boolean(records.length === 0 || saving || (dayStatus && !dayStatus.canMarkAttendance))}
-                sx={{ px: 3, py: 0.9 }}
+                sx={{
+                  bgcolor: '#1e40af',
+                  textTransform: 'none',
+                  fontWeight: 700,
+                  px: 3,
+                  py: 0.9,
+                  boxShadow: '0 2px 4px rgba(30,64,175,0.2)'
+                }}
               >
                 Save Attendance
               </Button>
@@ -665,7 +663,7 @@ export const AttendancePage: React.FC = () => {
                           <Chip
                             label={r.studentCode}
                             size="small"
-                            sx={{ bgcolor: '#36534F', color: '#fff', fontWeight: 700, fontSize: '0.8rem' }}
+                            sx={{ bgcolor: '#1e3a8a', color: '#fff', fontWeight: 800, fontSize: '0.8rem' }}
                           />
                         </TableCell>
                         <TableCell sx={{ fontWeight: 600 }}>{r.studentName}</TableCell>

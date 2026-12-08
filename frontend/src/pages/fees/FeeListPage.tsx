@@ -157,29 +157,24 @@ export const FeeListPage: React.FC = () => {
   };
 
   return (
-    <Box sx={{ pb: 4 }}>
+    <Box sx={{ p: 3 }}>
       {/* Header */}
-      <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ md: 'center' }} spacing={2} sx={{ mb: 3 }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 3 }}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#344A47">
+          <Typography variant="h4" fontWeight={800} color="#0f172a">
             Fees & Payments
           </Typography>
-          <Typography variant="body2" color="#84918F">
+          <Typography variant="body2" color="text.secondary">
             Manage course fees, installments, payment receipts, and institutional financial summaries
           </Typography>
         </Box>
-        <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
-          <Button
-            variant="outlined"
-            onClick={() => navigate('/fee-reminders')}
-          >
-            Fee Reminders
-          </Button>
+        <Stack direction="row" spacing={1.5}>
           {hasPermission('PAYMENT_VIEW') && (
             <Button
               variant="outlined"
               startIcon={<ReceiptLongIcon />}
               onClick={() => navigate('/payments')}
+              sx={{ textTransform: 'none', fontWeight: 600 }}
             >
               All Payments
             </Button>
@@ -188,8 +183,10 @@ export const FeeListPage: React.FC = () => {
             <>
               <Button
                 variant="outlined"
+                color="secondary"
                 startIcon={<GroupAddIcon />}
                 onClick={() => navigate('/fees/batch-assign')}
+                sx={{ textTransform: 'none', fontWeight: 600 }}
               >
                 Batch Assign
               </Button>
@@ -197,6 +194,7 @@ export const FeeListPage: React.FC = () => {
                 variant="contained"
                 startIcon={<AddIcon />}
                 onClick={() => navigate('/fees/create')}
+                sx={{ bgcolor: '#1e40af', textTransform: 'none', fontWeight: 600, '&:hover': { bgcolor: '#1e3a8a' } }}
               >
                 Create Fee
               </Button>
