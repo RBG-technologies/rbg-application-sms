@@ -157,10 +157,10 @@ export const FeeListPage: React.FC = () => {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ p: { xs: 0, md: 1 } }}>
       {/* Header */}
-      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 3 }}>
-        <Box>
+      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2} sx={{ mb: 3 }}>
+        <Box sx={{ minWidth: 0 }}>
           <Typography variant="h4" fontWeight={800} color="#0f172a">
             Fees & Payments
           </Typography>
@@ -168,7 +168,7 @@ export const FeeListPage: React.FC = () => {
             Manage course fees, installments, payment receipts, and institutional financial summaries
           </Typography>
         </Box>
-        <Stack direction="row" spacing={1.5}>
+        <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
           {hasPermission('PAYMENT_VIEW') && (
             <Button
               variant="outlined"

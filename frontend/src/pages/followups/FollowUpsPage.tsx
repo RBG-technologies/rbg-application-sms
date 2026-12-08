@@ -157,10 +157,10 @@ export const FollowUpsPage: React.FC = () => {
   };
 
   return (
-    <Box sx={{ p: { xs: 2, md: 3 } }}>
+    <Box sx={{ p: { xs: 0, md: 1 } }}>
       {/* Header */}
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
-        <Box>
+      <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={2} sx={{ mb: 3 }}>
+        <Box sx={{ minWidth: 0 }}>
           <Typography variant="h4" fontWeight={800} color="#0f172a">
             Student Follow-ups & Counselling
           </Typography>

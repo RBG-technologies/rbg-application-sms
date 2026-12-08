@@ -127,7 +127,7 @@ export const DashboardFilterBar: React.FC<DashboardFilterBarProps> = ({
 
         <Grid container spacing={2}>
           {/* Course Filter */}
-          <Grid item xs={12} sm={6} md={2.4}>
+          <Grid item xs={12} sm={6} md={4}>
             <TextField
               select
               fullWidth
@@ -147,7 +147,7 @@ export const DashboardFilterBar: React.FC<DashboardFilterBarProps> = ({
           </Grid>
 
           {/* Batch Filter */}
-          <Grid item xs={12} sm={6} md={2.4}>
+          <Grid item xs={12} sm={6} md={4}>
             <TextField
               select
               fullWidth
@@ -167,7 +167,7 @@ export const DashboardFilterBar: React.FC<DashboardFilterBarProps> = ({
           </Grid>
 
           {/* Student Status */}
-          <Grid item xs={12} sm={6} md={2.4}>
+          <Grid item xs={12} sm={6} md={4}>
             <TextField
               select
               fullWidth
@@ -187,7 +187,7 @@ export const DashboardFilterBar: React.FC<DashboardFilterBarProps> = ({
           </Grid>
 
           {/* Job Guarantee */}
-          <Grid item xs={12} sm={6} md={1.6}>
+          <Grid item xs={12} sm={6} md={4}>
             <TextField
               select
               fullWidth
@@ -210,7 +210,7 @@ export const DashboardFilterBar: React.FC<DashboardFilterBarProps> = ({
           </Grid>
 
           {/* From Date */}
-          <Grid item xs={12} sm={6} md={1.6}>
+          <Grid item xs={12} sm={6} md={4}>
             <TextField
               fullWidth
               size="small"
@@ -224,7 +224,7 @@ export const DashboardFilterBar: React.FC<DashboardFilterBarProps> = ({
           </Grid>
 
           {/* To Date */}
-          <Grid item xs={12} sm={6} md={1.6}>
+          <Grid item xs={12} sm={6} md={4}>
             <TextField
               fullWidth
               size="small"

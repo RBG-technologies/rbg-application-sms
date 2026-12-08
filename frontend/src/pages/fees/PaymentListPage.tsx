@@ -86,14 +86,14 @@ export const PaymentListPage: React.FC = () => {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ p: { xs: 0, md: 1 } }}>
       {/* Header */}
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
-        <Stack direction="row" alignItems="center" spacing={1.5}>
-          <IconButton onClick={() => navigate('/fees')}>
+      <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 3 }}>
+        <Stack direction="row" alignItems="flex-start" spacing={1.5} sx={{ minWidth: 0 }}>
+          <IconButton onClick={() => navigate('/fees')} sx={{ mt: 0.5 }}>
             <ArrowBackIcon />
           </IconButton>
-          <Box>
+          <Box sx={{ minWidth: 0 }}>
             <Typography variant="h4" fontWeight={800} color="#0f172a">
               Payment Transactions
             </Typography>

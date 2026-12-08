@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   AppBar,
   Box,
+  CircularProgress,
   CssBaseline,
   Divider,
   Drawer,
@@ -62,7 +63,8 @@ export const MainLayout: React.FC = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLButtonElement | null>(null);
 
   const { user, logout, hasPermission } = useAuth();
   const navigate = useNavigate();
@@ -72,12 +74,12 @@ export const MainLayout: React.FC = () => {
     setMobileOpen(!mobileOpen);
   };
 
-  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
+  const handleMenuOpen = () => {
+    setMenuOpen(true);
   };
 
   const handleMenuClose = () => {
-    setAnchorEl(null);
+    setMenuOpen(false);
   };
 
   const handleLogout = async () => {
@@ -227,18 +229,20 @@ export const MainLayout: React.FC = () => {
             <MenuIcon />
           </IconButton>
 
-          <Typography variant="h6" noWrap component="div" fontWeight={600} sx={{ display: { xs: 'none', sm: 'block' } }}>
-            {navItems.find((n) => n.path === location.pathname)?.text || 'RBG Technologies'}
+          <Typography variant="h6" noWrap component="div" fontWeight={600} sx={{ display: { xs: 'none', sm: 'block' }, minWidth: 0 }}>
+            {location.pathname === '/profile'
+              ? 'My Profile'
+              : navItems.find((n) => n.path === location.pathname)?.text || 'RBG Technologies'}
           </Typography>
 
           {/* Quick Global Student Search */}
           {hasPermission('STUDENT_VIEW') && (
-            <Box sx={{ mx: 2, display: { xs: 'none', sm: 'block' } }}>
+            <Box sx={{ mx: 2, display: { xs: 'none', sm: 'block' }, minWidth: 0 }}>
               <GlobalStudentSearch />
             </Box>
           )}
 
-          <Stack direction="row" spacing={1.5} alignItems="center">
+          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ flexShrink: 0, ml: 'auto' }}>
             <NotificationBell />
             {user?.roles?.[0] && (
               <Chip
@@ -247,7 +251,15 @@ export const MainLayout: React.FC = () => {
                 sx={{ bgcolor: '#eff6ff', color: '#1d4ed8', fontWeight: 600 }}
               />
             )}
-            <IconButton aria-label="account menu" onClick={handleMenuOpen} size="small">
+            <IconButton
+              ref={accountMenuRef}
+              aria-label="account menu"
+              aria-controls={menuOpen ? 'account-dropdown-menu' : undefined}
+              aria-haspopup="true"
+              aria-expanded={menuOpen ? 'true' : undefined}
+              onClick={handleMenuOpen}
+              size="small"
+            >
               <Avatar sx={{ bgcolor: '#1e40af', width: 36, height: 36, fontSize: '0.9rem' }}>
                 {user?.fullName ? user.fullName.charAt(0).toUpperCase() : 'U'}
               </Avatar>
@@ -256,11 +268,22 @@ export const MainLayout: React.FC = () => {
 
           {/* User dropdown menu */}
           <Menu
-            anchorEl={anchorEl}
-            open={Boolean(anchorEl)}
+            id="account-dropdown-menu"
+            anchorEl={accountMenuRef.current}
+            open={menuOpen}
             onClose={handleMenuClose}
+            disableScrollLock
             transformOrigin={{ horizontal: 'right', vertical: 'top' }}
             anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+            PaperProps={{
+              sx: {
+                mt: 1,
+                minWidth: 185,
+                borderRadius: 2,
+                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.14)',
+                border: '1px solid #e2e8f0',
+              },
+            }}
           >
             <MenuItem onClick={() => { handleMenuClose(); navigate('/profile'); }}>
               <ListItemIcon><AccountCircleIcon fontSize="small" /></ListItemIcon>
@@ -318,8 +341,9 @@ export const MainLayout: React.FC = () => {
         component="main"
         sx={{
           flexGrow: 1,
-          p: 3,
-          width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
+          minWidth: 0,
+          p: { xs: 2, sm: 3 },
+          width: { xs: '100%', md: `calc(100% - ${DRAWER_WIDTH}px)` },
           mt: '64px',
           '@media print': {
             p: 0,
@@ -328,7 +352,15 @@ export const MainLayout: React.FC = () => {
           },
         }}
       >
-        <Outlet />
+        <React.Suspense
+          fallback={
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '50vh' }}>
+              <CircularProgress size={36} sx={{ color: '#1e40af' }} />
+            </Box>
+          }
+        >
+          <Outlet />
+        </React.Suspense>
       </Box>
     </Box>
   );

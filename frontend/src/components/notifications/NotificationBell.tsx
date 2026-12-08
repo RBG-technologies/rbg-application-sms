@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   IconButton,
   Badge,
@@ -30,7 +30,8 @@ export const NotificationBell: React.FC = () => {
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [recentNotifications, setRecentNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const bellBtnRef = useRef<HTMLButtonElement | null>(null);
   const navigate = useNavigate();
 
   const fetchUnreadCount = async () => {
@@ -60,13 +61,13 @@ export const NotificationBell: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
+  const handleClick = () => {
+    setMenuOpen(true);
     fetchRecent();
   };
 
   const handleClose = () => {
-    setAnchorEl(null);
+    setMenuOpen(false);
   };
 
   const handleMarkAsRead = async (e: React.MouseEvent, notif: Notification) => {
@@ -152,6 +153,7 @@ export const NotificationBell: React.FC = () => {
   return (
     <>
       <IconButton
+        ref={bellBtnRef}
         id="notification-bell-btn"
         color="inherit"
         onClick={handleClick}
@@ -185,16 +187,19 @@ export const NotificationBell: React.FC = () => {
       </IconButton>
 
       <Menu
-        anchorEl={anchorEl}
-        open={Boolean(anchorEl)}
+        anchorEl={bellBtnRef.current}
+        open={menuOpen}
         onClose={handleClose}
+        disableScrollLock
         PaperProps={{
           sx: {
             width: 380,
+            maxWidth: 'calc(100vw - 24px)',
             maxHeight: 520,
             borderRadius: 2,
             boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            mt: 1,
           }
         }}
         transformOrigin={{ horizontal: 'right', vertical: 'top' }}

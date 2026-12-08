@@ -74,7 +74,7 @@ export const ProfilePage: React.FC = () => {
       <Grid container spacing={3}>
         {/* Account Details Card */}
         <Grid item xs={12} md={6}>
-          <Paper elevation={1} sx={{ p: 3, borderRadius: 3 }}>
+          <Paper elevation={1} sx={{ p: 3, borderRadius: 3, height: '100%' }}>
             <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
               <AccountCircleIcon color="primary" sx={{ fontSize: 28 }} />
               <Typography variant="h6" fontWeight={600}>
@@ -140,7 +140,7 @@ export const ProfilePage: React.FC = () => {
 
         {/* Change Password Card */}
         <Grid item xs={12} md={6}>
-          <Paper elevation={1} sx={{ p: 3, borderRadius: 3 }}>
+          <Paper elevation={1} sx={{ p: 3, borderRadius: 3, height: '100%' }}>
             <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
               <LockResetIcon color="primary" sx={{ fontSize: 28 }} />
               <Typography variant="h6" fontWeight={600}>

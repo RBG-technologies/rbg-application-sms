@@ -11,11 +11,22 @@ body {
   min-height: 100vh;
 }
 
-/* Chrome/Edge/Safari Dark Autofill Background Override */
+/* Chrome/Edge/Safari Autofill Overrides: Light default, Dark only inside .dark-auth-form */
 input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #1e293b !important;
+  caret-color: #1e293b !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.dark-auth-form input:-webkit-autofill,
+.dark-auth-form input:-webkit-autofill:hover,
+.dark-auth-form input:-webkit-autofill:focus,
+.dark-auth-form input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
   box-shadow: 0 0 0 1000px #0f172a inset !important;
   -webkit-text-fill-color: #ffffff !important;
