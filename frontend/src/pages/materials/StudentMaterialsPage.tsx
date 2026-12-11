@@ -93,7 +93,7 @@ export const StudentMaterialsPage: React.FC = () => {
 
   return (
     <Box>
-      <Typography variant="h4" fontWeight={800} color="#0f172a" gutterBottom>
+      <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)" gutterBottom>
         Course Materials
       </Typography>
       <Typography variant="body2" color="text.secondary" mb={3}>
@@ -102,15 +102,15 @@ export const StudentMaterialsPage: React.FC = () => {
 
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
-      <Paper elevation={0} sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0', mb: 3 }}>
-        <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ borderBottom: '1px solid #e2e8f0', px: 2 }}>
+      <Paper elevation={0} sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)', mb: 3 }}>
+        <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ borderBottom: '1px solid var(--rbg-border)', px: 2 }}>
           <Tab label="All Assigned Materials" sx={{ textTransform: 'none', fontWeight: 600 }} />
           <Tab icon={<BookmarkIcon fontSize="small" />} iconPosition="start" label="My Bookmarks" sx={{ textTransform: 'none', fontWeight: 600 }} />
           <Tab icon={<HistoryIcon fontSize="small" />} iconPosition="start" label="Recently Viewed" sx={{ textTransform: 'none', fontWeight: 600 }} />
         </Tabs>
 
         {tab !== 2 && (
-          <Box sx={{ p: 2.5, borderBottom: '1px solid #f1f5f9' }}>
+          <Box sx={{ p: 2.5, borderBottom: '1px solid var(--rbg-border)' }}>
             <Grid container spacing={2} alignItems="center">
               <Grid item xs={12} md={5}>
                 <TextField
@@ -163,7 +163,7 @@ export const StudentMaterialsPage: React.FC = () => {
             <Grid container spacing={2.5}>
               {activeList.map((m) => (
                 <Grid item xs={12} sm={6} lg={4} key={m.id}>
-                  <Card elevation={0} sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0', height: '100%', display: 'flex', flexDirection: 'column' }}>
+                  <Card elevation={0} sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)', height: '100%', display: 'flex', flexDirection: 'column' }}>
                     <CardContent sx={{ p: 2.5, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                       <Box>
                         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1}>
@@ -179,7 +179,7 @@ export const StudentMaterialsPage: React.FC = () => {
                           </Tooltip>
                         </Stack>
 
-                        <Typography variant="subtitle1" fontWeight={700} color="#0f172a" gutterBottom>
+                        <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" gutterBottom>
                           {m.title}
                         </Typography>
                         {m.description && (

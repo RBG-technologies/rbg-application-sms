@@ -82,7 +82,7 @@ export const MyExamsPage: React.FC = () => {
 
   return (
     <Box sx={{ p: { xs: 2, md: 3 } }}>
-      <Typography variant="h5" fontWeight={700} color="#0f172a" mb={0.5}>
+      <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)" mb={0.5}>
         My Online Examinations
       </Typography>
       <Typography variant="body2" color="text.secondary" mb={3}>
@@ -113,7 +113,7 @@ export const MyExamsPage: React.FC = () => {
                 >
                   <CardContent sx={{ p: 2.5 }}>
                     <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1}>
-                      <Typography variant="h6" fontWeight={700} color="#0f172a">
+                      <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                         {exam.examName}
                       </Typography>
                       <Chip label="In Progress" color="info" size="small" sx={{ fontWeight: 700 }} />
@@ -139,7 +139,7 @@ export const MyExamsPage: React.FC = () => {
       )}
 
       {/* Available Exams to Take */}
-      <Typography variant="subtitle1" fontWeight={700} color="#0f172a" mb={1.5}>
+      <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" mb={1.5}>
         Available Exams ({availableExams.length})
       </Typography>
 
@@ -161,7 +161,7 @@ export const MyExamsPage: React.FC = () => {
                 sx={{
                   borderRadius: 2,
                   boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--rbg-border)',
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
@@ -173,12 +173,12 @@ export const MyExamsPage: React.FC = () => {
                     <Chip
                       label={exam.examType.replace(/_/g, ' ')}
                       size="small"
-                      sx={{ bgcolor: '#eff6ff', color: '#1e40af', fontWeight: 600 }}
+                      sx={{ bgcolor: 'var(--rbg-bg-soft-blue)', color: '#1e40af', fontWeight: 600 }}
                     />
                     <Chip label="AVAILABLE" size="small" color="success" sx={{ fontWeight: 700 }} />
                   </Stack>
 
-                  <Typography variant="h6" fontWeight={700} color="#0f172a" mt={1} mb={0.5}>
+                  <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" mt={1} mb={0.5}>
                     {exam.examName}
                   </Typography>
                   <Typography variant="caption" color="text.secondary" display="block" mb={2}>
@@ -233,16 +233,16 @@ export const MyExamsPage: React.FC = () => {
       {/* Completed Exams */}
       {completedExams.length > 0 && (
         <Box>
-          <Typography variant="subtitle1" fontWeight={700} color="#0f172a" mb={1.5}>
+          <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" mb={1.5}>
             Completed Assessments ({completedExams.length})
           </Typography>
           <Grid container spacing={2}>
             {completedExams.map((exam) => (
               <Grid item xs={12} md={6} key={exam.examId}>
-                <Card sx={{ borderRadius: 2, border: '1px solid #e2e8f0' }}>
+                <Card sx={{ borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
                   <CardContent sx={{ p: 2.5 }}>
                     <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
-                      <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+                      <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)">
                         {exam.examName}
                       </Typography>
                       {exam.isResultPublished ? (
@@ -309,7 +309,7 @@ export const MyExamsPage: React.FC = () => {
                 You are about to start the following assessment:
               </Typography>
 
-              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: '#f8fafc', mb: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)', mb: 2 }}>
                 <Typography variant="subtitle1" fontWeight={700} color="#1e40af">
                   {selectedExam.examName}
                 </Typography>

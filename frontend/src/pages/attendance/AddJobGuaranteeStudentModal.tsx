@@ -117,7 +117,7 @@ export const AddJobGuaranteeStudentModal: React.FC<AddJobGuaranteeStudentModalPr
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle sx={{ fontWeight: 700, bgcolor: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+      <DialogTitle sx={{ fontWeight: 700, bgcolor: 'var(--rbg-bg-subtle)', borderBottom: '1px solid var(--rbg-border)' }}>
         <Stack direction="row" alignItems="center" spacing={1}>
           <PersonAddIcon color="primary" />
           <span>Add Students to Job Guarantee Program</span>
@@ -170,10 +170,10 @@ export const AddJobGuaranteeStudentModal: React.FC<AddJobGuaranteeStudentModalPr
           </Button>
         </Stack>
 
-        <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2, maxHeight: 380 }}>
+        <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2, maxHeight: 380 }}>
           <Table stickyHeader size="small">
             <TableHead>
-              <TableRow sx={{ bgcolor: '#f1f5f9' }}>
+              <TableRow sx={{ bgcolor: 'var(--rbg-bg-muted)' }}>
                 <TableCell padding="checkbox">
                   <Checkbox
                     size="small"
@@ -268,7 +268,7 @@ export const AddJobGuaranteeStudentModal: React.FC<AddJobGuaranteeStudentModalPr
         </Box>
       </DialogContent>
 
-      <DialogActions sx={{ px: 3, pb: 2.5, bgcolor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+      <DialogActions sx={{ px: 3, pb: 2.5, bgcolor: 'var(--rbg-bg-subtle)', borderTop: '1px solid var(--rbg-border)' }}>
         <Button onClick={onClose} color="inherit" sx={{ textTransform: 'none' }}>
           Cancel
         </Button>

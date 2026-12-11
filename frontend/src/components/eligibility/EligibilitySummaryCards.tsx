@@ -138,7 +138,7 @@ export const EligibilitySummaryCards: React.FC<EligibilitySummaryCardsProps> = (
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              bgcolor: '#f6fdf9',
+              bgcolor: 'var(--rbg-bg-soft-green)',
             }}
           >
             <Box>
@@ -183,7 +183,7 @@ export const EligibilitySummaryCards: React.FC<EligibilitySummaryCardsProps> = (
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              bgcolor: '#fdf7f7',
+              bgcolor: 'var(--rbg-bg-soft-red)',
             }}
           >
             <Box>

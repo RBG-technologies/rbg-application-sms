@@ -109,7 +109,7 @@ export const HolidayManagerModal: React.FC<HolidayManagerModalProps> = ({
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle sx={{ fontWeight: 700, bgcolor: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+      <DialogTitle sx={{ fontWeight: 700, bgcolor: 'var(--rbg-bg-subtle)', borderBottom: '1px solid var(--rbg-border)' }}>
         <Stack direction="row" alignItems="center" spacing={1}>
           <EventBusyIcon color="primary" />
           <span>Holidays & Class Calendar Overrides</span>
@@ -134,12 +134,12 @@ export const HolidayManagerModal: React.FC<HolidayManagerModalProps> = ({
           sx={{
             p: 2,
             mb: 3,
-            bgcolor: '#f8fafc',
-            border: '1px solid #e2e8f0',
+            bgcolor: 'var(--rbg-bg-subtle)',
+            border: '1px solid var(--rbg-border)',
             borderRadius: 2
           }}
         >
-          <Typography variant="subtitle2" fontWeight={700} mb={1.5} color="#0f172a">
+          <Typography variant="subtitle2" fontWeight={700} mb={1.5} color="var(--rbg-text-primary)">
             Add Holiday or Day Override
           </Typography>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} mb={1.5}>
@@ -208,10 +208,10 @@ export const HolidayManagerModal: React.FC<HolidayManagerModalProps> = ({
         </Box>
 
         {/* Existing Holidays Table */}
-        <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2, maxHeight: 300 }}>
+        <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2, maxHeight: 300 }}>
           <Table stickyHeader size="small">
             <TableHead>
-              <TableRow sx={{ bgcolor: '#f1f5f9' }}>
+              <TableRow sx={{ bgcolor: 'var(--rbg-bg-muted)' }}>
                 <TableCell sx={{ fontWeight: 700 }}>Date</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Name / Reason</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Day Type</TableCell>
@@ -269,7 +269,7 @@ export const HolidayManagerModal: React.FC<HolidayManagerModalProps> = ({
         </TableContainer>
       </DialogContent>
 
-      <DialogActions sx={{ px: 3, pb: 2.5, bgcolor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+      <DialogActions sx={{ px: 3, pb: 2.5, bgcolor: 'var(--rbg-bg-subtle)', borderTop: '1px solid var(--rbg-border)' }}>
         <Button onClick={onClose} variant="outlined" color="inherit" sx={{ textTransform: 'none' }}>
           Close
         </Button>

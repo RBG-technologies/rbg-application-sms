@@ -230,6 +230,15 @@ test('Super Admin /materials-admin and /staff-learning-hub render cleanly withou
   await expect(page.getByText('Leave Request')).toBeVisible();
   await expect(page.getByRole('button', { name: /View & Reply/i })).toBeVisible();
 
+  // Verify Light <-> Dark mode toggle and persistence across reload
+  await page.getByRole('button', { name: 'toggle color mode' }).click();
+  await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('dark');
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(11, 17, 32)');
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('dark');
+  await page.getByRole('button', { name: 'toggle color mode' }).click();
+  await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('light');
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/materials-admin', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { name: 'Material Management' })).toBeVisible();

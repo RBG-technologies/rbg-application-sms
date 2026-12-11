@@ -271,7 +271,7 @@ export const AttendancePage: React.FC = () => {
       {/* Header */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} mb={3} spacing={2}>
         <Box>
-          <Typography variant="h4" fontWeight={800} color="#0f172a" gutterBottom>
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)" gutterBottom>
             Attendance Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -286,7 +286,7 @@ export const AttendancePage: React.FC = () => {
             exclusive
             onChange={(_, val) => val && setActiveTab(val)}
             size="small"
-            sx={{ bgcolor: '#fff' }}
+            sx={{ bgcolor: 'var(--rbg-bg-surface)' }}
           >
             <ToggleButton value="DAILY" sx={{ textTransform: 'none', fontWeight: 600, px: 2, whiteSpace: 'nowrap' }}>
               Daily Attendance
@@ -301,7 +301,7 @@ export const AttendancePage: React.FC = () => {
             size="small"
             startIcon={<EventBusyIcon />}
             onClick={() => setHolidayModalOpen(true)}
-            sx={{ textTransform: 'none', bgcolor: '#fff', whiteSpace: 'nowrap' }}
+            sx={{ textTransform: 'none', bgcolor: 'var(--rbg-bg-surface)', whiteSpace: 'nowrap' }}
           >
             Holidays & Overrides
           </Button>
@@ -309,7 +309,7 @@ export const AttendancePage: React.FC = () => {
       </Stack>
 
       {/* Program Selector */}
-      <Card sx={{ mb: 3, borderRadius: 3, border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+      <Card sx={{ mb: 3, borderRadius: 3, border: '1px solid var(--rbg-border)', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
         <CardContent sx={{ p: 2 }}>
           <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', md: 'center' }} spacing={2}>
             {/* Program Type Tabs */}
@@ -323,7 +323,7 @@ export const AttendancePage: React.FC = () => {
                 }
               }}
               color="primary"
-              sx={{ bgcolor: '#f8fafc', width: { xs: '100%', sm: 'auto' }, flexWrap: { xs: 'wrap', sm: 'nowrap' } }}
+              sx={{ bgcolor: 'var(--rbg-bg-subtle)', width: { xs: '100%', sm: 'auto' }, flexWrap: { xs: 'wrap', sm: 'nowrap' } }}
             >
               <ToggleButton
                 value="MAIN_COURSE"
@@ -371,7 +371,7 @@ export const AttendancePage: React.FC = () => {
       </Card>
 
       {/* Filter Bar */}
-      <Card sx={{ mb: 3, borderRadius: 3, border: '1px solid #e2e8f0' }}>
+      <Card sx={{ mb: 3, borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
         <CardContent sx={{ p: 2.5 }}>
           <Grid container spacing={2} alignItems="center">
             {/* Course Selector */}
@@ -495,17 +495,17 @@ export const AttendancePage: React.FC = () => {
           {/* Summary Dashboard Cards */}
           <Grid container spacing={2} mb={3}>
             <Grid item xs={6} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2 }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={600}>
                   TOTAL STUDENTS
                 </Typography>
-                <Typography variant="h5" fontWeight={800} color="#0f172a" mt={0.5}>
+                <Typography variant="h5" fontWeight={800} color="var(--rbg-text-primary)" mt={0.5}>
                   {totalStudents}
                 </Typography>
               </Paper>
             </Grid>
             <Grid item xs={6} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f0fdf4', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-green)', borderRadius: 2 }}>
                 <Typography variant="caption" color="success.main" fontWeight={600}>
                   PRESENT TODAY
                 </Typography>
@@ -515,7 +515,7 @@ export const AttendancePage: React.FC = () => {
               </Paper>
             </Grid>
             <Grid item xs={6} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#fef2f2', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-red)', borderRadius: 2 }}>
                 <Typography variant="caption" color="error.main" fontWeight={600}>
                   ABSENT TODAY
                 </Typography>
@@ -525,7 +525,7 @@ export const AttendancePage: React.FC = () => {
               </Paper>
             </Grid>
             <Grid item xs={6} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#fffbeb', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-amber)', borderRadius: 2 }}>
                 <Typography variant="caption" color="warning.main" fontWeight={600}>
                   ON LEAVE
                 </Typography>
@@ -535,7 +535,7 @@ export const AttendancePage: React.FC = () => {
               </Paper>
             </Grid>
             <Grid item xs={12} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#eff6ff', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2 }}>
                 <Typography variant="caption" color="#1e40af" fontWeight={600}>
                   ATTENDANCE %
                 </Typography>
@@ -620,10 +620,10 @@ export const AttendancePage: React.FC = () => {
           </Stack>
 
           {/* Attendance Table */}
-          <TableContainer component={Card} sx={{ borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <TableContainer component={Card} sx={{ borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <Table size="medium">
               <TableHead>
-                <TableRow sx={{ bgcolor: '#f8fafc' }}>
+                <TableRow sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableCell sx={{ fontWeight: 700, width: 140 }}>Student ID</TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>Student Name</TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>Main Course</TableCell>

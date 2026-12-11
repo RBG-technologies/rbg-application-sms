@@ -63,11 +63,11 @@ export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
   };
 
   return (
-    <Card sx={{ borderRadius: 3, border: '1px solid #e2e8f0', mb: 4 }}>
+    <Card sx={{ borderRadius: 3, border: '1px solid var(--rbg-border)', mb: 4 }}>
       <CardContent sx={{ p: 2.5 }}>
         <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
           <HistoryIcon color="primary" />
-          <Typography variant="h6" fontWeight={700} color="#0f172a">
+          <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
             Recent Institute Activity
           </Typography>
         </Stack>
@@ -86,7 +86,7 @@ export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
                   <ListItemText
                     primary={
                       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" spacing={0.5}>
-                        <Typography variant="body2" fontWeight={600} color="#1e293b">
+                        <Typography variant="body2" fontWeight={600} color="var(--rbg-text-heading)">
                           {act.description || act.action}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
@@ -107,7 +107,7 @@ export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
             ))}
           </List>
         ) : (
-          <Box sx={{ p: 4, textAlign: 'center', bgcolor: '#f8fafc', borderRadius: 2 }}>
+          <Box sx={{ p: 4, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2 }}>
             <Typography variant="body2" color="text.secondary">
               No recent activity recorded yet.
             </Typography>

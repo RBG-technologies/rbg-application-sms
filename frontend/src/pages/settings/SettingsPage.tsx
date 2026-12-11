@@ -218,7 +218,7 @@ export const SettingsPage: React.FC = () => {
       <Box sx={{ mb: 3 }}>
         <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
           <SettingsIcon color="primary" sx={{ fontSize: 32 }} />
-          <Typography variant="h4" fontWeight={700} color="#0f172a">
+          <Typography variant="h4" fontWeight={700} color="var(--rbg-text-primary)">
             System Settings
           </Typography>
         </Stack>
@@ -257,7 +257,7 @@ export const SettingsPage: React.FC = () => {
           </Typography>
         </Paper>
       ) : (
-        <Paper elevation={0} sx={{ border: '1px solid #e2e8f0', borderRadius: 3, overflow: 'hidden' }}>
+        <Paper elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 3, overflow: 'hidden' }}>
           {/* Category Tabs */}
           <Tabs
             value={currentTab}
@@ -265,8 +265,8 @@ export const SettingsPage: React.FC = () => {
             variant="scrollable"
             scrollButtons="auto"
             sx={{
-              borderBottom: '1px solid #e2e8f0',
-              bgcolor: '#f8fafc',
+              borderBottom: '1px solid var(--rbg-border)',
+              bgcolor: 'var(--rbg-bg-subtle)',
               px: 2,
               '& .MuiTab-root': {
                 textTransform: 'none',
@@ -293,7 +293,7 @@ export const SettingsPage: React.FC = () => {
           <Box component="form" onSubmit={handleSubmit} sx={{ p: { xs: 2.5, md: 4 } }}>
             {currentCategory === 'Institute' && (
               <Box>
-                <Typography variant="h6" fontWeight={600} gutterBottom color="#1e293b">
+                <Typography variant="h6" fontWeight={600} gutterBottom color="var(--rbg-text-heading)">
                   Institute Information
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -364,14 +364,14 @@ export const SettingsPage: React.FC = () => {
 
             {currentCategory === 'Attendance' && (
               <Box>
-                <Typography variant="h6" fontWeight={600} gutterBottom color="#1e293b">
+                <Typography variant="h6" fontWeight={600} gutterBottom color="var(--rbg-text-heading)">
                   Attendance Rules & Thresholds
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
                   Configure the mandatory minimum percentage threshold evaluated by the Eligibility Engine and Reports.
                 </Typography>
 
-                <Card variant="outlined" sx={{ mb: 3, bgcolor: '#f0fdf4', borderColor: '#bbf7d0' }}>
+                <Card variant="outlined" sx={{ mb: 3, bgcolor: 'var(--rbg-bg-soft-green)', borderColor: '#bbf7d0' }}>
                   <CardContent>
                     <Stack direction="row" spacing={1.5} alignItems="flex-start">
                       <InfoOutlinedIcon sx={{ color: '#16a34a', mt: 0.2 }} />
@@ -410,14 +410,14 @@ export const SettingsPage: React.FC = () => {
 
             {currentCategory === 'Exams' && (
               <Box>
-                <Typography variant="h6" fontWeight={600} gutterBottom color="#1e293b">
+                <Typography variant="h6" fontWeight={600} gutterBottom color="var(--rbg-text-heading)">
                   Exam & Assessment Thresholds
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
                   Minimum score thresholds for placement and Job Guarantee evaluations.
                 </Typography>
 
-                <Card variant="outlined" sx={{ mb: 3, bgcolor: '#eff6ff', borderColor: '#bfdbfe' }}>
+                <Card variant="outlined" sx={{ mb: 3, bgcolor: 'var(--rbg-bg-soft-blue)', borderColor: '#bfdbfe' }}>
                   <CardContent>
                     <Stack direction="row" spacing={1.5} alignItems="flex-start">
                       <InfoOutlinedIcon sx={{ color: '#2563eb', mt: 0.2 }} />
@@ -455,7 +455,7 @@ export const SettingsPage: React.FC = () => {
 
             {currentCategory === 'Application' && (
               <Box>
-                <Typography variant="h6" fontWeight={600} gutterBottom color="#1e293b">
+                <Typography variant="h6" fontWeight={600} gutterBottom color="var(--rbg-text-heading)">
                   Application & System Defaults
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -565,8 +565,8 @@ export const SettingsPage: React.FC = () => {
             evaluations and report summaries:
           </DialogContentText>
           {Object.entries(pendingChanges).map(([key, change]) => (
-            <Paper key={key} variant="outlined" sx={{ p: 2, mb: 1.5, bgcolor: '#f8fafc', borderRadius: 2 }}>
-              <Typography variant="subtitle2" fontWeight={700} color="#0f172a">
+            <Paper key={key} variant="outlined" sx={{ p: 2, mb: 1.5, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2 }}>
+              <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-primary)">
                 {change.label}
               </Typography>
               <Stack direction="row" spacing={2} sx={{ mt: 0.5 }}>

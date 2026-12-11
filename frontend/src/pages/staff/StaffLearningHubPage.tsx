@@ -179,7 +179,7 @@ export const StaffLearningHubPage: React.FC<{ initialTab?: number }> = ({ initia
 
   return (
     <Box>
-      <Typography variant="h4" fontWeight={800} color="#0f172a" gutterBottom>
+      <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)" gutterBottom>
         Classes, Assignments & Support Desk
       </Typography>
       <Typography variant="body2" color="text.secondary" mb={3}>
@@ -188,8 +188,8 @@ export const StaffLearningHubPage: React.FC<{ initialTab?: number }> = ({ initia
 
       {alert && <Alert severity={alert.type} sx={{ mb: 2 }} onClose={() => setAlert(null)}>{alert.msg}</Alert>}
 
-      <Paper elevation={0} sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
-        <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ borderBottom: '1px solid #e2e8f0', px: 2 }}>
+      <Paper elevation={0} sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)' }}>
+        <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ borderBottom: '1px solid var(--rbg-border)', px: 2 }}>
           <Tab label="Upcoming Batch Classes" sx={{ textTransform: 'none', fontWeight: 600 }} />
           <Tab label="Assignments & Grading" sx={{ textTransform: 'none', fontWeight: 600 }} />
           <Tab label="Student Support Desk" sx={{ textTransform: 'none', fontWeight: 600 }} />
@@ -206,7 +206,7 @@ export const StaffLearningHubPage: React.FC<{ initialTab?: number }> = ({ initia
             </Stack>
             <TableContainer>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 700 }}>Topic</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>Batch</TableCell>
@@ -251,7 +251,7 @@ export const StaffLearningHubPage: React.FC<{ initialTab?: number }> = ({ initia
             </Stack>
             <TableContainer>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 700 }}>Assignment</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>Batch</TableCell>

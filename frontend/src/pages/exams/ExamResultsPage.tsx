@@ -129,7 +129,7 @@ export const ExamResultsPage: React.FC = () => {
           >
             Back to Exams
           </Button>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Exam Results & Submissions
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -178,7 +178,7 @@ export const ExamResultsPage: React.FC = () => {
             <Typography variant="caption" color="text.secondary" display="block">
               ASSIGNED
             </Typography>
-            <Typography variant="h5" fontWeight={800} color="#0f172a">
+            <Typography variant="h5" fontWeight={800} color="var(--rbg-text-primary)">
               {summary.totalStudents}
             </Typography>
           </Paper>
@@ -224,7 +224,7 @@ export const ExamResultsPage: React.FC = () => {
           </Paper>
         </Grid>
         <Grid item xs={6} sm={4} md={2}>
-          <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', borderRadius: 2, bgcolor: '#eff6ff' }}>
+          <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', borderRadius: 2, bgcolor: 'var(--rbg-bg-soft-blue)' }}>
             <Typography variant="caption" color="text.secondary" display="block">
               AVERAGE %
             </Typography>
@@ -238,7 +238,7 @@ export const ExamResultsPage: React.FC = () => {
       {/* Submissions Table */}
       <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
         <Table>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
+          <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
             <TableRow>
               <TableCell sx={{ fontWeight: 700, width: '15%' }}>Student ID</TableCell>
               <TableCell sx={{ fontWeight: 700, width: '25%' }}>Student Name</TableCell>
@@ -268,7 +268,7 @@ export const ExamResultsPage: React.FC = () => {
                   </Typography>
                 </TableCell>
                 <TableCell>
-                  <Typography variant="body2" fontWeight={600} color="#0f172a">
+                  <Typography variant="body2" fontWeight={600} color="var(--rbg-text-primary)">
                     {student.studentName}
                   </Typography>
                 </TableCell>

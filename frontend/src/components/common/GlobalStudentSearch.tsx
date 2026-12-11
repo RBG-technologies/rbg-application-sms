@@ -86,11 +86,11 @@ export const GlobalStudentSearch: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             borderRadius: 2,
-            border: '1px solid #cbd5e1',
-            bgcolor: '#f8fafc',
+            border: '1px solid var(--rbg-border-strong)',
+            bgcolor: 'var(--rbg-bg-subtle)',
             '&:focus-within': {
               borderColor: '#1e40af',
-              bgcolor: '#ffffff',
+              bgcolor: 'var(--rbg-bg-surface)',
               boxShadow: '0 0 0 2px rgba(30, 64, 175, 0.1)',
             },
           }}
@@ -107,7 +107,7 @@ export const GlobalStudentSearch: React.FC = () => {
               ml: 0.5,
               flex: 1,
               fontSize: '0.875rem',
-              color: '#0f172a',
+              color: 'var(--rbg-text-primary)',
             }}
           />
           {loading && <CircularProgress size={16} sx={{ mr: 0.5 }} />}
@@ -131,7 +131,7 @@ export const GlobalStudentSearch: React.FC = () => {
               maxHeight: 320,
               overflowY: 'auto',
               zIndex: 1400,
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--rbg-border)',
             }}
           >
             <List dense disablePadding>
@@ -142,14 +142,14 @@ export const GlobalStudentSearch: React.FC = () => {
                   sx={{
                     py: 1,
                     px: 1.5,
-                    borderBottom: '1px solid #f1f5f9',
-                    '&:hover': { bgcolor: '#eff6ff' },
+                    borderBottom: '1px solid var(--rbg-border)',
+                    '&:hover': { bgcolor: 'var(--rbg-bg-soft-blue)' },
                   }}
                 >
                   <ListItemText
                     primary={
                       <Stack direction="row" spacing={1} alignItems="center">
-                        <Typography variant="body2" fontWeight={700} color="#0f172a">
+                        <Typography variant="body2" fontWeight={700} color="var(--rbg-text-primary)">
                           {student.fullName}
                         </Typography>
                         <Chip
@@ -159,7 +159,7 @@ export const GlobalStudentSearch: React.FC = () => {
                             height: 20,
                             fontSize: '0.7rem',
                             fontWeight: 700,
-                            bgcolor: '#dbeafe',
+                            bgcolor: 'var(--rbg-bg-soft-blue)',
                             color: '#1e40af',
                           }}
                         />
@@ -189,7 +189,7 @@ export const GlobalStudentSearch: React.FC = () => {
               p: 2,
               borderRadius: 2,
               zIndex: 1400,
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--rbg-border)',
               textAlign: 'center',
             }}
           >

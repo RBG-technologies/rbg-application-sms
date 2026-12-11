@@ -35,7 +35,7 @@ export const DashboardKpiCard: React.FC<DashboardKpiCardProps> = ({
           <Typography variant="caption" fontWeight={600} color="text.secondary" textTransform="uppercase" letterSpacing={0.5}>
             {title}
           </Typography>
-          <Typography variant="h4" fontWeight={800} color="#0f172a" sx={{ my: 0.5, lineHeight: 1.1 }}>
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)" sx={{ my: 0.5, lineHeight: 1.1 }}>
             {value}
           </Typography>
           {subtitle && (
@@ -85,7 +85,7 @@ export const DashboardKpiCard: React.FC<DashboardKpiCardProps> = ({
       sx={{
         height: '100%',
         borderRadius: 3,
-        border: '1px solid #e2e8f0',
+        border: '1px solid var(--rbg-border)',
         boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
         transition: 'all 0.2s ease-in-out',
         '&:hover': onClick

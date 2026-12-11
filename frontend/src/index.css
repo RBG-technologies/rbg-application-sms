@@ -1,3 +1,39 @@
+:root {
+  --rbg-bg-app: #f8fafc;
+  --rbg-bg-surface: #ffffff;
+  --rbg-bg-subtle: #f8fafc;
+  --rbg-bg-muted: #f1f5f9;
+  --rbg-bg-soft-blue: #eff6ff;
+  --rbg-bg-soft-green: #f0fdf4;
+  --rbg-bg-soft-amber: #fefce8;
+  --rbg-bg-soft-red: #fef2f2;
+  --rbg-border: #e2e8f0;
+  --rbg-border-strong: #cbd5e1;
+  --rbg-text-primary: #0f172a;
+  --rbg-text-heading: #1e293b;
+  --rbg-text-secondary: #334155;
+  --rbg-text-muted: #475569;
+  --rbg-text-accent: #1e40af;
+}
+
+html[data-theme="dark"] {
+  --rbg-bg-app: #0b1120;
+  --rbg-bg-surface: #111827;
+  --rbg-bg-subtle: #1e293b;
+  --rbg-bg-muted: #1e293b;
+  --rbg-bg-soft-blue: rgba(59, 130, 246, 0.14);
+  --rbg-bg-soft-green: rgba(34, 197, 94, 0.14);
+  --rbg-bg-soft-amber: rgba(245, 158, 11, 0.14);
+  --rbg-bg-soft-red: rgba(239, 68, 68, 0.14);
+  --rbg-border: #1e293b;
+  --rbg-border-strong: #334155;
+  --rbg-text-primary: #f1f5f9;
+  --rbg-text-heading: #f8fafc;
+  --rbg-text-secondary: #cbd5e1;
+  --rbg-text-muted: #94a3b8;
+  --rbg-text-accent: #60a5fa;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,12 +42,13 @@
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: var(--rbg-bg-app);
+  color: var(--rbg-text-primary);
   min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Chrome/Edge/Safari Autofill Overrides: Light default, Dark only inside .dark-auth-form */
+/* Chrome/Edge/Safari Autofill Overrides */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -23,6 +60,10 @@ input:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
 }
 
+html[data-theme="dark"] input:-webkit-autofill,
+html[data-theme="dark"] input:-webkit-autofill:hover,
+html[data-theme="dark"] input:-webkit-autofill:focus,
+html[data-theme="dark"] input:-webkit-autofill:active,
 .dark-auth-form input:-webkit-autofill,
 .dark-auth-form input:-webkit-autofill:hover,
 .dark-auth-form input:-webkit-autofill:focus,
@@ -32,4 +73,22 @@ input:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   caret-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
+}
+
+@media print {
+  :root,
+  html[data-theme="dark"] {
+    --rbg-bg-app: #ffffff;
+    --rbg-bg-surface: #ffffff;
+    --rbg-bg-subtle: #f8fafc;
+    --rbg-bg-muted: #f1f5f9;
+    --rbg-bg-soft-blue: #eff6ff;
+    --rbg-border: #e2e8f0;
+    --rbg-border-strong: #cbd5e1;
+    --rbg-text-primary: #0f172a;
+    --rbg-text-heading: #1e293b;
+    --rbg-text-secondary: #334155;
+    --rbg-text-muted: #475569;
+    --rbg-text-accent: #1e40af;
+  }
 }

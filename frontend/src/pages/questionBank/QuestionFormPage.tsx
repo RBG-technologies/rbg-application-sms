@@ -283,7 +283,7 @@ export const QuestionFormPage: React.FC = () => {
         Back to Question Bank
       </Button>
 
-      <Typography variant="h5" fontWeight={700} color="#0f172a" mb={0.5}>
+      <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)" mb={0.5}>
         {isEdit ? 'Edit Question' : 'Create New Question'}
       </Typography>
       <Typography variant="body2" color="text.secondary" mb={3}>

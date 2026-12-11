@@ -99,7 +99,7 @@ export const StudentDashboardPage: React.FC = () => {
             p: 2,
             mb: 2.5,
             borderRadius: 2.5,
-            bgcolor: '#eff6ff',
+            bgcolor: 'var(--rbg-bg-soft-blue)',
             border: '1px solid #bfdbfe',
           }}
         >
@@ -125,7 +125,7 @@ export const StudentDashboardPage: React.FC = () => {
                   setPreviewStudentId(id);
                   setSearchParams({ studentId: String(id) });
                 }}
-                sx={{ minWidth: { xs: '100%', sm: 280 }, bgcolor: '#ffffff' }}
+                sx={{ minWidth: { xs: '100%', sm: 280 }, bgcolor: 'var(--rbg-bg-surface)' }}
               >
                 {overview.previewStudents.map((ps) => (
                   <MenuItem key={ps.studentId} value={ps.studentId}>
@@ -173,7 +173,7 @@ export const StudentDashboardPage: React.FC = () => {
               variant="contained"
               size="small"
               onClick={() => navigate(overview.previewMode && overview.studentId ? `/materials?studentId=${overview.studentId}` : '/materials')}
-              sx={{ bgcolor: '#ffffff', color: '#1e40af', fontWeight: 700, textTransform: 'none', '&:hover': { bgcolor: '#f1f5f9' } }}
+              sx={{ bgcolor: 'var(--rbg-bg-surface)', color: '#1e40af', fontWeight: 700, textTransform: 'none', '&:hover': { bgcolor: 'var(--rbg-bg-muted)' } }}
             >
               Browse Materials
             </Button>
@@ -184,13 +184,13 @@ export const StudentDashboardPage: React.FC = () => {
       {/* B. My Learning Overview (4 Clean Cards Only) */}
       <Grid container spacing={2.5} mb={3}>
         <Grid item xs={12} sm={6} lg={3}>
-          <Card elevation={0} sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0', height: '100%' }}>
+          <Card elevation={0} sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)', height: '100%' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
                 <Typography variant="caption" fontWeight={700} color="text.secondary">COURSE PROGRESS</Typography>
                 <MenuBookIcon color="primary" fontSize="small" />
               </Stack>
-              <Typography variant="h4" fontWeight={800} color="#0f172a">
+              <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
                 {overview.courseProgressPercentage}%
               </Typography>
               <LinearProgress
@@ -206,13 +206,13 @@ export const StudentDashboardPage: React.FC = () => {
         </Grid>
 
         <Grid item xs={12} sm={6} lg={3}>
-          <Card elevation={0} sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0', height: '100%' }}>
+          <Card elevation={0} sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)', height: '100%' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
                 <Typography variant="caption" fontWeight={700} color="text.secondary">ATTENDANCE</Typography>
                 <EventAvailableIcon sx={{ color: '#0d9488' }} fontSize="small" />
               </Stack>
-              <Typography variant="h4" fontWeight={800} color="#0f172a">
+              <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
                 {overview.attendancePercentage}%
               </Typography>
               <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
@@ -226,14 +226,14 @@ export const StudentDashboardPage: React.FC = () => {
           <Card
             elevation={0}
             onClick={() => navigate('/my-exams')}
-            sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0', height: '100%', cursor: 'pointer', '&:hover': { borderColor: '#3b82f6' } }}
+            sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)', height: '100%', cursor: 'pointer', '&:hover': { borderColor: '#3b82f6' } }}
           >
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
                 <Typography variant="caption" fontWeight={700} color="text.secondary">UPCOMING EXAMS</Typography>
                 <QuizIcon sx={{ color: '#0284c7' }} fontSize="small" />
               </Stack>
-              <Typography variant="h4" fontWeight={800} color="#0f172a">
+              <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
                 {overview.upcomingExamsCount}
               </Typography>
               <Typography variant="caption" color="primary" fontWeight={600} sx={{ display: 'block', mt: 1 }}>
@@ -247,14 +247,14 @@ export const StudentDashboardPage: React.FC = () => {
           <Card
             elevation={0}
             onClick={() => navigate('/my-assignments')}
-            sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0', height: '100%', cursor: 'pointer', '&:hover': { borderColor: '#3b82f6' } }}
+            sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)', height: '100%', cursor: 'pointer', '&:hover': { borderColor: '#3b82f6' } }}
           >
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
                 <Typography variant="caption" fontWeight={700} color="text.secondary">PENDING ASSIGNMENTS</Typography>
                 <AssignmentIcon sx={{ color: '#d97706' }} fontSize="small" />
               </Stack>
-              <Typography variant="h4" fontWeight={800} color="#0f172a">
+              <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
                 {overview.pendingAssignmentsCount}
               </Typography>
               <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
@@ -268,9 +268,9 @@ export const StudentDashboardPage: React.FC = () => {
       <Grid container spacing={3}>
         {/* C. Recent Materials + Continue Learning */}
         <Grid item xs={12} lg={7}>
-          <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0', mb: 3 }}>
+          <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid var(--rbg-border)', mb: 3 }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
-              <Typography variant="h6" fontWeight={700} color="#0f172a">
+              <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                 Recent Materials
               </Typography>
               <Button size="small" onClick={() => navigate('/materials')} sx={{ textTransform: 'none', fontWeight: 600 }}>
@@ -288,7 +288,7 @@ export const StudentDashboardPage: React.FC = () => {
                   <Stack key={m.id} direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={1.5} py={0.5}>
                     <Box sx={{ minWidth: 0 }}>
                       <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-                        <Typography variant="subtitle2" fontWeight={700} color="#0f172a">
+                        <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-primary)">
                           {m.title}
                         </Typography>
                         {m.isNew && <Chip size="small" label="NEW" color="info" sx={{ height: 20, fontSize: '0.68rem', fontWeight: 700 }} />}
@@ -319,8 +319,8 @@ export const StudentDashboardPage: React.FC = () => {
           </Paper>
 
           {/* Recently Viewed / Continue Learning + Topic Progress */}
-          <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
-            <Typography variant="h6" fontWeight={700} color="#0f172a" mb={1.5}>
+          <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid var(--rbg-border)' }}>
+            <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" mb={1.5}>
               My Learning Progress & Continue Learning
             </Typography>
             {overview.completedTopics.length > 0 || overview.pendingTopics.length > 0 ? (
@@ -341,7 +341,7 @@ export const StudentDashboardPage: React.FC = () => {
             ) : (
               <Stack spacing={1.25}>
                 {overview.recentlyViewedMaterials.slice(0, 4).map((m) => (
-                  <Stack key={m.id} direction="row" justifyContent="space-between" alignItems="center" sx={{ p: 1.25, borderRadius: 2, bgcolor: '#f8fafc' }}>
+                  <Stack key={m.id} direction="row" justifyContent="space-between" alignItems="center" sx={{ p: 1.25, borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
                     <Box sx={{ minWidth: 0 }}>
                       <Typography variant="body2" fontWeight={700} noWrap>{m.title}</Typography>
                       <Typography variant="caption" color="text.secondary">
@@ -360,13 +360,13 @@ export const StudentDashboardPage: React.FC = () => {
 
         {/* D. Upcoming Classes & E. Recent Announcements + Exam Trend */}
         <Grid item xs={12} lg={5}>
-          <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0', mb: 3 }}>
-            <Typography variant="h6" fontWeight={700} color="#0f172a" mb={1.5}>
+          <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid var(--rbg-border)', mb: 3 }}>
+            <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" mb={1.5}>
               Upcoming Classes
             </Typography>
             {overview.upcomingClasses.length === 0 ? (
-              <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: '#f8fafc' }}>
-                <Typography variant="body2" fontWeight={600} color="#0f172a">
+              <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
+                <Typography variant="body2" fontWeight={600} color="var(--rbg-text-primary)">
                   {overview.batchName ? `Batch #${overview.batchNumber} Regular Schedule` : 'Batch Schedule'}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
@@ -377,7 +377,7 @@ export const StudentDashboardPage: React.FC = () => {
             ) : (
               <Stack spacing={1.5}>
                 {overview.upcomingClasses.map((cls) => (
-                  <Box key={cls.id} sx={{ p: 1.5, borderRadius: 2, border: '1px solid #e2e8f0' }}>
+                  <Box key={cls.id} sx={{ p: 1.5, borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
                     <Typography variant="subtitle2" fontWeight={700}>{cls.topic}</Typography>
                     <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
                       {cls.sessionDate} · {cls.startTime} - {cls.endTime} · Trainer: {cls.trainerName || overview.trainerName || 'Faculty'}
@@ -401,11 +401,11 @@ export const StudentDashboardPage: React.FC = () => {
             )}
           </Paper>
 
-          <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0', mb: 3 }}>
+          <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid var(--rbg-border)', mb: 3 }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
               <Stack direction="row" spacing={1} alignItems="center">
                 <CampaignIcon color="primary" fontSize="small" />
-                <Typography variant="h6" fontWeight={700} color="#0f172a">Recent Announcements</Typography>
+                <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">Recent Announcements</Typography>
               </Stack>
               <Button size="small" onClick={() => navigate('/announcements')} sx={{ textTransform: 'none' }}>View All</Button>
             </Stack>
@@ -414,7 +414,7 @@ export const StudentDashboardPage: React.FC = () => {
             ) : (
               <Stack spacing={1.25}>
                 {overview.recentAnnouncements.map((a) => (
-                  <Box key={a.id} sx={{ p: 1.5, borderRadius: 2, bgcolor: '#f8fafc', borderLeft: '3px solid #1e40af' }}>
+                  <Box key={a.id} sx={{ p: 1.5, borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)', borderLeft: '3px solid #1e40af' }}>
                     <Typography variant="subtitle2" fontWeight={700}>{a.title}</Typography>
                     <Typography variant="caption" color="text.secondary">{a.message}</Typography>
                   </Box>
@@ -424,7 +424,7 @@ export const StudentDashboardPage: React.FC = () => {
           </Paper>
 
           {overview.examPerformanceTrends.length > 0 && (
-            <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+            <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid var(--rbg-border)' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
                 <Stack direction="row" spacing={1} alignItems="center">
                   <TrendingUpIcon color="primary" fontSize="small" />

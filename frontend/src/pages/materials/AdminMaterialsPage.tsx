@@ -415,7 +415,7 @@ export const AdminMaterialsPage: React.FC = () => {
     <Box>
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2} mb={3}>
         <Box>
-          <Typography variant="h4" fontWeight={800} color="#0f172a">
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
             Material Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -451,15 +451,15 @@ export const AdminMaterialsPage: React.FC = () => {
       {/* KPI Strip */}
       <Grid container spacing={2} mb={3}>
         <Grid item xs={6} md={3}>
-          <Card elevation={0} sx={{ border: '1px solid #e2e8f0', borderRadius: 2.5 }}>
+          <Card elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2.5 }}>
             <CardContent sx={{ p: 2 }}>
               <Typography variant="caption" color="text.secondary" fontWeight={700}>TOTAL MATERIALS</Typography>
-              <Typography variant="h4" fontWeight={800} color="#0f172a">{total}</Typography>
+              <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">{total}</Typography>
             </CardContent>
           </Card>
         </Grid>
         <Grid item xs={6} md={3}>
-          <Card elevation={0} sx={{ border: '1px solid #e2e8f0', borderRadius: 2.5 }}>
+          <Card elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2.5 }}>
             <CardContent sx={{ p: 2 }}>
               <Typography variant="caption" color="text.secondary" fontWeight={700}>PUBLISHED (PAGE)</Typography>
               <Typography variant="h4" fontWeight={800} color="#16a34a">{publishedCount}</Typography>
@@ -467,7 +467,7 @@ export const AdminMaterialsPage: React.FC = () => {
           </Card>
         </Grid>
         <Grid item xs={6} md={3}>
-          <Card elevation={0} sx={{ border: '1px solid #e2e8f0', borderRadius: 2.5 }}>
+          <Card elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2.5 }}>
             <CardContent sx={{ p: 2 }}>
               <Typography variant="caption" color="text.secondary" fontWeight={700}>STUDENT VIEWS</Typography>
               <Typography variant="h4" fontWeight={800} color="#1e40af">{totalViewsCount}</Typography>
@@ -475,7 +475,7 @@ export const AdminMaterialsPage: React.FC = () => {
           </Card>
         </Grid>
         <Grid item xs={6} md={3}>
-          <Card elevation={0} sx={{ border: '1px solid #e2e8f0', borderRadius: 2.5 }}>
+          <Card elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2.5 }}>
             <CardContent sx={{ p: 2 }}>
               <Typography variant="caption" color="text.secondary" fontWeight={700}>CATEGORIES</Typography>
               <Typography variant="h4" fontWeight={800} color="#0d9488">{categories.length}</Typography>
@@ -484,8 +484,8 @@ export const AdminMaterialsPage: React.FC = () => {
         </Grid>
       </Grid>
 
-      <Paper elevation={0} sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0', mb: 3 }}>
-        <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ borderBottom: '1px solid #e2e8f0', px: 2 }}>
+      <Paper elevation={0} sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)', mb: 3 }}>
+        <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ borderBottom: '1px solid var(--rbg-border)', px: 2 }}>
           <Tab label="Materials Library" sx={{ textTransform: 'none', fontWeight: 600 }} />
           <Tab icon={<HistoryIcon fontSize="small" />} iconPosition="start" label="Student Access & View Logs" sx={{ textTransform: 'none', fontWeight: 600 }} />
           <Tab label="Categories" sx={{ textTransform: 'none', fontWeight: 600 }} />
@@ -555,7 +555,7 @@ export const AdminMaterialsPage: React.FC = () => {
 
             <TableContainer>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 700 }}>Material Name</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>Course</TableCell>
@@ -575,7 +575,7 @@ export const AdminMaterialsPage: React.FC = () => {
                     materials.map((m) => (
                       <TableRow key={m.id} hover>
                         <TableCell>
-                          <Typography variant="body2" fontWeight={700} color="#0f172a">{m.title}</Typography>
+                          <Typography variant="body2" fontWeight={700} color="var(--rbg-text-primary)">{m.title}</Typography>
                           <Typography variant="caption" color="text.secondary">
                             {m.subject || 'General'} {m.topic ? `· ${m.topic}` : ''} · v{m.version} ({formatSize(m.fileSize)}) · {m.viewCount || 0} views
                           </Typography>
@@ -660,7 +660,7 @@ export const AdminMaterialsPage: React.FC = () => {
             </Stack>
             <TableContainer>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 700 }}>Viewed At</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>Material</TableCell>

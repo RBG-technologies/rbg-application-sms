@@ -121,7 +121,7 @@ export const ExamPreviewPage: React.FC = () => {
         <CardContent sx={{ p: 3 }}>
           <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2}>
             <Box>
-              <Typography variant="h5" fontWeight={800} color="#0f172a">
+              <Typography variant="h5" fontWeight={800} color="var(--rbg-text-primary)">
                 {exam.examName}
               </Typography>
               <Typography variant="body2" color="text.secondary" mt={0.5}>
@@ -165,7 +165,7 @@ export const ExamPreviewPage: React.FC = () => {
       </Card>
 
       {/* Questions Preview List */}
-      <Typography variant="h6" fontWeight={700} color="#0f172a" mb={2}>
+      <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" mb={2}>
         Questions Preview ({exam.questions?.length || 0})
       </Typography>
 
@@ -178,7 +178,7 @@ export const ExamPreviewPage: React.FC = () => {
       ) : (
         <Stack spacing={2.5}>
           {exam.questions.map((q, idx) => (
-            <Card key={q.id} sx={{ borderRadius: 2, border: '1px solid #e2e8f0' }}>
+            <Card key={q.id} sx={{ borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
               <CardContent sx={{ p: 3 }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1.5}>
                   <Stack direction="row" spacing={1.5} alignItems="center">
@@ -191,7 +191,7 @@ export const ExamPreviewPage: React.FC = () => {
                   </Typography>
                 </Stack>
 
-                <Typography variant="body1" fontWeight={600} color="#0f172a" paragraph>
+                <Typography variant="body1" fontWeight={600} color="var(--rbg-text-primary)" paragraph>
                   {q.questionText}
                 </Typography>
 
@@ -232,7 +232,7 @@ export const ExamPreviewPage: React.FC = () => {
 
                 {/* Descriptive evaluation guide */}
                 {q.evaluationGuide && (
-                  <Box sx={{ mt: 2, p: 2, bgcolor: '#f8fafc', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
+                  <Box sx={{ mt: 2, p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
                     <Typography variant="caption" fontWeight={700} color="#1e40af" display="block">
                       TRAINER EVALUATION CRITERIA
                     </Typography>
@@ -244,7 +244,7 @@ export const ExamPreviewPage: React.FC = () => {
 
                 {/* Explanation */}
                 {q.explanation && (
-                  <Box sx={{ mt: 1.5, p: 2, bgcolor: '#eff6ff', borderRadius: 2, borderLeft: '4px solid #3b82f6' }}>
+                  <Box sx={{ mt: 1.5, p: 2, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2, borderLeft: '4px solid #3b82f6' }}>
                     <Typography variant="caption" fontWeight={700} color="#1d4ed8" display="block">
                       EXPLANATION
                     </Typography>

@@ -247,7 +247,7 @@ export const CreateFeePage: React.FC = () => {
           <ArrowBackIcon />
         </IconButton>
         <Box>
-          <Typography variant="h4" fontWeight={800} color="#0f172a">
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
             Create Student Fee
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -403,7 +403,7 @@ export const CreateFeePage: React.FC = () => {
               </Grid>
 
               <Grid item xs={12} sm={4}>
-                <Card sx={{ bgcolor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 2 }}>
+                <Card sx={{ bgcolor: 'var(--rbg-bg-soft-blue)', border: '1px solid #bfdbfe', borderRadius: 2 }}>
                   <CardContent sx={{ py: 1.5 }}>
                     <Typography variant="caption" color="text.secondary" fontWeight={700}>
                       FINAL PAYABLE AMOUNT
@@ -469,9 +469,9 @@ export const CreateFeePage: React.FC = () => {
               </Stack>
             </Stack>
 
-            <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2, mb: 2 }}>
+            <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2, mb: 2 }}>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 700, width: 80 }}>#</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>Due Date *</TableCell>

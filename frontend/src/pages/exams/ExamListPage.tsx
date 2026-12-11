@@ -146,7 +146,7 @@ export const ExamListPage: React.FC = () => {
   const getStatusChip = (status: OnlineExamStatus) => {
     switch (status) {
       case 'DRAFT':
-        return <Chip label="Draft" size="small" sx={{ bgcolor: '#f1f5f9', color: '#475569', fontWeight: 600 }} />;
+        return <Chip label="Draft" size="small" sx={{ bgcolor: 'var(--rbg-bg-muted)', color: 'var(--rbg-text-muted)', fontWeight: 600 }} />;
       case 'PUBLISHED':
       case 'ACTIVE':
         return <Chip label="Published" size="small" color="primary" sx={{ fontWeight: 600 }} />;
@@ -166,7 +166,7 @@ export const ExamListPage: React.FC = () => {
       {/* Header */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} mb={3}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Online Examinations
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -291,7 +291,7 @@ export const ExamListPage: React.FC = () => {
       {/* Exam Table */}
       <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
         <Table>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
+          <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
             <TableRow>
               <TableCell sx={{ fontWeight: 700, width: '4%' }}>#</TableCell>
               <TableCell sx={{ fontWeight: 700, width: '25%' }}>Exam Name</TableCell>
@@ -341,7 +341,7 @@ export const ExamListPage: React.FC = () => {
                 <TableRow key={exam.id} hover>
                   <TableCell>{page * 10 + idx + 1}</TableCell>
                   <TableCell>
-                    <Typography variant="body2" fontWeight={700} color="#0f172a">
+                    <Typography variant="body2" fontWeight={700} color="var(--rbg-text-primary)">
                       {exam.examName}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">

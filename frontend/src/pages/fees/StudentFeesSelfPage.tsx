@@ -97,7 +97,7 @@ export const StudentFeesSelfPage: React.FC = () => {
       {/* Header */}
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
         <Box>
-          <Typography variant="h4" fontWeight={800} color="#0f172a">
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
             My Fees & Payments
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -117,7 +117,7 @@ export const StudentFeesSelfPage: React.FC = () => {
                   <Typography variant="caption" color="text.secondary" fontWeight={700}>
                     TOTAL FEES PAYABLE
                   </Typography>
-                  <Typography variant="h5" fontWeight={800} color="#1e293b" sx={{ mt: 0.5 }}>
+                  <Typography variant="h5" fontWeight={800} color="var(--rbg-text-heading)" sx={{ mt: 0.5 }}>
                     {formatCurrency(profile.totalFees)}
                   </Typography>
                 </Box>
@@ -180,9 +180,9 @@ export const StudentFeesSelfPage: React.FC = () => {
           <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
             Fee Breakdown
           </Typography>
-          <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+          <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
             <Table size="small">
-              <TableHead sx={{ bgcolor: '#f8fafc' }}>
+              <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <TableRow>
                   <TableCell sx={{ fontWeight: 700 }}>Fee Type</TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>Description</TableCell>
@@ -234,9 +234,9 @@ export const StudentFeesSelfPage: React.FC = () => {
               No payments have been recorded yet.
             </Typography>
           ) : (
-            <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+            <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 700 }}>Receipt #</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>Payment Date</TableCell>

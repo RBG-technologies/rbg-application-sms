@@ -114,7 +114,7 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
-      <DialogTitle sx={{ m: 0, p: 2.5, bgcolor: '#0f172a', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <DialogTitle sx={{ m: 0, p: 2.5, bgcolor: 'var(--rbg-text-primary)', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="h6" fontWeight={700} sx={{ color: '#fff' }}>
           Bulk Student Import (Excel .xlsx)
         </Typography>
@@ -123,7 +123,7 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
         </IconButton>
       </DialogTitle>
 
-      <DialogContent dividers sx={{ p: 3, bgcolor: '#f8fafc' }}>
+      <DialogContent dividers sx={{ p: 3, bgcolor: 'var(--rbg-bg-subtle)' }}>
         <Stack spacing={3}>
           {errorMsg && (
             <Alert severity="error" onClose={() => setErrorMsg(null)}>
@@ -158,7 +158,7 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
 
           {/* Step 1 & 2: Template download and upload */}
           {!importResult && (
-            <Paper sx={{ p: 3, borderRadius: 2, border: '1px solid #e2e8f0', bgcolor: '#ffffff' }}>
+            <Paper sx={{ p: 3, borderRadius: 2, border: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-surface)' }}>
               <Typography variant="subtitle1" fontWeight={700} gutterBottom>
                 Step 1: Download Standard Template
               </Typography>
@@ -174,7 +174,7 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
                 {downloadingTemplate ? 'Downloading...' : 'Download Import Template (.xlsx)'}
               </Button>
 
-              <Box sx={{ my: 3, borderTop: '1px solid #f1f5f9' }} />
+              <Box sx={{ my: 3, borderTop: '1px solid var(--rbg-border)' }} />
 
               <Typography variant="subtitle1" fontWeight={700} gutterBottom>
                 Step 2: Upload Excel File for Server-Side Validation
@@ -220,7 +220,7 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
 
           {/* Validation & Preview Section */}
           {preview && !importResult && (
-            <Paper sx={{ p: 3, borderRadius: 2, border: '1px solid #e2e8f0', bgcolor: '#ffffff' }}>
+            <Paper sx={{ p: 3, borderRadius: 2, border: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-surface)' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                 <Typography variant="subtitle1" fontWeight={700}>
                   Validation Summary
@@ -323,8 +323,8 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
         </Stack>
       </DialogContent>
 
-      <DialogActions sx={{ p: 2, bgcolor: '#f8fafc' }}>
-        <Button onClick={handleClose} variant="contained" sx={{ bgcolor: '#0f172a' }}>
+      <DialogActions sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
+        <Button onClick={handleClose} variant="contained" sx={{ bgcolor: 'var(--rbg-text-primary)' }}>
           Close
         </Button>
       </DialogActions>

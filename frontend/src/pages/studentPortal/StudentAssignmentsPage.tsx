@@ -61,7 +61,7 @@ export const StudentAssignmentsPage: React.FC = () => {
 
   return (
     <Box>
-      <Typography variant="h4" fontWeight={800} color="#0f172a" gutterBottom>
+      <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)" gutterBottom>
         My Assignments
       </Typography>
       <Typography variant="body2" color="text.secondary" mb={3}>
@@ -73,17 +73,17 @@ export const StudentAssignmentsPage: React.FC = () => {
       {loading ? (
         <Box sx={{ py: 6, textAlign: 'center' }}><CircularProgress /></Box>
       ) : assignments.length === 0 ? (
-        <Card elevation={0} sx={{ p: 4, border: '1px solid #e2e8f0', borderRadius: 2.5, textAlign: 'center' }}>
+        <Card elevation={0} sx={{ p: 4, border: '1px solid var(--rbg-border)', borderRadius: 2.5, textAlign: 'center' }}>
           <Typography color="text.secondary">No assignments published for your batch yet.</Typography>
         </Card>
       ) : (
         <Grid container spacing={2.5}>
           {assignments.map((a) => (
             <Grid item xs={12} md={6} key={a.id}>
-              <Card elevation={0} sx={{ border: '1px solid #e2e8f0', borderRadius: 2.5, height: '100%' }}>
+              <Card elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2.5, height: '100%' }}>
                 <CardContent sx={{ p: 2.5 }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1}>
-                    <Typography variant="h6" fontWeight={700} color="#0f172a">{a.assignmentName}</Typography>
+                    <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">{a.assignmentName}</Typography>
                     <Chip
                       size="small"
                       label={a.submissionStatus || 'PENDING'}
@@ -97,7 +97,7 @@ export const StudentAssignmentsPage: React.FC = () => {
                   <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
                     Due Date: {a.dueDate} · Max Marks: {a.maxMarks}
                   </Typography>
-                  {a.description && <Typography variant="body2" color="#334155" mb={2}>{a.description}</Typography>}
+                  {a.description && <Typography variant="body2" color="var(--rbg-text-secondary)" mb={2}>{a.description}</Typography>}
 
                   {a.marks != null && (
                     <Alert severity="success" sx={{ mb: 2 }}>

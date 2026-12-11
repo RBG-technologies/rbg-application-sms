@@ -93,12 +93,12 @@ export const DashboardFilterBar: React.FC<DashboardFilterBarProps> = ({
   const selectedBatchNumber = batches.find((b) => b.id === filter.batchId)?.batchNumber;
 
   return (
-    <Card sx={{ mb: 3, borderRadius: 3, border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+    <Card sx={{ mb: 3, borderRadius: 3, border: '1px solid var(--rbg-border)', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
       <CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} mb={2} spacing={1}>
           <Stack direction="row" spacing={1} alignItems="center">
             <FilterAltIcon color="primary" fontSize="small" />
-            <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+            <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)">
               Operational Filters
             </Typography>
             {activeFiltersCount > 0 && (
@@ -240,7 +240,7 @@ export const DashboardFilterBar: React.FC<DashboardFilterBarProps> = ({
 
         {/* Filter status banner if filtered */}
         {(selectedCourseName || selectedBatchNumber) && (
-          <Box sx={{ mt: 2, pt: 1.5, borderTop: '1px dashed #e2e8f0' }}>
+          <Box sx={{ mt: 2, pt: 1.5, borderTop: '1px dashed var(--rbg-border)' }}>
             <Typography variant="caption" color="text.secondary" fontWeight={500}>
               Dashboard filtered by:{' '}
               <strong>

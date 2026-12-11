@@ -79,7 +79,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle sx={{ m: 0, p: 2.5, bgcolor: '#0f172a', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <DialogTitle sx={{ m: 0, p: 2.5, bgcolor: 'var(--rbg-text-primary)', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Stack direction="row" spacing={1.5} alignItems="center">
           <GroupsIcon sx={{ color: '#38bdf8' }} />
           <Box>
@@ -98,7 +98,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
         </IconButton>
       </DialogTitle>
 
-      <DialogContent dividers sx={{ p: 3, bgcolor: '#f8fafc' }}>
+      <DialogContent dividers sx={{ p: 3, bgcolor: 'var(--rbg-bg-subtle)' }}>
         {loading ? (
           <Box sx={{ py: 8, textAlign: 'center' }}>
             <CircularProgress size={44} />
@@ -113,7 +113,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
         ) : data ? (
           <Stack spacing={3}>
             {/* Batch Header Overview */}
-            <Paper sx={{ p: 2.5, borderRadius: 2, border: '1px solid #e2e8f0' }}>
+            <Paper sx={{ p: 2.5, borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
               <Grid container spacing={2} alignItems="center">
                 <Grid item xs={12} sm={4}>
                   <Typography variant="caption" color="text.secondary" fontWeight={700}>
@@ -122,7 +122,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
                   <Typography variant="h5" fontWeight={800} color="#1e40af">
                     Batch #{data.batchNumber}
                   </Typography>
-                  <Typography variant="body2" fontWeight={600} color="#334155">
+                  <Typography variant="body2" fontWeight={600} color="var(--rbg-text-secondary)">
                     {data.batchName}
                   </Typography>
                 </Grid>
@@ -150,7 +150,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
                   <Typography variant="caption" color="text.secondary" fontWeight={700}>
                     SCHEDULE & STATUS
                   </Typography>
-                  <Typography variant="body2" fontWeight={600} color="#334155">
+                  <Typography variant="body2" fontWeight={600} color="var(--rbg-text-secondary)">
                     {data.timing}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -169,9 +169,9 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
             </Paper>
 
             {/* Capacity & Seat Occupancy */}
-            <Paper sx={{ p: 2.5, borderRadius: 2, border: '1px solid #e2e8f0', bgcolor: '#ffffff' }}>
+            <Paper sx={{ p: 2.5, borderRadius: 2, border: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-surface)' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                <Typography variant="subtitle2" fontWeight={700} color="#1e293b" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-heading)" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <TrendingUpIcon color="primary" fontSize="small" />
                   Batch Capacity & Seat Occupancy
                 </Typography>
@@ -207,14 +207,14 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
             <Grid container spacing={2}>
               {/* Trainer */}
               <Grid item xs={12} sm={6} md={3}>
-                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%', bgcolor: '#ffffff' }}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%', bgcolor: 'var(--rbg-bg-surface)' }}>
                   <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
                     <PersonIcon color="primary" fontSize="small" />
                     <Typography variant="caption" fontWeight={700} color="text.secondary">
                       TRAINER
                     </Typography>
                   </Stack>
-                  <Typography variant="subtitle2" fontWeight={700} color="#0f172a">
+                  <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-primary)">
                     {data.trainerName || data.trainerUserName || 'Unassigned'}
                   </Typography>
                   <Typography variant="caption" color="text.secondary" sx={{ display: 'block', wordBreak: 'break-all' }}>
@@ -225,7 +225,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
 
               {/* Attendance */}
               <Grid item xs={12} sm={6} md={3}>
-                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%', bgcolor: '#ffffff' }}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%', bgcolor: 'var(--rbg-bg-surface)' }}>
                   <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
                     <EventAvailableIcon color="info" fontSize="small" />
                     <Typography variant="caption" fontWeight={700} color="text.secondary">
@@ -243,7 +243,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
 
               {/* Exam Average */}
               <Grid item xs={12} sm={6} md={3}>
-                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%', bgcolor: '#ffffff' }}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%', bgcolor: 'var(--rbg-bg-surface)' }}>
                   <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
                     <AssessmentIcon color="secondary" fontSize="small" />
                     <Typography variant="caption" fontWeight={700} color="text.secondary">
@@ -261,7 +261,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
 
               {/* Total Fee Collection */}
               <Grid item xs={12} sm={6} md={3}>
-                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%', bgcolor: '#ffffff' }}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%', bgcolor: 'var(--rbg-bg-surface)' }}>
                   <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
                     <PaymentsIcon color="success" fontSize="small" />
                     <Typography variant="caption" fontWeight={700} color="text.secondary">
@@ -279,8 +279,8 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
             </Grid>
 
             {/* Enrolled Students Roster */}
-            <Paper sx={{ p: 2.5, borderRadius: 2, border: '1px solid #e2e8f0', bgcolor: '#ffffff' }}>
-              <Typography variant="subtitle1" fontWeight={700} color="#0f172a" sx={{ mb: 2 }}>
+            <Paper sx={{ p: 2.5, borderRadius: 2, border: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-surface)' }}>
+              <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" sx={{ mb: 2 }}>
                 Enrolled Student Roster ({data.students ? data.students.length : 0})
               </Typography>
               {(!data.students || data.students.length === 0) ? (
@@ -349,8 +349,8 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
         ) : null}
       </DialogContent>
 
-      <DialogActions sx={{ p: 2, bgcolor: '#f8fafc' }}>
-        <Button onClick={onClose} variant="contained" sx={{ bgcolor: '#0f172a' }}>
+      <DialogActions sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
+        <Button onClick={onClose} variant="contained" sx={{ bgcolor: 'var(--rbg-text-primary)' }}>
           Close
         </Button>
       </DialogActions>

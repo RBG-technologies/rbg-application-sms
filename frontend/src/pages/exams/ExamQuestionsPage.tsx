@@ -210,7 +210,7 @@ export const ExamQuestionsPage: React.FC = () => {
           p: 3,
           mb: 3,
           borderRadius: 2,
-          bgcolor: '#0f172a',
+          bgcolor: 'var(--rbg-text-primary)',
           color: '#ffffff',
           display: 'flex',
           flexWrap: 'wrap',
@@ -301,7 +301,7 @@ export const ExamQuestionsPage: React.FC = () => {
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
                 <Box>
-                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+                  <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)">
                     Selected Questions ({selectedQuestions.length})
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -329,7 +329,7 @@ export const ExamQuestionsPage: React.FC = () => {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        '&:hover': { bgcolor: '#f8fafc' },
+                        '&:hover': { bgcolor: 'var(--rbg-bg-subtle)' },
                       }}
                     >
                       <Stack direction="row" alignItems="center" spacing={1.5} sx={{ minWidth: 0, flexGrow: 1 }}>
@@ -382,7 +382,7 @@ export const ExamQuestionsPage: React.FC = () => {
         <Grid item xs={12} lg={6}>
           <Card sx={{ borderRadius: 2, height: '100%' }}>
             <CardContent sx={{ p: 2.5 }}>
-              <Typography variant="subtitle1" fontWeight={700} color="#0f172a" mb={1}>
+              <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" mb={1}>
                 Available Questions in Bank ({exam?.courseName})
               </Typography>
 

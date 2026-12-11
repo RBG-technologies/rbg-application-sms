@@ -205,7 +205,7 @@ export const StudentListPage: React.FC = () => {
       {/* Header */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} mb={3} gap={2}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Student Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -351,16 +351,16 @@ export const StudentListPage: React.FC = () => {
       {/* Student Table */}
       <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
         <Table>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
+          <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
             <TableRow>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Student ID</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Full Name</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Contact</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Course & Batch</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Qualification</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Job Guarantee</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Status</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }} align="right">
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Student ID</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Full Name</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Contact</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Course & Batch</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Qualification</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Job Guarantee</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Status</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }} align="right">
                 Actions
               </TableCell>
             </TableRow>
@@ -409,7 +409,7 @@ export const StudentListPage: React.FC = () => {
                       </Tooltip>
                     </Stack>
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 600, color: '#1e293b' }}>
+                  <TableCell sx={{ fontWeight: 600, color: 'var(--rbg-text-heading)' }}>
                     {student.fullName}
                   </TableCell>
                   <TableCell>

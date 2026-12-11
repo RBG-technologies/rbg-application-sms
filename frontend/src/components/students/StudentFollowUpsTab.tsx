@@ -166,7 +166,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
           <CardContent sx={{ p: 3 }}>
             <Stack direction="row" spacing={1.5} alignItems="center" mb={1}>
               <LockOutlinedIcon sx={{ color: '#6366f1' }} />
-              <Typography variant="h6" fontWeight={700} color="#0f172a">
+              <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                 Internal Staff Notes
               </Typography>
             </Stack>
@@ -175,7 +175,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
             </Typography>
 
             {/* Note input box */}
-            <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: '#f8fafc', mb: 3 }}>
+            <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)', mb: 3 }}>
               <TextField
                 multiline
                 rows={3}
@@ -183,7 +183,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
                 placeholder="Write an internal counselling or performance note..."
                 value={newNoteText}
                 onChange={(e) => setNewNoteText(e.target.value)}
-                sx={{ bgcolor: '#fff', borderRadius: 1 }}
+                sx={{ bgcolor: 'var(--rbg-bg-surface)', borderRadius: 1 }}
               />
               <Stack direction="row" justifyContent="space-between" alignItems="center" mt={2}>
                 <TextField
@@ -192,7 +192,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
                   label="Category"
                   value={newNoteType}
                   onChange={(e) => setNewNoteType(e.target.value as NoteType)}
-                  sx={{ width: 180, bgcolor: '#fff' }}
+                  sx={{ width: 180, bgcolor: 'var(--rbg-bg-surface)' }}
                 >
                   <MenuItem value="COUNSELLING">Counselling</MenuItem>
                   <MenuItem value="TRAINING">Training & Academics</MenuItem>
@@ -222,7 +222,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
             ) : (
               <Stack spacing={2} sx={{ maxHeight: 420, overflowY: 'auto' }}>
                 {notes.map((n) => (
-                  <Paper key={n.id} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: '#ffffff' }}>
+                  <Paper key={n.id} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: 'var(--rbg-bg-surface)' }}>
                     <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
                       <Chip
                         label={n.noteType}
@@ -234,7 +234,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
                         {n.createdAt ? new Date(n.createdAt).toLocaleString() : ''}
                       </Typography>
                     </Stack>
-                    <Typography variant="body2" color="#1e293b" sx={{ whiteSpace: 'pre-wrap' }}>
+                    <Typography variant="body2" color="var(--rbg-text-heading)" sx={{ whiteSpace: 'pre-wrap' }}>
                       {n.note}
                     </Typography>
                     <Typography variant="caption" color="text.secondary" display="block" mt={1}>
@@ -255,7 +255,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
             <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <EventNoteIcon sx={{ color: '#0284c7' }} />
-                <Typography variant="h6" fontWeight={700} color="#0f172a">
+                <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                   Follow-up Tracker
                 </Typography>
               </Stack>
@@ -323,7 +323,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
                         />
                       </Stack>
 
-                      <Typography variant="body2" color="#1e293b" fontWeight={600} mt={1}>
+                      <Typography variant="body2" color="var(--rbg-text-heading)" fontWeight={600} mt={1}>
                         Due Date: {new Date(f.dueDate).toLocaleDateString()}
                       </Typography>
 

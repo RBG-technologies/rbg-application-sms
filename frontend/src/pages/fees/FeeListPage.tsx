@@ -143,7 +143,7 @@ export const FeeListPage: React.FC = () => {
       case 'OVERDUE':
         return <Chip label="OVERDUE" size="small" color="error" sx={{ fontWeight: 700 }} />;
       case 'WAIVED':
-        return <Chip label="WAIVED" size="small" sx={{ bgcolor: '#e2e8f0', color: '#475569', fontWeight: 700 }} />;
+        return <Chip label="WAIVED" size="small" sx={{ bgcolor: '#e2e8f0', color: 'var(--rbg-text-muted)', fontWeight: 700 }} />;
       case 'CANCELLED':
         return <Chip label="CANCELLED" size="small" sx={{ bgcolor: '#cbd5e1', color: '#64748b', fontWeight: 700 }} />;
       default:
@@ -161,7 +161,7 @@ export const FeeListPage: React.FC = () => {
       {/* Header */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2} sx={{ mb: 3 }}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography variant="h4" fontWeight={800} color="#0f172a">
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
             Fees & Payments
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -214,7 +214,7 @@ export const FeeListPage: React.FC = () => {
                     <Typography variant="caption" color="text.secondary" fontWeight={700}>
                       TOTAL FEES RECEIVABLE
                     </Typography>
-                    <Typography variant="h5" fontWeight={800} color="#1e293b" sx={{ mt: 0.5 }}>
+                    <Typography variant="h5" fontWeight={800} color="var(--rbg-text-heading)" sx={{ mt: 0.5 }}>
                       {formatCurrency(dashboard.totalFees)}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -415,7 +415,7 @@ export const FeeListPage: React.FC = () => {
       <Paper sx={{ borderRadius: 2.5, overflow: 'hidden' }}>
         <TableContainer>
           <Table>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
+            <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Student ID</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Student Name</TableCell>

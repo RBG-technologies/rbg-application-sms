@@ -68,7 +68,7 @@ export const StudentTimelineTab: React.FC<Props> = ({ studentId }) => {
     <Card sx={{ borderRadius: 3, boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}>
       <CardContent sx={{ p: 3 }}>
         <Box mb={3}>
-          <Typography variant="h6" fontWeight={700} color="#0f172a">
+          <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
             Chronological Activity Timeline
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -87,7 +87,7 @@ export const StudentTimelineTab: React.FC<Props> = ({ studentId }) => {
             <CircularProgress />
           </Box>
         ) : events.length === 0 ? (
-          <Paper variant="outlined" sx={{ p: 5, textAlign: 'center', borderRadius: 2, bgcolor: '#f8fafc' }}>
+          <Paper variant="outlined" sx={{ p: 5, textAlign: 'center', borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
             <Typography variant="body2" color="text.secondary">
               No recorded activities found for this student.
             </Typography>
@@ -111,8 +111,8 @@ export const StudentTimelineTab: React.FC<Props> = ({ studentId }) => {
                       width: 36,
                       height: 36,
                       borderRadius: '50%',
-                      bgcolor: '#ffffff',
-                      border: '2px solid #cbd5e1',
+                      bgcolor: 'var(--rbg-bg-surface)',
+                      border: '2px solid var(--rbg-border-strong)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -130,14 +130,14 @@ export const StudentTimelineTab: React.FC<Props> = ({ studentId }) => {
                     sx={{
                       p: 2,
                       borderRadius: 2,
-                      bgcolor: '#ffffff',
+                      bgcolor: 'var(--rbg-bg-surface)',
                       flexGrow: 1,
-                      borderColor: '#e2e8f0',
+                      borderColor: 'var(--rbg-border)',
                       '&:hover': { borderColor: 'primary.light', boxShadow: '0 4px 12px rgba(0,0,0,0.04)' },
                     }}
                   >
                     <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} mb={0.5}>
-                      <Typography variant="subtitle2" fontWeight={700} color="#0f172a">
+                      <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-primary)">
                         {event.title}
                       </Typography>
                       <Typography variant="caption" color="text.secondary" fontWeight={500}>

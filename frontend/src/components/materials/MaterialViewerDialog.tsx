@@ -136,7 +136,7 @@ export const MaterialViewerDialog: React.FC<MaterialViewerDialogProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 1.5,
-          bgcolor: '#0f172a',
+          bgcolor: 'var(--rbg-text-primary)',
           color: '#ffffff',
           py: 1.5,
           px: 2.5,
@@ -205,7 +205,7 @@ export const MaterialViewerDialog: React.FC<MaterialViewerDialogProps> = ({
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          bgcolor: '#f1f5f9',
+          bgcolor: 'var(--rbg-bg-muted)',
           overflow: 'hidden',
           userSelect: session?.allowDownload ? 'auto' : 'none',
         }}
@@ -231,7 +231,7 @@ export const MaterialViewerDialog: React.FC<MaterialViewerDialogProps> = ({
             />
           </Box>
         ) : session?.viewerMode === 'IMAGE' && blobUrl ? (
-          <Box sx={{ flex: 1, overflow: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3, bgcolor: '#0f172a' }}>
+          <Box sx={{ flex: 1, overflow: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3, bgcolor: 'var(--rbg-text-primary)' }}>
             <Box
               component="img"
               src={blobUrl}
@@ -274,16 +274,16 @@ export const MaterialViewerDialog: React.FC<MaterialViewerDialogProps> = ({
             {preview.slides && preview.slides.length > 0 && (
               <Stack spacing={2.5} maxWidth={860} mx="auto">
                 {preview.slides.map((slide) => (
-                  <Paper key={slide.slideNumber} elevation={0} sx={{ p: 3, borderRadius: 2.5, border: '1px solid #cbd5e1', bgcolor: '#ffffff' }}>
+                  <Paper key={slide.slideNumber} elevation={0} sx={{ p: 3, borderRadius: 2.5, border: '1px solid var(--rbg-border-strong)', bgcolor: 'var(--rbg-bg-surface)' }}>
                     <Typography variant="overline" color="primary" fontWeight={700}>
                       Slide {slide.slideNumber}
                     </Typography>
-                    <Typography variant="h6" fontWeight={700} color="#0f172a" gutterBottom>
+                    <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" gutterBottom>
                       {slide.title}
                     </Typography>
                     <Stack spacing={0.75} mt={1}>
                       {slide.lines.map((line, i) => (
-                        <Typography key={i} variant="body2" color="#334155">
+                        <Typography key={i} variant="body2" color="var(--rbg-text-secondary)">
                           • {line}
                         </Typography>
                       ))}
@@ -294,10 +294,10 @@ export const MaterialViewerDialog: React.FC<MaterialViewerDialogProps> = ({
             )}
 
             {preview.paragraphs && preview.paragraphs.length > 0 && (
-              <Paper elevation={0} sx={{ p: { xs: 2.5, sm: 4 }, maxWidth: 820, mx: 'auto', borderRadius: 2.5, border: '1px solid #cbd5e1', bgcolor: '#ffffff' }}>
+              <Paper elevation={0} sx={{ p: { xs: 2.5, sm: 4 }, maxWidth: 820, mx: 'auto', borderRadius: 2.5, border: '1px solid var(--rbg-border-strong)', bgcolor: 'var(--rbg-bg-surface)' }}>
                 <Stack spacing={1.5}>
                   {preview.paragraphs.map((p, idx) => (
-                    <Typography key={idx} variant="body1" color="#1e293b" sx={{ lineHeight: 1.7 }}>
+                    <Typography key={idx} variant="body1" color="var(--rbg-text-heading)" sx={{ lineHeight: 1.7 }}>
                       {p}
                     </Typography>
                   ))}
@@ -306,13 +306,13 @@ export const MaterialViewerDialog: React.FC<MaterialViewerDialogProps> = ({
             )}
 
             {preview.sheets && preview.sheets.length > 0 && (
-              <Paper elevation={0} sx={{ borderRadius: 2.5, border: '1px solid #cbd5e1', overflow: 'hidden', bgcolor: '#ffffff' }}>
+              <Paper elevation={0} sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border-strong)', overflow: 'hidden', bgcolor: 'var(--rbg-bg-surface)' }}>
                 <Tabs
                   value={activeSheet}
                   onChange={(_, v) => setActiveSheet(v)}
                   variant="scrollable"
                   scrollButtons="auto"
-                  sx={{ borderBottom: '1px solid #e2e8f0', bgcolor: '#f8fafc' }}
+                  sx={{ borderBottom: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-subtle)' }}
                 >
                   {preview.sheets.map((sh, i) => (
                     <Tab key={i} label={sh.sheetName} sx={{ textTransform: 'none', fontWeight: 600 }} />

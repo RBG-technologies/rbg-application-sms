@@ -94,7 +94,7 @@ export const PaymentListPage: React.FC = () => {
             <ArrowBackIcon />
           </IconButton>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="h4" fontWeight={800} color="#0f172a">
+            <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
               Payment Transactions
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -184,7 +184,7 @@ export const PaymentListPage: React.FC = () => {
       <Paper sx={{ borderRadius: 2.5, overflow: 'hidden' }}>
         <TableContainer>
           <Table>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
+            <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Receipt #</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Student</TableCell>

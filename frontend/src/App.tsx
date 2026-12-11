@@ -1,7 +1,8 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { ThemeProvider, createTheme, CssBaseline, Box, Typography, CircularProgress } from '@mui/material';
+import { CssBaseline, Box, Typography, CircularProgress } from '@mui/material';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeModeProvider } from './context/ThemeContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { MainLayout } from './layouts/MainLayout';
 
@@ -70,38 +71,6 @@ const PageFallbackLoader: React.FC = () => (
   </Box>
 );
 
-const theme = createTheme({
-  palette: {
-    primary: {
-      main: '#1e40af', // Deep institute navy blue
-      light: '#3b82f6',
-      dark: '#1e3a8a',
-    },
-    secondary: {
-      main: '#0d9488', // Teal accent
-    },
-    background: {
-      default: '#f8fafc',
-      paper: '#ffffff',
-    },
-  },
-  typography: {
-    fontFamily: '"Inter", "Helvetica", "Arial", sans-serif',
-    h4: {
-      fontWeight: 700,
-    },
-    h5: {
-      fontWeight: 600,
-    },
-    h6: {
-      fontWeight: 600,
-    },
-  },
-  shape: {
-    borderRadius: 8,
-  },
-});
-
 const RootRedirect: React.FC = () => {
   const { user } = useAuth();
   const isStudentOnly = user?.roles?.includes('STUDENT') &&
@@ -111,7 +80,7 @@ const RootRedirect: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeModeProvider>
       <CssBaseline />
       <BrowserRouter>
         <AuthProvider>
@@ -505,7 +474,7 @@ export const App: React.FC = () => {
         </React.Suspense>
       </AuthProvider>
     </BrowserRouter>
-    </ThemeProvider>
+    </ThemeModeProvider>
   );
 };
 

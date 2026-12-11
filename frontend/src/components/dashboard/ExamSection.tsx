@@ -74,7 +74,7 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
     <Box sx={{ mb: 4 }}>
       <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
         <QuizIcon color="primary" />
-        <Typography variant="h6" fontWeight={700} color="#0f172a">
+        <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
           Exam Performance & Results
         </Typography>
       </Stack>
@@ -82,14 +82,14 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
       <Grid container spacing={3}>
         {/* Exam KPIs & Overview */}
         <Grid item xs={12} md={4}>
-          <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Typography variant="subtitle2" fontWeight={700} color="text.secondary" gutterBottom>
                 EXAMINATION OVERVIEW
               </Typography>
 
               <Stack direction="row" alignItems="baseline" spacing={1} sx={{ mb: 2 }}>
-                <Typography variant="h3" fontWeight={800} color="#0f172a">
+                <Typography variant="h3" fontWeight={800} color="var(--rbg-text-primary)">
                   {summary ? formatPercentage(summary.averageScore) : '0%'}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
@@ -136,7 +136,7 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
 
         {/* Exam Performance Chart */}
         <Grid item xs={12} md={8}>
-          <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Typography variant="subtitle2" fontWeight={700} color="text.secondary" gutterBottom>
                 EXAM PERFORMANCE COMPARISON
@@ -149,7 +149,7 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
                 <Box sx={{ width: '100%', height: 280 }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={examPerformance} margin={{ top: 10, right: 20, left: -10, bottom: 20 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--rbg-border)" />
                       <XAxis dataKey="examName" tick={{ fontSize: 11, fill: '#64748b' }} angle={-15} textAnchor="end" />
                       <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(v) => `${v}%`} />
                       <RechartsTooltip formatter={(val: number) => [`${val}%`, '']} />
@@ -173,11 +173,11 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
 
         {/* Low Exam Performance Students Table */}
         <Grid item xs={12}>
-          <Card sx={{ borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <Card sx={{ borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} sx={{ mb: 2 }}>
                 <Box>
-                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+                  <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)">
                     Students With Low Exam Performance
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -195,16 +195,16 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
               </Stack>
 
               {lowPerformanceStudents && lowPerformanceStudents.length > 0 ? (
-                <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #f1f5f9', borderRadius: 2 }}>
+                <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
                   <Table size="small">
-                    <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                    <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                       <TableRow>
-                        <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Student ID</TableCell>
-                        <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Student Name</TableCell>
-                        <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Exam</TableCell>
-                        <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>Score</TableCell>
-                        <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>Percentage</TableCell>
-                        <TableCell align="center" sx={{ fontWeight: 700, color: '#475569' }}>Result</TableCell>
+                        <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Student ID</TableCell>
+                        <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Student Name</TableCell>
+                        <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Exam</TableCell>
+                        <TableCell align="right" sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Score</TableCell>
+                        <TableCell align="right" sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Percentage</TableCell>
+                        <TableCell align="center" sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Result</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -236,9 +236,9 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
                   </Table>
                 </TableContainer>
               ) : (
-                <Box sx={{ p: 4, textAlign: 'center', bgcolor: '#f8fafc', borderRadius: 2 }}>
+                <Box sx={{ p: 4, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2 }}>
                   <CheckCircleOutlineIcon color="success" sx={{ fontSize: 36, mb: 1 }} />
-                  <Typography variant="body2" fontWeight={600} color="#0f172a">
+                  <Typography variant="body2" fontWeight={600} color="var(--rbg-text-primary)">
                     No student attempts currently below the passing score.
                   </Typography>
                   <Typography variant="caption" color="text.secondary">

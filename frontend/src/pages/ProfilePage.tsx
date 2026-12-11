@@ -64,7 +64,7 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <Box sx={{ maxWidth: 900, mx: 'auto' }}>
-      <Typography variant="h5" fontWeight={700} color="#0f172a" gutterBottom>
+      <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)" gutterBottom>
         User Profile & Security
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -126,7 +126,7 @@ export const ProfilePage: React.FC = () => {
                 <Typography variant="caption" color="text.secondary">
                   Effective Permissions ({user?.permissions?.length || 0})
                 </Typography>
-                <Box sx={{ maxHeight: 150, overflowY: 'auto', mt: 0.5, p: 1, bgcolor: '#f8fafc', borderRadius: 1.5 }}>
+                <Box sx={{ maxHeight: 150, overflowY: 'auto', mt: 0.5, p: 1, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 1.5 }}>
                   <Stack direction="row" spacing={0.5} flexWrap="wrap" gap={0.5}>
                     {user?.permissions?.map((perm) => (
                       <Chip key={perm} label={perm} size="small" variant="outlined" sx={{ fontSize: '0.7rem' }} />

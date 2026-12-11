@@ -109,7 +109,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
         <CardContent sx={{ p: 3 }}>
           <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2}>
             <Box>
-              <Typography variant="h6" fontWeight={700} color="#0f172a">
+              <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                 Certificate Eligibility Evaluation
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -127,7 +127,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
 
           <Grid container spacing={2} mt={2}>
             <Grid item xs={12} sm={4}>
-              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={700}>
                   ATTENDANCE RECORD
                 </Typography>
@@ -140,7 +140,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
               </Paper>
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={700}>
                   EXAM PERFORMANCE
                 </Typography>
@@ -153,7 +153,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
               </Paper>
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={700}>
                   OUTSTANDING TUITION FEE
                 </Typography>
@@ -220,7 +220,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <VerifiedUserIcon color="primary" sx={{ fontSize: 32 }} />
                 <Box>
-                  <Typography variant="h6" fontWeight={800} color="#0f172a">
+                  <Typography variant="h6" fontWeight={800} color="var(--rbg-text-primary)">
                     Official Certificate of Completion
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -246,8 +246,8 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
               sx={{
                 p: { xs: 3, sm: 6 },
                 borderRadius: 3,
-                border: '8px double #cbd5e1',
-                bgcolor: '#ffffff',
+                border: '8px double var(--rbg-border-strong)',
+                bgcolor: 'var(--rbg-bg-surface)',
                 textAlign: 'center',
                 position: 'relative',
                 boxShadow: 'inset 0 0 20px rgba(0,0,0,0.02)',
@@ -266,7 +266,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
                 RBG TECHNOLOGIES &middot; RBG INSTITUTE
               </Typography>
 
-              <Typography variant="h4" fontWeight={900} color="#0f172a" mt={2} mb={1} fontFamily="serif">
+              <Typography variant="h4" fontWeight={900} color="var(--rbg-text-primary)" mt={2} mb={1} fontFamily="serif">
                 Certificate of Completion
               </Typography>
 
@@ -282,7 +282,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
                 Student Registration ID: <strong>{certificate.studentCode}</strong>
               </Typography>
 
-              <Typography variant="body1" color="#334155" maxWidth={620} mx="auto" lineHeight={1.8} mb={4}>
+              <Typography variant="body1" color="var(--rbg-text-secondary)" maxWidth={620} mx="auto" lineHeight={1.8} mb={4}>
                 For successfully fulfilling all prescribed academic curricula, practical project assessments, and examinations for the professional program:
               </Typography>
 
@@ -292,7 +292,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
                   display: 'inline-block',
                   px: 4,
                   py: 1.5,
-                  bgcolor: '#f8fafc',
+                  bgcolor: 'var(--rbg-bg-subtle)',
                   borderColor: '#93c5fd',
                   borderRadius: 2,
                   mb: 4,
@@ -313,7 +313,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
                   <Typography variant="caption" color="text.secondary" display="block">
                     CERTIFICATE NUMBER
                   </Typography>
-                  <Typography variant="subtitle2" fontWeight={800} color="#0f172a" fontFamily="monospace">
+                  <Typography variant="subtitle2" fontWeight={800} color="var(--rbg-text-primary)" fontFamily="monospace">
                     {certificate.certificateNumber}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -324,7 +324,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
                   <Typography variant="caption" color="text.secondary" display="block">
                     AUTHORIZED SIGNATORY
                   </Typography>
-                  <Typography variant="subtitle2" fontWeight={700} color="#0f172a">
+                  <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-primary)">
                     Academic Director
                   </Typography>
                   <Typography variant="caption" color="text.secondary">

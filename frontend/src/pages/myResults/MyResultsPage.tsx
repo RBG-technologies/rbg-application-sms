@@ -75,7 +75,7 @@ export const MyResultsPage: React.FC = () => {
 
   return (
     <Box sx={{ p: { xs: 2, md: 3 } }}>
-      <Typography variant="h5" fontWeight={700} color="#0f172a" mb={0.5}>
+      <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)" mb={0.5}>
         My Assessment Results
       </Typography>
       <Typography variant="body2" color="text.secondary" mb={3}>
@@ -104,11 +104,11 @@ export const MyResultsPage: React.FC = () => {
             const isPublished = exam.isResultPublished;
             return (
               <Grid item xs={12} md={6} key={exam.examId}>
-                <Card sx={{ borderRadius: 2, border: '1px solid #e2e8f0', height: '100%' }}>
+                <Card sx={{ borderRadius: 2, border: '1px solid var(--rbg-border)', height: '100%' }}>
                   <CardContent sx={{ p: 3 }}>
                     <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1.5}>
                       <Box>
-                        <Typography variant="h6" fontWeight={700} color="#0f172a">
+                        <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                           {exam.examName}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
@@ -144,7 +144,7 @@ export const MyResultsPage: React.FC = () => {
                           <Typography variant="caption" color="text.secondary" display="block">
                             PERCENTAGE
                           </Typography>
-                          <Typography variant="h6" fontWeight={800} color="#0f172a">
+                          <Typography variant="h6" fontWeight={800} color="var(--rbg-text-primary)">
                             {exam.percentage}%
                           </Typography>
                         </Grid>
@@ -158,7 +158,7 @@ export const MyResultsPage: React.FC = () => {
                         </Grid>
                       </Grid>
                     ) : (
-                      <Box sx={{ py: 2, bgcolor: '#fefce8', p: 2, borderRadius: 2, mb: 2 }}>
+                      <Box sx={{ py: 2, bgcolor: 'var(--rbg-bg-soft-amber)', p: 2, borderRadius: 2, mb: 2 }}>
                         <Typography variant="body2" color="#854d0e">
                           Your submission is currently under evaluation by the faculty. Final marks and breakdown will be available once published.
                         </Typography>
@@ -192,7 +192,7 @@ export const MyResultsPage: React.FC = () => {
         fullWidth
         PaperProps={{ sx: { borderRadius: 3 } }}
       >
-        <DialogTitle sx={{ pb: 1, borderBottom: '1px solid #e2e8f0' }}>
+        <DialogTitle sx={{ pb: 1, borderBottom: '1px solid var(--rbg-border)' }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
             <Box>
               <Typography variant="h6" fontWeight={700}>
@@ -244,12 +244,12 @@ export const MyResultsPage: React.FC = () => {
                       />
                     </Stack>
 
-                    <Typography variant="body1" fontWeight={600} color="#0f172a" paragraph>
+                    <Typography variant="body1" fontWeight={600} color="var(--rbg-text-primary)" paragraph>
                       {q.questionText}
                     </Typography>
 
                     {/* Student response */}
-                    <Box sx={{ p: 1.5, bgcolor: '#f8fafc', borderRadius: 1.5, mb: 1.5 }}>
+                    <Box sx={{ p: 1.5, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 1.5, mb: 1.5 }}>
                       <Typography variant="caption" fontWeight={700} color="text.secondary" display="block">
                         YOUR ANSWER:
                       </Typography>
@@ -270,7 +270,7 @@ export const MyResultsPage: React.FC = () => {
 
                     {/* Trainer feedback if any */}
                     {q.feedback && (
-                      <Box sx={{ p: 1.5, bgcolor: '#f0fdf4', borderRadius: 1.5, borderLeft: '3px solid #22c55e', mb: 1 }}>
+                      <Box sx={{ p: 1.5, bgcolor: 'var(--rbg-bg-soft-green)', borderRadius: 1.5, borderLeft: '3px solid #22c55e', mb: 1 }}>
                         <Typography variant="caption" fontWeight={700} color="#15803d" display="block">
                           TRAINER FEEDBACK:
                         </Typography>
@@ -282,7 +282,7 @@ export const MyResultsPage: React.FC = () => {
 
                     {/* Explanation */}
                     {q.explanation && (
-                      <Box sx={{ p: 1.5, bgcolor: '#eff6ff', borderRadius: 1.5, borderLeft: '3px solid #3b82f6' }}>
+                      <Box sx={{ p: 1.5, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 1.5, borderLeft: '3px solid #3b82f6' }}>
                         <Typography variant="caption" fontWeight={700} color="#1d4ed8" display="block">
                           EXPLANATION:
                         </Typography>
@@ -298,7 +298,7 @@ export const MyResultsPage: React.FC = () => {
           ) : null}
         </DialogContent>
 
-        <DialogActions sx={{ px: 3, py: 2, borderTop: '1px solid #e2e8f0' }}>
+        <DialogActions sx={{ px: 3, py: 2, borderTop: '1px solid var(--rbg-border)' }}>
           <Button onClick={() => setSelectedAttemptId(null)} sx={{ textTransform: 'none' }}>
             Close
           </Button>

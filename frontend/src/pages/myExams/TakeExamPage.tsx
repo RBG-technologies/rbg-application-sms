@@ -226,14 +226,14 @@ export const TakeExamPage: React.FC = () => {
       <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 700, mx: 'auto', mt: 4 }}>
         <Card sx={{ borderRadius: 3, textAlign: 'center', p: 4, boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
           <CheckCircleOutlineIcon color="success" sx={{ fontSize: 72, mb: 2 }} />
-          <Typography variant="h4" fontWeight={800} color="#0f172a" gutterBottom>
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)" gutterBottom>
             Exam Submitted!
           </Typography>
           <Typography variant="body1" color="text.secondary" paragraph>
             {submissionResult.message}
           </Typography>
 
-          <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, my: 3, bgcolor: '#f8fafc' }}>
+          <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, my: 3, bgcolor: 'var(--rbg-bg-subtle)' }}>
             <Grid container spacing={2}>
               <Grid item xs={4}>
                 <Typography variant="caption" color="text.secondary" display="block">
@@ -262,7 +262,7 @@ export const TakeExamPage: React.FC = () => {
             </Grid>
 
             {submissionResult.score != null && (
-              <Box sx={{ mt: 2.5, pt: 2, borderTop: '1px solid #e2e8f0' }}>
+              <Box sx={{ mt: 2.5, pt: 2, borderTop: '1px solid var(--rbg-border)' }}>
                 <Typography variant="caption" color="text.secondary" display="block">
                   PRELIMINARY SCORE (MCQ / OBJECTIVE)
                 </Typography>
@@ -317,7 +317,7 @@ export const TakeExamPage: React.FC = () => {
   const isTimerCritical = remainingSeconds < 300; // < 5 minutes
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: '#f8fafc', pb: 6 }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'var(--rbg-bg-subtle)', pb: 6 }}>
       {/* Top Authoritative Exam Header */}
       <Paper
         square
@@ -325,7 +325,7 @@ export const TakeExamPage: React.FC = () => {
         sx={{
           py: 1.5,
           px: { xs: 2, md: 4 },
-          bgcolor: '#0f172a',
+          bgcolor: 'var(--rbg-text-primary)',
           color: '#ffffff',
           position: 'sticky',
           top: 0,
@@ -429,7 +429,7 @@ export const TakeExamPage: React.FC = () => {
                   </Stack>
 
                   {/* Question Text */}
-                  <Typography variant="h6" fontWeight={700} color="#0f172a" paragraph sx={{ lineHeight: 1.5 }}>
+                  <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" paragraph sx={{ lineHeight: 1.5 }}>
                     {currentQ.questionText}
                   </Typography>
 
@@ -468,7 +468,7 @@ export const TakeExamPage: React.FC = () => {
                                 alignItems: 'center',
                                 bgcolor: isSelected ? '#eff6ff' : '#ffffff',
                                 borderColor: isSelected ? '#3b82f6' : '#e2e8f0',
-                                '&:hover': { bgcolor: '#f8fafc' },
+                                '&:hover': { bgcolor: 'var(--rbg-bg-subtle)' },
                               }}
                             >
                               <Radio checked={Boolean(isSelected)} value={opt.optionLabel} color="primary" />
@@ -511,7 +511,7 @@ export const TakeExamPage: React.FC = () => {
                                 alignItems: 'center',
                                 bgcolor: isChecked ? '#eff6ff' : '#ffffff',
                                 borderColor: isChecked ? '#3b82f6' : '#e2e8f0',
-                                '&:hover': { bgcolor: '#f8fafc' },
+                                '&:hover': { bgcolor: 'var(--rbg-bg-subtle)' },
                               }}
                             >
                               <Checkbox checked={isChecked} color="primary" />
@@ -547,7 +547,7 @@ export const TakeExamPage: React.FC = () => {
                 </CardContent>
 
                 {/* Bottom Navigation & Action Bar */}
-                <Box sx={{ p: 2.5, bgcolor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+                <Box sx={{ p: 2.5, bgcolor: 'var(--rbg-bg-subtle)', borderTop: '1px solid var(--rbg-border)' }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
                     <Button
                       variant="outlined"
@@ -607,7 +607,7 @@ export const TakeExamPage: React.FC = () => {
           <Grid item xs={12} lg={3.5}>
             <Card sx={{ borderRadius: 2, height: '100%' }}>
               <CardContent sx={{ p: 2.5 }}>
-                <Typography variant="subtitle1" fontWeight={700} color="#0f172a" mb={2}>
+                <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" mb={2}>
                   Question Palette
                 </Typography>
 
@@ -681,7 +681,7 @@ export const TakeExamPage: React.FC = () => {
                     <Typography variant="caption">Marked for Review ({reviewCount})</Typography>
                   </Stack>
                   <Stack direction="row" alignItems="center" spacing={1.5}>
-                    <Box sx={{ width: 16, height: 16, borderRadius: 0.5, bgcolor: '#f1f5f9', border: '1px solid #cbd5e1' }} />
+                    <Box sx={{ width: 16, height: 16, borderRadius: 0.5, bgcolor: 'var(--rbg-bg-muted)', border: '1px solid var(--rbg-border-strong)' }} />
                     <Typography variant="caption">Not Answered ({unansweredCount})</Typography>
                   </Stack>
                   <Stack direction="row" alignItems="center" spacing={1.5}>
@@ -723,7 +723,7 @@ export const TakeExamPage: React.FC = () => {
             Are you sure you want to finish and submit your exam? Once submitted, your answers cannot be altered.
           </Typography>
 
-          <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: '#f8fafc', mb: 2 }}>
+          <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)', mb: 2 }}>
             <Stack spacing={1}>
               <Stack direction="row" justifyContent="space-between">
                 <Typography variant="body2">Total Questions:</Typography>

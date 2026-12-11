@@ -241,11 +241,11 @@ export const AddStudentPage: React.FC = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 1000, mx: 'auto' }}>
       {/* Back Button & Header */}
       <Stack direction="row" alignItems="center" spacing={1.5} mb={3}>
-        <IconButton onClick={() => navigate('/students')} sx={{ bgcolor: '#ffffff' }}>
+        <IconButton onClick={() => navigate('/students')} sx={{ bgcolor: 'var(--rbg-bg-surface)' }}>
           <ArrowBackIcon />
         </IconButton>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Register New Student
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -522,7 +522,7 @@ export const AddStudentPage: React.FC = () => {
                   </TextField>
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <Box sx={{ p: 1.5, border: '1px solid #e2e8f0', borderRadius: 2, bgcolor: '#f8fafc' }}>
+                  <Box sx={{ p: 1.5, border: '1px solid var(--rbg-border)', borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
                     <FormControlLabel
                       control={
                         <Switch
@@ -585,7 +585,7 @@ export const AddStudentPage: React.FC = () => {
         <DialogContent sx={{ textAlign: 'center', pb: 2 }}>
           {createdStudent && (
             <Stack spacing={2}>
-              <Box sx={{ p: 2.5, bgcolor: '#eff6ff', borderRadius: 2.5, border: '2px dashed #3b82f6' }}>
+              <Box sx={{ p: 2.5, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2.5, border: '2px dashed #3b82f6' }}>
                 <Typography variant="caption" color="#1e40af" fontWeight={600} letterSpacing={0.5}>
                   GENERATED STUDENT CODE
                 </Typography>
@@ -599,20 +599,20 @@ export const AddStudentPage: React.FC = () => {
                     </IconButton>
                   </Tooltip>
                 </Stack>
-                <Typography variant="body2" color="#334155" mt={0.5} fontWeight={600}>
+                <Typography variant="body2" color="var(--rbg-text-secondary)" mt={0.5} fontWeight={600}>
                   {createdStudent.fullName}
                 </Typography>
                 <Chip
                   label={`${createdStudent.courseName} | Batch #${createdStudent.batchNumber}`}
                   size="small"
-                  sx={{ mt: 1, bgcolor: '#dbeafe', color: '#1e40af', fontWeight: 600 }}
+                  sx={{ mt: 1, bgcolor: 'var(--rbg-bg-soft-blue)', color: '#1e40af', fontWeight: 600 }}
                 />
               </Box>
 
               {createdStudent.portalUsername && (
-                <Box sx={{ p: 2, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #cbd5e1', textAlign: 'left' }}>
+                <Box sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, border: '1px solid var(--rbg-border-strong)', textAlign: 'left' }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
-                    <Typography variant="caption" fontWeight={700} color="#0f172a">
+                    <Typography variant="caption" fontWeight={700} color="var(--rbg-text-primary)">
                       STUDENT PORTAL LOGIN CREDENTIALS
                     </Typography>
                     <Button
@@ -627,7 +627,7 @@ export const AddStudentPage: React.FC = () => {
                   <Grid container spacing={1.5}>
                     <Grid item xs={12} sm={6}>
                       <Typography variant="caption" color="text.secondary">Username</Typography>
-                      <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+                      <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)">
                         {createdStudent.portalUsername}
                       </Typography>
                     </Grid>

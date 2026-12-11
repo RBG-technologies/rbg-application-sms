@@ -158,12 +158,12 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
 
         {/* Legend */}
         <Stack direction="row" spacing={1} flexWrap="wrap" sx={{ ml: 'auto !important' }}>
-          <Chip label="P: Present" size="small" sx={{ bgcolor: '#dcfce7', color: '#166534', fontWeight: 600 }} />
+          <Chip label="P: Present" size="small" sx={{ bgcolor: 'var(--rbg-bg-soft-green)', color: '#166534', fontWeight: 600 }} />
           <Chip label="A: Absent" size="small" sx={{ bgcolor: '#fee2e2', color: '#991b1b', fontWeight: 600 }} />
           <Chip label="L: Leave" size="small" sx={{ bgcolor: '#fef3c7', color: '#92400e', fontWeight: 600 }} />
           <Chip label="S: Sunday" size="small" sx={{ bgcolor: '#e0f2fe', color: '#0369a1', fontWeight: 600 }} />
           <Chip label="H: Holiday" size="small" sx={{ bgcolor: '#f3e8ff', color: '#6b21a8', fontWeight: 600 }} />
-          <Chip label="NC: No Class" size="small" sx={{ bgcolor: '#f1f5f9', color: '#64748b', fontWeight: 600 }} />
+          <Chip label="NC: No Class" size="small" sx={{ bgcolor: 'var(--rbg-bg-muted)', color: '#64748b', fontWeight: 600 }} />
         </Stack>
       </Stack>
 
@@ -178,43 +178,43 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
           {/* Summary Cards */}
           <Grid container spacing={2} mb={3}>
             <Grid item xs={6} sm={3} md={1.5}>
-              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary">Total Days</Typography>
                 <Typography variant="h6" fontWeight={700}>{matrixData.daysInMonth}</Typography>
               </Paper>
             </Grid>
             <Grid item xs={6} sm={3} md={1.5}>
-              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary">Class Days</Typography>
                 <Typography variant="h6" fontWeight={700} color="primary.main">{matrixData.overallSummary.classDays}</Typography>
               </Paper>
             </Grid>
             <Grid item xs={6} sm={3} md={1.5}>
-              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary">Sundays</Typography>
                 <Typography variant="h6" fontWeight={700} color="#0369a1">{matrixData.overallSummary.sundays}</Typography>
               </Paper>
             </Grid>
             <Grid item xs={6} sm={3} md={1.5}>
-              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary">Holidays</Typography>
                 <Typography variant="h6" fontWeight={700} color="#6b21a8">{matrixData.overallSummary.holidays}</Typography>
               </Paper>
             </Grid>
             <Grid item xs={6} sm={3} md={2}>
-              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary">Total Present</Typography>
                 <Typography variant="h6" fontWeight={700} color="success.main">{matrixData.overallSummary.present}</Typography>
               </Paper>
             </Grid>
             <Grid item xs={6} sm={3} md={2}>
-              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: '#f8fafc' }}>
+              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary">Total Absent</Typography>
                 <Typography variant="h6" fontWeight={700} color="error.main">{matrixData.overallSummary.absent}</Typography>
               </Paper>
             </Grid>
             <Grid item xs={12} sm={6} md={2}>
-              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: '#eff6ff' }}>
+              <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-blue)' }}>
                 <Typography variant="caption" color="text.secondary">Overall %</Typography>
                 <Typography variant="h6" fontWeight={800} color="#1e40af">
                   {matrixData.overallSummary.attendancePercentage}%
@@ -224,10 +224,10 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
           </Grid>
 
           {/* Monthly Matrix Grid */}
-          <TableContainer component={Card} sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+          <TableContainer component={Card} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
             <Table size="small">
               <TableHead>
-                <TableRow sx={{ bgcolor: '#f1f5f9' }}>
+                <TableRow sx={{ bgcolor: 'var(--rbg-bg-muted)' }}>
                   <TableCell sx={{ fontWeight: 700, minWidth: 120 }}>Student ID</TableCell>
                   <TableCell sx={{ fontWeight: 700, minWidth: 150 }}>Student Name</TableCell>
                   <TableCell sx={{ fontWeight: 700, minWidth: 120 }}>Course / Batch</TableCell>
@@ -246,10 +246,10 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
                       <Box sx={{ fontSize: '0.65rem', color: 'text.secondary' }}>{d.dayOfWeek.slice(0, 2)}</Box>
                     </TableCell>
                   ))}
-                  <TableCell align="center" sx={{ fontWeight: 700, bgcolor: '#f8fafc' }}>P</TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, bgcolor: '#f8fafc' }}>A</TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, bgcolor: '#f8fafc' }}>L</TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, bgcolor: '#eff6ff' }}>%</TableCell>
+                  <TableCell align="center" sx={{ fontWeight: 700, bgcolor: 'var(--rbg-bg-subtle)' }}>P</TableCell>
+                  <TableCell align="center" sx={{ fontWeight: 700, bgcolor: 'var(--rbg-bg-subtle)' }}>A</TableCell>
+                  <TableCell align="center" sx={{ fontWeight: 700, bgcolor: 'var(--rbg-bg-subtle)' }}>L</TableCell>
+                  <TableCell align="center" sx={{ fontWeight: 700, bgcolor: 'var(--rbg-bg-soft-blue)' }}>%</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -285,7 +285,7 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
                               color: getStatusColor(status),
                               fontWeight: 700,
                               fontSize: '0.75rem',
-                              borderRight: '1px solid #f1f5f9'
+                              borderRight: '1px solid var(--rbg-border)'
                             }}
                           >
                             {status}

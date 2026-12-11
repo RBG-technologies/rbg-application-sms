@@ -161,7 +161,7 @@ export const FollowUpsPage: React.FC = () => {
       {/* Header */}
       <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={2} sx={{ mb: 3 }}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography variant="h4" fontWeight={800} color="#0f172a">
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
             Student Follow-ups & Counselling
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -184,14 +184,14 @@ export const FollowUpsPage: React.FC = () => {
       {/* KPI Summary Cards */}
       <Grid container spacing={2.5} sx={{ mb: 3 }}>
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderRadius: 3, border: '1px solid #e2e8f0', bgcolor: '#ffffff' }}>
+          <Card sx={{ borderRadius: 3, border: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-surface)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
                   <Typography variant="caption" color="text.secondary" fontWeight={700}>
                     TOTAL FOLLOW-UPS
                   </Typography>
-                  <Typography variant="h4" fontWeight={800} color="#0f172a">
+                  <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
                     {totalCount}
                   </Typography>
                 </Box>
@@ -202,7 +202,7 @@ export const FollowUpsPage: React.FC = () => {
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderRadius: 3, border: '1px solid #fde68a', bgcolor: '#fffbeb' }}>
+          <Card sx={{ borderRadius: 3, border: '1px solid #fde68a', bgcolor: 'var(--rbg-bg-soft-amber)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
@@ -220,7 +220,7 @@ export const FollowUpsPage: React.FC = () => {
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderRadius: 3, border: '1px solid #fecaca', bgcolor: '#fef2f2' }}>
+          <Card sx={{ borderRadius: 3, border: '1px solid #fecaca', bgcolor: 'var(--rbg-bg-soft-red)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
@@ -238,7 +238,7 @@ export const FollowUpsPage: React.FC = () => {
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderRadius: 3, border: '1px solid #bbf7d0', bgcolor: '#f0fdf4' }}>
+          <Card sx={{ borderRadius: 3, border: '1px solid #bbf7d0', bgcolor: 'var(--rbg-bg-soft-green)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
@@ -257,7 +257,7 @@ export const FollowUpsPage: React.FC = () => {
       </Grid>
 
       {/* Filters */}
-      <Paper sx={{ p: 2.5, mb: 3, borderRadius: 2, border: '1px solid #e2e8f0' }}>
+      <Paper sx={{ p: 2.5, mb: 3, borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
         <Grid container spacing={2} alignItems="center">
           <Grid item xs={12} sm={5}>
             <TextField
@@ -312,10 +312,10 @@ export const FollowUpsPage: React.FC = () => {
       </Paper>
 
       {/* Table */}
-      <Paper sx={{ borderRadius: 2, border: '1px solid #e2e8f0', overflow: 'hidden' }}>
+      <Paper sx={{ borderRadius: 2, border: '1px solid var(--rbg-border)', overflow: 'hidden' }}>
         <TableContainer>
           <Table>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
+            <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700 }}>Student</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Scheduled Date</TableCell>
@@ -356,7 +356,7 @@ export const FollowUpsPage: React.FC = () => {
                   return (
                     <TableRow key={item.id} hover sx={{ bgcolor: isOverdue ? '#fff5f5' : isToday ? '#fffbeb' : undefined }}>
                       <TableCell>
-                        <Typography variant="subtitle2" fontWeight={700} color="#0f172a">
+                        <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-primary)">
                           {item.studentName || `Student #${item.studentId}`}
                         </Typography>
                         <Stack direction="row" spacing={1} alignItems="center">

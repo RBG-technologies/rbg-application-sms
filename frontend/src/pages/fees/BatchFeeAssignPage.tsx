@@ -144,7 +144,7 @@ export const BatchFeeAssignPage: React.FC = () => {
           <ArrowBackIcon />
         </IconButton>
         <Box>
-          <Typography variant="h4" fontWeight={800} color="#0f172a">
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
             Batch Fee Assignment
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -200,7 +200,7 @@ export const BatchFeeAssignPage: React.FC = () => {
 
             {selectedBatch && (
               <Grid item xs={12} md={6}>
-                <Card sx={{ bgcolor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 2 }}>
+                <Card sx={{ bgcolor: 'var(--rbg-bg-soft-green)', border: '1px solid #bbf7d0', borderRadius: 2 }}>
                   <CardContent sx={{ py: 1.5 }}>
                     <Typography variant="caption" color="text.secondary" fontWeight={700}>
                       BATCH SUMMARY
@@ -308,9 +308,9 @@ export const BatchFeeAssignPage: React.FC = () => {
                 No active students currently enrolled in this batch.
               </Typography>
             ) : (
-              <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2, maxHeight: 300 }}>
+              <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2, maxHeight: 300 }}>
                 <Table size="small" stickyHeader>
-                  <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                  <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                     <TableRow>
                       <TableCell sx={{ fontWeight: 700 }}>Student ID</TableCell>
                       <TableCell sx={{ fontWeight: 700 }}>Full Name</TableCell>

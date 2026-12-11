@@ -188,7 +188,7 @@ export const AuditLogsPage: React.FC = () => {
       <Box sx={{ mb: 3 }}>
         <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
           <HistoryIcon color="primary" sx={{ fontSize: 32 }} />
-          <Typography variant="h4" fontWeight={700} color="#0f172a">
+          <Typography variant="h4" fontWeight={700} color="var(--rbg-text-primary)">
             Audit Logs
           </Typography>
         </Stack>
@@ -204,7 +204,7 @@ export const AuditLogsPage: React.FC = () => {
       )}
 
       {/* Filter Toolbar */}
-      <Paper elevation={0} sx={{ p: 2.5, mb: 3, border: '1px solid #e2e8f0', borderRadius: 3 }}>
+      <Paper elevation={0} sx={{ p: 2.5, mb: 3, border: '1px solid var(--rbg-border)', borderRadius: 3 }}>
         <Grid container spacing={2} alignItems="center">
           {/* Search */}
           <Grid item xs={12} sm={6} md={3}>
@@ -329,11 +329,11 @@ export const AuditLogsPage: React.FC = () => {
       </Paper>
 
       {/* Table Section */}
-      <Paper elevation={0} sx={{ border: '1px solid #e2e8f0', borderRadius: 3, overflow: 'hidden' }}>
+      <Paper elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 3, overflow: 'hidden' }}>
         <TableContainer sx={{ maxHeight: 650 }}>
           <Table stickyHeader sx={{ minWidth: 800 }}>
             <TableHead>
-              <TableRow sx={{ '& th': { bgcolor: '#f8fafc', fontWeight: 700, color: '#475569' } }}>
+              <TableRow sx={{ '& th': { bgcolor: 'var(--rbg-bg-subtle)', fontWeight: 700, color: 'var(--rbg-text-muted)' } }}>
                 <TableCell
                   onClick={() => handleSort('createdAt')}
                   sx={{ cursor: 'pointer', userSelect: 'none' }}
@@ -389,11 +389,11 @@ export const AuditLogsPage: React.FC = () => {
                     hover
                     sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                   >
-                    <TableCell sx={{ fontSize: '0.85rem', color: '#1e293b' }}>
+                    <TableCell sx={{ fontSize: '0.85rem', color: 'var(--rbg-text-heading)' }}>
                       {formatTimestamp(row.createdAt)}
                     </TableCell>
                     <TableCell>
-                      <Typography variant="body2" fontWeight={600} color="#0f172a">
+                      <Typography variant="body2" fontWeight={600} color="var(--rbg-text-primary)">
                         {row.username || 'System'}
                       </Typography>
                       {row.userFullName && (
@@ -411,7 +411,7 @@ export const AuditLogsPage: React.FC = () => {
                         sx={{ fontWeight: 600, fontSize: '0.75rem' }}
                       />
                     </TableCell>
-                    <TableCell sx={{ fontSize: '0.875rem', fontWeight: 500, color: '#334155' }}>
+                    <TableCell sx={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--rbg-text-secondary)' }}>
                       {row.entityName}
                     </TableCell>
                     <TableCell sx={{ fontSize: '0.85rem', fontFamily: 'monospace', color: '#64748b' }}>
@@ -431,7 +431,7 @@ export const AuditLogsPage: React.FC = () => {
                         <IconButton
                           size="small"
                           onClick={() => openDetails(row)}
-                          sx={{ color: '#1e40af', '&:hover': { bgcolor: '#eff6ff' } }}
+                          sx={{ color: '#1e40af', '&:hover': { bgcolor: 'var(--rbg-bg-soft-blue)' } }}
                         >
                           <VisibilityIcon fontSize="small" />
                         </IconButton>
@@ -456,7 +456,7 @@ export const AuditLogsPage: React.FC = () => {
             setPageSize(parseInt(e.target.value, 10));
             setPage(0);
           }}
-          sx={{ borderTop: '1px solid #e2e8f0', bgcolor: '#f8fafc' }}
+          sx={{ borderTop: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-subtle)' }}
         />
       </Paper>
 
@@ -489,7 +489,7 @@ export const AuditLogsPage: React.FC = () => {
                   <Typography variant="caption" color="text.secondary">
                     Action
                   </Typography>
-                  <Typography variant="body1" fontWeight={700} color="#0f172a">
+                  <Typography variant="body1" fontWeight={700} color="var(--rbg-text-primary)">
                     {selectedAudit.action}
                   </Typography>
                 </Grid>
@@ -498,7 +498,7 @@ export const AuditLogsPage: React.FC = () => {
                   <Typography variant="caption" color="text.secondary">
                     Timestamp
                   </Typography>
-                  <Typography variant="body1" fontWeight={600} color="#0f172a">
+                  <Typography variant="body1" fontWeight={600} color="var(--rbg-text-primary)">
                     {formatTimestamp(selectedAudit.createdAt)}
                   </Typography>
                 </Grid>
@@ -539,7 +539,7 @@ export const AuditLogsPage: React.FC = () => {
                     <Typography variant="caption" color="text.secondary">
                       Description
                     </Typography>
-                    <Typography variant="body2" sx={{ bgcolor: '#f1f5f9', p: 1.5, borderRadius: 1.5 }}>
+                    <Typography variant="body2" sx={{ bgcolor: 'var(--rbg-bg-muted)', p: 1.5, borderRadius: 1.5 }}>
                       {selectedAudit.description}
                     </Typography>
                   </Grid>
@@ -567,7 +567,7 @@ export const AuditLogsPage: React.FC = () => {
               <Divider sx={{ my: 2 }} />
 
               {/* Before & After JSON Viewer */}
-              <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1.5, color: '#334155' }}>
+              <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1.5, color: 'var(--rbg-text-secondary)' }}>
                 State Comparison (Before & After)
               </Typography>
               <Grid container spacing={2}>
@@ -582,7 +582,7 @@ export const AuditLogsPage: React.FC = () => {
                         sx={{
                           mt: 1,
                           p: 1.5,
-                          bgcolor: '#ffffff',
+                          bgcolor: 'var(--rbg-bg-surface)',
                           borderRadius: 1.5,
                           border: '1px solid #fecdd3',
                           fontSize: '0.78rem',
@@ -601,7 +601,7 @@ export const AuditLogsPage: React.FC = () => {
                 </Grid>
 
                 <Grid item xs={12} sm={6}>
-                  <Card variant="outlined" sx={{ bgcolor: '#f0fdf4', borderColor: '#bbf7d0' }}>
+                  <Card variant="outlined" sx={{ bgcolor: 'var(--rbg-bg-soft-green)', borderColor: '#bbf7d0' }}>
                     <CardContent sx={{ p: 2 }}>
                       <Typography variant="caption" fontWeight={700} color="#16a34a">
                         NEW VALUES (AFTER)
@@ -611,7 +611,7 @@ export const AuditLogsPage: React.FC = () => {
                         sx={{
                           mt: 1,
                           p: 1.5,
-                          bgcolor: '#ffffff',
+                          bgcolor: 'var(--rbg-bg-surface)',
                           borderRadius: 1.5,
                           border: '1px solid #bbf7d0',
                           fontSize: '0.78rem',

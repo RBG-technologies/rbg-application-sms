@@ -105,7 +105,7 @@ export const PaymentReceiptPage: React.FC = () => {
         sx={{
           p: { xs: 3, sm: 5 },
           borderRadius: 3,
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--rbg-border)',
           '@media print': {
             boxShadow: 'none',
             border: 'none',
@@ -119,7 +119,7 @@ export const PaymentReceiptPage: React.FC = () => {
           <Stack direction="row" spacing={1.5} alignItems="center">
             <SchoolIcon sx={{ fontSize: 44, color: '#1e40af' }} />
             <Box>
-              <Typography variant="h4" fontWeight={900} letterSpacing={0.5} color="#0f172a">
+              <Typography variant="h4" fontWeight={900} letterSpacing={0.5} color="var(--rbg-text-primary)">
                 RBG TECHNOLOGIES
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -135,7 +135,7 @@ export const PaymentReceiptPage: React.FC = () => {
             <Typography variant="h5" fontWeight={800} color="#1e40af">
               FEE RECEIPT
             </Typography>
-            <Typography variant="subtitle2" fontWeight={700} color="#334155" sx={{ mt: 0.5 }}>
+            <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-secondary)" sx={{ mt: 0.5 }}>
               Receipt No: {receipt.receiptNumber}
             </Typography>
             <Typography variant="caption" color="text.secondary" display="block">
@@ -155,7 +155,7 @@ export const PaymentReceiptPage: React.FC = () => {
             <Typography variant="caption" color="text.secondary" fontWeight={700}>
               STUDENT DETAILS
             </Typography>
-            <Typography variant="h6" fontWeight={700} color="#0f172a" sx={{ mt: 0.5 }}>
+            <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" sx={{ mt: 0.5 }}>
               {receipt.studentName}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -167,7 +167,7 @@ export const PaymentReceiptPage: React.FC = () => {
             <Typography variant="caption" color="text.secondary" fontWeight={700}>
               COURSE & BATCH
             </Typography>
-            <Typography variant="body1" fontWeight={700} color="#0f172a" sx={{ mt: 0.5 }}>
+            <Typography variant="body1" fontWeight={700} color="var(--rbg-text-primary)" sx={{ mt: 0.5 }}>
               {receipt.courseName || '—'}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -184,7 +184,7 @@ export const PaymentReceiptPage: React.FC = () => {
             PAYMENT PARTICULARS
           </Typography>
           <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
-            <Stack direction="row" justifyContent="space-between" sx={{ p: 2, bgcolor: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+            <Stack direction="row" justifyContent="space-between" sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderBottom: '1px solid var(--rbg-border)' }}>
               <Typography variant="body2" fontWeight={700}>
                 Description
               </Typography>
@@ -193,9 +193,9 @@ export const PaymentReceiptPage: React.FC = () => {
               </Typography>
             </Stack>
 
-            <Stack direction="row" justifyContent="space-between" sx={{ p: 2, borderBottom: '1px solid #f1f5f9' }}>
+            <Stack direction="row" justifyContent="space-between" sx={{ p: 2, borderBottom: '1px solid var(--rbg-border)' }}>
               <Box>
-                <Typography variant="body1" fontWeight={600} color="#0f172a">
+                <Typography variant="body1" fontWeight={600} color="var(--rbg-text-primary)">
                   {receipt.feeType === 'COURSE_FEE'
                     ? 'Main Course Training Fee'
                     : receipt.feeType === 'JOB_GUARANTEE_FEE'
@@ -226,13 +226,13 @@ export const PaymentReceiptPage: React.FC = () => {
         </Box>
 
         {/* Balance Snapshot */}
-        <Box sx={{ my: 3, p: 2.5, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #e2e8f0' }}>
+        <Box sx={{ my: 3, p: 2.5, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
           <Grid container spacing={2}>
             <Grid item xs={12} sm={4}>
               <Typography variant="caption" color="text.secondary">
                 PREVIOUS BALANCE
               </Typography>
-              <Typography variant="subtitle1" fontWeight={700} color="#475569">
+              <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-muted)">
                 {formatCurrency(receipt.previousBalance)}
               </Typography>
             </Grid>
@@ -262,7 +262,7 @@ export const PaymentReceiptPage: React.FC = () => {
         </Box>
 
         {/* Receipt Footer */}
-        <Grid container spacing={2} sx={{ pt: 3, mt: 3, borderTop: '1px solid #e2e8f0' }}>
+        <Grid container spacing={2} sx={{ pt: 3, mt: 3, borderTop: '1px solid var(--rbg-border)' }}>
           <Grid item xs={12} sm={6}>
             <Typography variant="caption" color="text.secondary">
               COLLECTED BY
@@ -290,7 +290,7 @@ export const PaymentReceiptPage: React.FC = () => {
           color="text.secondary"
           align="center"
           display="block"
-          sx={{ mt: 4, pt: 2, borderTop: '1px dotted #cbd5e1' }}
+          sx={{ mt: 4, pt: 2, borderTop: '1px dotted var(--rbg-border-strong)' }}
         >
           This is a computer-generated official receipt for fee collection at RBG Technologies. No physical signature required.
         </Typography>

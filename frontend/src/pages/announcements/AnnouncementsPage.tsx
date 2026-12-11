@@ -234,7 +234,7 @@ export const AnnouncementsPage: React.FC = () => {
                   elevation={0}
                   sx={{
                     borderRadius: 2.5,
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid var(--rbg-border)',
                     borderLeft: `4px solid ${
                       item.priority === 'URGENT' || item.priority === 'HIGH' ? '#dc2626' : '#1e40af'
                     }`,
@@ -242,7 +242,7 @@ export const AnnouncementsPage: React.FC = () => {
                 >
                   <CardContent sx={{ p: 2.5 }}>
                     <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={1} mb={1}>
-                      <Typography variant="h6" fontWeight={700} color="#0f172a">
+                      <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                         {item.title}
                       </Typography>
                       <Stack direction="row" spacing={1} alignItems="center">
@@ -260,7 +260,7 @@ export const AnnouncementsPage: React.FC = () => {
                       </Stack>
                     </Stack>
                     <Divider sx={{ my: 1 }} />
-                    <Typography variant="body1" color="#334155" sx={{ whiteSpace: 'pre-line', lineHeight: 1.65 }}>
+                    <Typography variant="body1" color="var(--rbg-text-secondary)" sx={{ whiteSpace: 'pre-line', lineHeight: 1.65 }}>
                       {item.message}
                     </Typography>
                   </CardContent>

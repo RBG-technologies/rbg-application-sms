@@ -192,7 +192,7 @@ export const UsersPage: React.FC = () => {
     <Box>
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} sx={{ mb: 3 }}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Staff Users & Permissions
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -219,7 +219,7 @@ export const UsersPage: React.FC = () => {
       )}
 
       {/* Search Bar */}
-      <Paper elevation={0} sx={{ p: 2, mb: 3, borderRadius: 2, border: '1px solid #e2e8f0', bgcolor: '#ffffff' }}>
+      <Paper elevation={0} sx={{ p: 2, mb: 3, borderRadius: 2, border: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-surface)' }}>
         <form onSubmit={handleSearch}>
           <Stack direction="row" spacing={2} alignItems="center">
             <TextField
@@ -242,7 +242,7 @@ export const UsersPage: React.FC = () => {
       {/* Users Table */}
       <TableContainer component={Paper} elevation={1} sx={{ borderRadius: 2, overflow: 'hidden' }}>
         <Table>
-          <TableHead sx={{ bgcolor: '#f1f5f9' }}>
+          <TableHead sx={{ bgcolor: 'var(--rbg-bg-muted)' }}>
             <TableRow>
               <TableCell sx={{ fontWeight: 600 }}>Username</TableCell>
               <TableCell sx={{ fontWeight: 600 }}>Full Name</TableCell>

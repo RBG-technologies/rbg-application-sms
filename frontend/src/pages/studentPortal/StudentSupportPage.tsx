@@ -81,7 +81,7 @@ export const StudentSupportPage: React.FC = () => {
     <Box>
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2} mb={3}>
         <Box>
-          <Typography variant="h4" fontWeight={800} color="#0f172a">
+          <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
             Help & Student Support
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -98,14 +98,14 @@ export const StudentSupportPage: React.FC = () => {
       {loading ? (
         <Box sx={{ py: 6, textAlign: 'center' }}><CircularProgress /></Box>
       ) : tickets.length === 0 ? (
-        <Card elevation={0} sx={{ p: 4, border: '1px solid #e2e8f0', borderRadius: 2.5, textAlign: 'center' }}>
+        <Card elevation={0} sx={{ p: 4, border: '1px solid var(--rbg-border)', borderRadius: 2.5, textAlign: 'center' }}>
           <Typography color="text.secondary">No support requests submitted yet.</Typography>
         </Card>
       ) : (
         <Grid container spacing={2.5}>
           {tickets.map((t) => (
             <Grid item xs={12} md={6} key={t.id}>
-              <Card elevation={0} sx={{ border: '1px solid #e2e8f0', borderRadius: 2.5, height: '100%' }}>
+              <Card elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2.5, height: '100%' }}>
                 <CardContent sx={{ p: 2.5 }}>
                   <Stack direction="row" justifyContent="space-between" mb={1}>
                     <Chip size="small" label={`${t.ticketNumber} · ${t.category}`} variant="outlined" />
@@ -115,7 +115,7 @@ export const StudentSupportPage: React.FC = () => {
                       color={t.status === 'RESOLVED' ? 'success' : t.status === 'IN_PROGRESS' ? 'info' : 'warning'}
                     />
                   </Stack>
-                  <Typography variant="h6" fontWeight={700} color="#0f172a">{t.subject}</Typography>
+                  <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">{t.subject}</Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 1, mb: 2 }}>{t.description}</Typography>
                   <Button size="small" variant="outlined" onClick={() => setActiveTicket(t)} sx={{ textTransform: 'none' }}>
                     View Conversation ({t.replies?.length || 0} replies)

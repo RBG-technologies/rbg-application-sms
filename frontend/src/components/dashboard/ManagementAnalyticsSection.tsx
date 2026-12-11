@@ -50,7 +50,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
       <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2.5 }}>
         <TrendingUpIcon sx={{ color: '#1e40af', fontSize: 28 }} />
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Management & Operations Analytics
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -63,7 +63,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
       <Grid container spacing={2.5} sx={{ mb: 3 }}>
         {/* Completion Rate */}
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderRadius: 2.5, border: '1px solid #bfdbfe', bgcolor: '#eff6ff' }}>
+          <Card sx={{ borderRadius: 2.5, border: '1px solid #bfdbfe', bgcolor: 'var(--rbg-bg-soft-blue)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
@@ -87,7 +87,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
 
         {/* Placement Rate */}
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderRadius: 2.5, border: '1px solid #bbf7d0', bgcolor: '#f0fdf4' }}>
+          <Card sx={{ borderRadius: 2.5, border: '1px solid #bbf7d0', bgcolor: 'var(--rbg-bg-soft-green)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
@@ -111,7 +111,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
 
         {/* Dropout Rate */}
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderRadius: 2.5, border: '1px solid #fecaca', bgcolor: '#fef2f2' }}>
+          <Card sx={{ borderRadius: 2.5, border: '1px solid #fecaca', bgcolor: 'var(--rbg-bg-soft-red)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
@@ -135,14 +135,14 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
 
         {/* Active Students */}
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderRadius: 2.5, border: '1px solid #e2e8f0', bgcolor: '#ffffff' }}>
+          <Card sx={{ borderRadius: 2.5, border: '1px solid var(--rbg-border)', bgcolor: 'var(--rbg-bg-surface)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
                   <Typography variant="caption" fontWeight={700} color="text.secondary">
                     ACTIVE ENROLLMENTS
                   </Typography>
-                  <Typography variant="h4" fontWeight={800} color="#0f172a" sx={{ mt: 0.5 }}>
+                  <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)" sx={{ mt: 0.5 }}>
                     {data.activeStudents}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -160,8 +160,8 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
       <Grid container spacing={3}>
         {/* Course Performance */}
         <Grid item xs={12} lg={6}>
-          <Paper sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
-            <Typography variant="subtitle1" fontWeight={700} color="#0f172a" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Paper sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid var(--rbg-border)' }}>
+            <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
               <SchoolIcon color="primary" fontSize="small" />
               Academic Course Performance Comparison
             </Typography>
@@ -172,7 +172,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
             ) : (
               <TableContainer>
                 <Table size="small">
-                  <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                  <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                     <TableRow>
                       <TableCell sx={{ fontWeight: 700 }}>Course</TableCell>
                       <TableCell sx={{ fontWeight: 700 }} align="center">Students</TableCell>
@@ -210,8 +210,8 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
 
         {/* Batch Occupancy Summary */}
         <Grid item xs={12} lg={6}>
-          <Paper sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
-            <Typography variant="subtitle1" fontWeight={700} color="#0f172a" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Paper sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid var(--rbg-border)' }}>
+            <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" sx={{ mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
               <GroupsIcon color="primary" fontSize="small" />
               Batch Capacity & Trainer Operational Workload
             </Typography>
@@ -222,7 +222,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
             ) : (
               <TableContainer sx={{ maxHeight: 320 }}>
                 <Table size="small" stickyHeader>
-                  <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                  <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                     <TableRow>
                       <TableCell sx={{ fontWeight: 700 }}>Batch</TableCell>
                       <TableCell sx={{ fontWeight: 700 }}>Trainer</TableCell>

@@ -75,8 +75,8 @@ export const QuickActionsBar: React.FC = () => {
         p: 2,
         mb: 3,
         borderRadius: 3,
-        bgcolor: '#ffffff',
-        border: '1px solid #e2e8f0',
+        bgcolor: 'var(--rbg-bg-surface)',
+        border: '1px solid var(--rbg-border)',
       }}
     >
       <Stack direction={{ xs: 'column', md: 'row' }} alignItems={{ md: 'center' }} spacing={1.5} flexWrap="wrap">
@@ -96,11 +96,11 @@ export const QuickActionsBar: React.FC = () => {
                 textTransform: 'none',
                 fontWeight: 600,
                 fontSize: '0.8125rem',
-                borderColor: '#cbd5e1',
-                color: '#1e293b',
+                borderColor: 'var(--rbg-border-strong)',
+                color: 'var(--rbg-text-heading)',
                 '&:hover': {
                   borderColor: '#1e40af',
-                  bgcolor: '#eff6ff',
+                  bgcolor: 'var(--rbg-bg-soft-blue)',
                   color: '#1e40af',
                 },
               }}

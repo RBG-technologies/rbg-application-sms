@@ -20,6 +20,7 @@ import {
   ListItemText,
   TextField,
   Toolbar,
+  Tooltip,
   Typography,
   Avatar,
   Menu,
@@ -57,8 +58,11 @@ import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import LightModeIcon from '@mui/icons-material/LightMode';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useThemeMode } from '../context/ThemeContext';
 import { authApi } from '../api/authApi';
 import { GlobalStudentSearch } from '../components/common/GlobalStudentSearch';
 import { NotificationBell } from '../components/notifications/NotificationBell';
@@ -83,6 +87,7 @@ export const MainLayout: React.FC = () => {
   const accountMenuRef = useRef<HTMLButtonElement | null>(null);
 
   const { user, logout, hasPermission, hasRole, refreshUser } = useAuth();
+  const { isDark, toggleTheme } = useThemeMode();
   const [pwCurrent, setPwCurrent] = useState('');
   const [pwNew, setPwNew] = useState('');
   const [pwConfirm, setPwConfirm] = useState('');
@@ -187,7 +192,7 @@ export const MainLayout: React.FC = () => {
   const drawerContent = (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {/* Drawer Header */}
-      <Toolbar sx={{ px: 2, bgcolor: '#0f172a', color: '#ffffff', minHeight: 64, justifyContent: 'center' }}>
+      <Toolbar sx={{ px: 2, bgcolor: 'var(--rbg-text-primary)', color: '#ffffff', minHeight: 64, justifyContent: 'center' }}>
         <Box
           component="img"
           src="/rbg-emblem.png"
@@ -250,7 +255,7 @@ export const MainLayout: React.FC = () => {
       <Divider />
 
       {/* User Info Bar in Sidebar Bottom */}
-      <Box sx={{ p: 2, bgcolor: '#f8fafc' }}>
+      <Box sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
         <Typography variant="caption" color="text.secondary">
           Logged in as:
         </Typography>
@@ -267,7 +272,7 @@ export const MainLayout: React.FC = () => {
   );
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#f8fafc' }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'var(--rbg-bg-app)' }}>
       <CssBaseline />
 
       {/* Top Navbar */}
@@ -276,10 +281,10 @@ export const MainLayout: React.FC = () => {
         sx={{
           width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
           ml: { md: `${DRAWER_WIDTH}px` },
-          bgcolor: '#ffffff',
-          color: '#1e293b',
-          boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)',
-          borderBottom: '1px solid #e2e8f0',
+          bgcolor: 'var(--rbg-bg-surface)',
+          color: 'var(--rbg-text-primary)',
+          boxShadow: isDark ? '0 1px 3px 0 rgba(0, 0, 0, 0.4)' : '0 1px 3px 0 rgba(0, 0, 0, 0.05)',
+          borderBottom: '1px solid var(--rbg-border)',
           '@media print': {
             display: 'none !important',
           },
@@ -332,15 +337,30 @@ export const MainLayout: React.FC = () => {
             </Box>
           )}
 
-          <Stack direction="row" spacing={{ xs: 1, sm: 1.5 }} alignItems="center" sx={{ flexShrink: 0, ml: 'auto' }}>
+          <Stack direction="row" spacing={{ xs: 0.75, sm: 1.5 }} alignItems="center" sx={{ flexShrink: 0, ml: 'auto' }}>
+            <Tooltip title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}>
+              <IconButton
+                aria-label="toggle color mode"
+                onClick={toggleTheme}
+                size="small"
+                sx={{
+                  bgcolor: 'var(--rbg-bg-subtle)',
+                  border: '1px solid var(--rbg-border)',
+                  color: isDark ? '#fbbf24' : '#334155',
+                  '&:hover': { bgcolor: 'var(--rbg-bg-muted)' },
+                }}
+              >
+                {isDark ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
+              </IconButton>
+            </Tooltip>
             <NotificationBell />
             {user?.roles?.[0] && (
               <Chip
                 label={user.roles[0]}
                 size="small"
                 sx={{
-                  bgcolor: '#eff6ff',
-                  color: '#1d4ed8',
+                  bgcolor: 'var(--rbg-bg-soft-blue)',
+                  color: 'var(--rbg-text-accent)',
                   fontWeight: 600,
                   fontSize: { xs: '0.68rem', sm: '0.75rem' },
                   maxWidth: { xs: 112, sm: 'none' },
@@ -374,16 +394,20 @@ export const MainLayout: React.FC = () => {
             PaperProps={{
               sx: {
                 mt: 1,
-                minWidth: 185,
+                minWidth: 195,
                 borderRadius: 2,
-                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.14)',
-                border: '1px solid #e2e8f0',
+                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.25)',
+                border: '1px solid var(--rbg-border)',
               },
             }}
           >
             <MenuItem onClick={() => { handleMenuClose(); navigate('/profile'); }}>
               <ListItemIcon><AccountCircleIcon fontSize="small" /></ListItemIcon>
               My Profile
+            </MenuItem>
+            <MenuItem onClick={() => { toggleTheme(); handleMenuClose(); }}>
+              <ListItemIcon>{isDark ? <LightModeIcon fontSize="small" sx={{ color: '#fbbf24' }} /> : <DarkModeIcon fontSize="small" />}</ListItemIcon>
+              {isDark ? 'Light Mode' : 'Dark Mode'}
             </MenuItem>
             <Divider />
             <MenuItem onClick={handleLogout} sx={{ color: 'error.main' }}>
@@ -424,7 +448,7 @@ export const MainLayout: React.FC = () => {
           variant="permanent"
           sx={{
             display: { xs: 'none', md: 'block' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: DRAWER_WIDTH, borderRight: '1px solid #e2e8f0' },
+            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: DRAWER_WIDTH, borderRight: '1px solid var(--rbg-border)' },
           }}
           open
         >

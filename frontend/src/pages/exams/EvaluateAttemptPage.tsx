@@ -130,7 +130,7 @@ export const EvaluateAttemptPage: React.FC = () => {
         <CardContent sx={{ p: 3 }}>
           <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2}>
             <Box>
-              <Typography variant="h5" fontWeight={700} color="#0f172a">
+              <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
                 Descriptive Answer Evaluation
               </Typography>
               <Typography variant="body2" color="text.secondary" mt={0.5}>
@@ -188,7 +188,7 @@ export const EvaluateAttemptPage: React.FC = () => {
             const isSavingThis = savingAnswerId === item.answerId;
 
             return (
-              <Card key={item.answerId} sx={{ borderRadius: 2, border: '1px solid #e2e8f0' }}>
+              <Card key={item.answerId} sx={{ borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
                 <CardContent sx={{ p: 3 }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
                     <Stack direction="row" spacing={1} alignItems="center">
@@ -203,13 +203,13 @@ export const EvaluateAttemptPage: React.FC = () => {
                     />
                   </Stack>
 
-                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a" paragraph>
+                  <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" paragraph>
                     {item.questionText}
                   </Typography>
 
                   {/* Evaluation Guide if present */}
                   {item.evaluationGuide && (
-                    <Box sx={{ mb: 2.5, p: 2, bgcolor: '#f8fafc', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
+                    <Box sx={{ mb: 2.5, p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
                       <Typography variant="caption" fontWeight={700} color="#1e40af" display="block">
                         TRAINER EVALUATION CRITERIA
                       </Typography>

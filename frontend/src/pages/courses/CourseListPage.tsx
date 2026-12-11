@@ -228,7 +228,7 @@ export const CourseListPage: React.FC = () => {
       {/* Header */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} mb={3} gap={2}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Course Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -295,19 +295,19 @@ export const CourseListPage: React.FC = () => {
       {/* Course Data Table */}
       <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
         <Table>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
+          <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
             <TableRow>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Course Name</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Duration</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Fee (INR)</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }} align="center">
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Course Name</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Duration</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Fee (INR)</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }} align="center">
                 Total Batches
               </TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }} align="center">
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }} align="center">
                 Active Batches
               </TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Status</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }} align="right">
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Status</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }} align="right">
                 Actions
               </TableCell>
             </TableRow>
@@ -337,7 +337,7 @@ export const CourseListPage: React.FC = () => {
             ) : (
               courses.map((course) => (
                 <TableRow key={course.id} hover>
-                  <TableCell sx={{ fontWeight: 600, color: '#1e293b' }}>
+                  <TableCell sx={{ fontWeight: 600, color: 'var(--rbg-text-heading)' }}>
                     {course.courseName}
                     {course.description && (
                       <Typography variant="caption" display="block" color="text.secondary" noWrap sx={{ maxWidth: 280 }}>
@@ -554,7 +554,7 @@ export const CourseListPage: React.FC = () => {
                 <Typography variant="caption" color="text.secondary">
                   DESCRIPTION
                 </Typography>
-                <Typography variant="body2" color="#334155">
+                <Typography variant="body2" color="var(--rbg-text-secondary)">
                   {detailCourse.description}
                 </Typography>
               </Box>
@@ -596,7 +596,7 @@ export const CourseListPage: React.FC = () => {
             <Box>
               <Stack direction="row" alignItems="center" spacing={1} mb={1.5}>
                 <ClassIcon color="primary" fontSize="small" />
-                <Typography variant="subtitle2" fontWeight={700} color="#0f172a">
+                <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-primary)">
                   Associated Batches ({associatedBatches.length})
                 </Typography>
               </Stack>
@@ -606,7 +606,7 @@ export const CourseListPage: React.FC = () => {
                   <CircularProgress size={24} />
                 </Box>
               ) : associatedBatches.length === 0 ? (
-                <Paper variant="outlined" sx={{ p: 2.5, textAlign: 'center', bgcolor: '#f8fafc', borderRadius: 2 }}>
+                <Paper variant="outlined" sx={{ p: 2.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2 }}>
                   <Typography variant="body2" color="text.secondary">
                     No batches scheduled under this course yet.
                   </Typography>
@@ -617,10 +617,10 @@ export const CourseListPage: React.FC = () => {
                     <ListItem
                       key={b.id}
                       sx={{
-                        bgcolor: '#f8fafc',
+                        bgcolor: 'var(--rbg-bg-subtle)',
                         borderRadius: 1.5,
                         mb: 1,
-                        border: '1px solid #e2e8f0',
+                        border: '1px solid var(--rbg-border)',
                       }}
                     >
                       <ListItemText

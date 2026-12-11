@@ -25,7 +25,7 @@ export const UnauthorizedPage: React.FC = () => {
         }}
       >
         <GppBadIcon sx={{ fontSize: 72, color: 'error.main', mb: 2 }} />
-        <Typography variant="h4" fontWeight={700} gutterBottom color="#0f172a">
+        <Typography variant="h4" fontWeight={700} gutterBottom color="var(--rbg-text-primary)">
           403 — Access Denied
         </Typography>
         <Typography variant="body1" color="text.secondary" paragraph>

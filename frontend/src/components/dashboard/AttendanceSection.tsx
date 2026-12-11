@@ -88,7 +88,7 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
     <Box sx={{ mb: 4 }}>
       <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
         <EventAvailableIcon color="primary" />
-        <Typography variant="h6" fontWeight={700} color="#0f172a">
+        <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
           Attendance Analytics
         </Typography>
       </Stack>
@@ -96,14 +96,14 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
       <Grid container spacing={3}>
         {/* Attendance Donut / Breakdown */}
         <Grid item xs={12} md={4}>
-          <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Typography variant="subtitle2" fontWeight={700} color="text.secondary" gutterBottom>
                 OVERALL ATTENDANCE
               </Typography>
 
               <Stack direction="row" alignItems="baseline" spacing={1} sx={{ mb: 2 }}>
-                <Typography variant="h3" fontWeight={800} color="#0f172a">
+                <Typography variant="h3" fontWeight={800} color="var(--rbg-text-primary)">
                   {summary ? formatPercentage(summary.overallPercentage) : '0%'}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
@@ -141,7 +141,7 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
                 </Box>
               )}
 
-              <Stack direction="row" justifyContent="space-around" sx={{ mt: 1, pt: 1.5, borderTop: '1px solid #f1f5f9' }}>
+              <Stack direction="row" justifyContent="space-around" sx={{ mt: 1, pt: 1.5, borderTop: '1px solid var(--rbg-border)' }}>
                 <Box sx={{ textAlign: 'center' }}>
                   <Typography variant="caption" color="text.secondary">Present</Typography>
                   <Typography variant="subtitle1" fontWeight={700} color="#16a34a">
@@ -167,7 +167,7 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
 
         {/* Monthly Attendance Trend */}
         <Grid item xs={12} md={8}>
-          <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Typography variant="subtitle2" fontWeight={700} color="text.secondary" gutterBottom>
                 MONTHLY ATTENDANCE TREND
@@ -180,7 +180,7 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
                 <Box sx={{ width: '100%', height: 260 }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={monthlyTrend} margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--rbg-border)" />
                       <XAxis dataKey="monthName" tick={{ fontSize: 12, fill: '#64748b' }} />
                       <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(v) => `${v}%`} />
                       <RechartsTooltip formatter={(val: number) => [`${val}%`, 'Attendance']} />
@@ -209,11 +209,11 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
 
         {/* Low Attendance Students Table */}
         <Grid item xs={12}>
-          <Card sx={{ borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <Card sx={{ borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} sx={{ mb: 2 }}>
                 <Box>
-                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+                  <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)">
                     Students With Low Attendance
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -231,16 +231,16 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
               </Stack>
 
               {lowAttendanceStudents && lowAttendanceStudents.length > 0 ? (
-                <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #f1f5f9', borderRadius: 2 }}>
+                <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
                   <Table size="small">
-                    <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                    <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                       <TableRow>
-                        <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Student ID</TableCell>
-                        <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Student Name</TableCell>
-                        <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Course</TableCell>
-                        <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Batch</TableCell>
-                        <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>Attendance %</TableCell>
-                        <TableCell align="center" sx={{ fontWeight: 700, color: '#475569' }}>Status</TableCell>
+                        <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Student ID</TableCell>
+                        <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Student Name</TableCell>
+                        <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Course</TableCell>
+                        <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Batch</TableCell>
+                        <TableCell align="right" sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Attendance %</TableCell>
+                        <TableCell align="center" sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Status</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -288,9 +288,9 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
                   </Table>
                 </TableContainer>
               ) : (
-                <Box sx={{ p: 4, textAlign: 'center', bgcolor: '#f8fafc', borderRadius: 2 }}>
+                <Box sx={{ p: 4, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2 }}>
                   <CheckCircleOutlineIcon color="success" sx={{ fontSize: 36, mb: 1 }} />
-                  <Typography variant="body2" fontWeight={600} color="#0f172a">
+                  <Typography variant="body2" fontWeight={600} color="var(--rbg-text-primary)">
                     No students currently below the {threshold}% attendance threshold.
                   </Typography>
                   <Typography variant="caption" color="text.secondary">

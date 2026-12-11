@@ -187,7 +187,7 @@ export const FeeDetailsPage: React.FC = () => {
       case 'OVERDUE':
         return <Chip label="OVERDUE" color="error" sx={{ fontWeight: 700 }} />;
       case 'WAIVED':
-        return <Chip label="WAIVED" sx={{ bgcolor: '#e2e8f0', color: '#475569', fontWeight: 700 }} />;
+        return <Chip label="WAIVED" sx={{ bgcolor: '#e2e8f0', color: 'var(--rbg-text-muted)', fontWeight: 700 }} />;
       case 'CANCELLED':
         return <Chip label="CANCELLED" sx={{ bgcolor: '#cbd5e1', color: '#64748b', fontWeight: 700 }} />;
       default:
@@ -226,7 +226,7 @@ export const FeeDetailsPage: React.FC = () => {
           </IconButton>
           <Box>
             <Stack direction="row" alignItems="center" spacing={1.5}>
-              <Typography variant="h4" fontWeight={800} color="#0f172a">
+              <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
                 {fee.studentName}
               </Typography>
               <Chip label={fee.studentRbgId} color="primary" sx={{ fontWeight: 700 }} />
@@ -273,7 +273,7 @@ export const FeeDetailsPage: React.FC = () => {
               <Typography variant="caption" color="text.secondary" fontWeight={700}>
                 ORIGINAL FEE
               </Typography>
-              <Typography variant="h6" fontWeight={800} color="#334155">
+              <Typography variant="h6" fontWeight={800} color="var(--rbg-text-secondary)">
                 {formatCurrency(fee.originalAmount)}
               </Typography>
             </Paper>
@@ -374,9 +374,9 @@ export const FeeDetailsPage: React.FC = () => {
             <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
               Installment Schedule ({fee.installments.length} Installments)
             </Typography>
-            <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+            <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 700 }}>Installment</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>Due Date</TableCell>
@@ -462,9 +462,9 @@ export const FeeDetailsPage: React.FC = () => {
               No payments have been recorded yet against this fee.
             </Typography>
           ) : (
-            <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+            <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 700 }}>Receipt #</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>Payment Date</TableCell>
@@ -555,10 +555,10 @@ export const FeeDetailsPage: React.FC = () => {
             )}
 
             {/* Student & Course Summary */}
-            <Box sx={{ mb: 2, p: 1.5, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #e2e8f0' }}>
+            <Box sx={{ mb: 2, p: 1.5, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
-                  <Typography variant="body2" fontWeight={700} color="#0f172a">
+                  <Typography variant="body2" fontWeight={700} color="var(--rbg-text-primary)">
                     {fee.studentName}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -575,7 +575,7 @@ export const FeeDetailsPage: React.FC = () => {
             </Box>
 
             {/* Real-time Balance Calculation Preview */}
-            <Card sx={{ bgcolor: '#eff6ff', border: '1px solid #bfdbfe', mb: 2.5, borderRadius: 2 }}>
+            <Card sx={{ bgcolor: 'var(--rbg-bg-soft-blue)', border: '1px solid #bfdbfe', mb: 2.5, borderRadius: 2 }}>
               <CardContent sx={{ py: 1.5 }}>
                 <Grid container spacing={1} alignItems="center">
                   <Grid item xs={4}>

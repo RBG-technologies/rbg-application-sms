@@ -164,7 +164,7 @@ export const QuestionBankPage: React.FC = () => {
       {/* Header */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} mb={3}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Question Bank
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -303,7 +303,7 @@ export const QuestionBankPage: React.FC = () => {
       {/* Questions Table */}
       <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
         <Table>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
+          <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
             <TableRow>
               <TableCell sx={{ fontWeight: 700, width: '4%' }}>#</TableCell>
               <TableCell sx={{ fontWeight: 700, width: '40%' }}>Question</TableCell>
@@ -348,7 +348,7 @@ export const QuestionBankPage: React.FC = () => {
                 <TableRow key={q.id} hover>
                   <TableCell>{page * 15 + idx + 1}</TableCell>
                   <TableCell>
-                    <Typography variant="body2" fontWeight={600} color="#0f172a" noWrap sx={{ maxWidth: 450 }}>
+                    <Typography variant="body2" fontWeight={600} color="var(--rbg-text-primary)" noWrap sx={{ maxWidth: 450 }}>
                       {q.questionText}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -432,7 +432,7 @@ export const QuestionBankPage: React.FC = () => {
       >
         {previewQuestion && (
           <>
-            <DialogTitle sx={{ borderBottom: '1px solid #e2e8f0', pb: 2 }}>
+            <DialogTitle sx={{ borderBottom: '1px solid var(--rbg-border)', pb: 2 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
                   <Typography variant="h6" fontWeight={700}>
@@ -450,7 +450,7 @@ export const QuestionBankPage: React.FC = () => {
               </Stack>
             </DialogTitle>
             <DialogContent sx={{ py: 3 }}>
-              <Typography variant="subtitle1" fontWeight={700} color="#0f172a" paragraph>
+              <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" paragraph>
                 {previewQuestion.questionText}
               </Typography>
 
@@ -489,7 +489,7 @@ export const QuestionBankPage: React.FC = () => {
               )}
 
               {previewQuestion.evaluationGuide && (
-                <Box sx={{ mt: 2.5, p: 2, bgcolor: '#f8fafc', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
+                <Box sx={{ mt: 2.5, p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
                   <Typography variant="caption" fontWeight={700} color="#1e40af" display="block">
                     EVALUATION GUIDE (TRAINER)
                   </Typography>
@@ -500,7 +500,7 @@ export const QuestionBankPage: React.FC = () => {
               )}
 
               {previewQuestion.explanation && (
-                <Box sx={{ mt: 2, p: 2, bgcolor: '#eff6ff', borderRadius: 2, borderLeft: '4px solid #3b82f6' }}>
+                <Box sx={{ mt: 2, p: 2, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2, borderLeft: '4px solid #3b82f6' }}>
                   <Typography variant="caption" fontWeight={700} color="#1d4ed8" display="block">
                     EXPLANATION
                   </Typography>
@@ -510,7 +510,7 @@ export const QuestionBankPage: React.FC = () => {
                 </Box>
               )}
             </DialogContent>
-            <DialogActions sx={{ px: 3, py: 2, borderTop: '1px solid #e2e8f0' }}>
+            <DialogActions sx={{ px: 3, py: 2, borderTop: '1px solid var(--rbg-border)' }}>
               <Button onClick={() => setPreviewQuestion(null)} sx={{ textTransform: 'none' }}>
                 Close
               </Button>

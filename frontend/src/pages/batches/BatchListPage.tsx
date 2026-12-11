@@ -285,7 +285,7 @@ export const BatchListPage: React.FC = () => {
       {/* Header */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} mb={3} gap={2}>
         <Box>
-          <Typography variant="h5" fontWeight={700} color="#0f172a">
+          <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Batch Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -372,16 +372,16 @@ export const BatchListPage: React.FC = () => {
       {/* Batch Data Table */}
       <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
         <Table>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
+          <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
             <TableRow>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Batch No</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Batch Name</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Course</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Timing</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Trainer</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Start Date</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Status</TableCell>
-              <TableCell sx={{ fontWeight: 700, color: '#475569' }} align="right">
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Batch No</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Batch Name</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Course</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Timing</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Trainer</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Start Date</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Status</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }} align="right">
                 Actions
               </TableCell>
             </TableRow>
@@ -414,7 +414,7 @@ export const BatchListPage: React.FC = () => {
                   <TableCell sx={{ fontWeight: 700, color: '#1e40af' }}>
                     #{batch.batchNumber}
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 600, color: '#1e293b' }}>
+                  <TableCell sx={{ fontWeight: 600, color: 'var(--rbg-text-heading)' }}>
                     {batch.batchName}
                   </TableCell>
                   <TableCell>
@@ -685,16 +685,16 @@ export const BatchListPage: React.FC = () => {
               <Typography variant="h5" fontWeight={700} color="#1e40af">
                 Batch #{detailBatch.batchNumber}
               </Typography>
-              <Typography variant="subtitle1" fontWeight={600} color="#0f172a">
+              <Typography variant="subtitle1" fontWeight={600} color="var(--rbg-text-primary)">
                 {detailBatch.batchName}
               </Typography>
             </Box>
 
-            <Box sx={{ p: 2, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #e2e8f0' }}>
+            <Box sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, border: '1px solid var(--rbg-border)' }}>
               <Typography variant="caption" color="text.secondary">
                 LINKED ACADEMIC COURSE
               </Typography>
-              <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+              <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)">
                 {detailBatch.courseName}
               </Typography>
               {detailBatch.courseFee && (
@@ -755,7 +755,7 @@ export const BatchListPage: React.FC = () => {
 
             <Divider />
 
-            <Box sx={{ p: 2, bgcolor: '#eff6ff', borderRadius: 2, border: '1px solid #bfdbfe' }}>
+            <Box sx={{ p: 2, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2, border: '1px solid #bfdbfe' }}>
               <Typography variant="subtitle2" fontWeight={700} color="#1e40af" gutterBottom>
                 PHASE 5 READINESS
               </Typography>

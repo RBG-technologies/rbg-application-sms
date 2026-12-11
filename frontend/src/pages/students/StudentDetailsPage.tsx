@@ -282,7 +282,7 @@ export const StudentDetailsPage: React.FC = () => {
     <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 1200, mx: 'auto' }}>
       {/* Back Button */}
       <Stack direction="row" alignItems="center" spacing={1} mb={2.5}>
-        <IconButton onClick={() => navigate('/students')} sx={{ bgcolor: '#ffffff' }}>
+        <IconButton onClick={() => navigate('/students')} sx={{ bgcolor: 'var(--rbg-bg-surface)' }}>
           <ArrowBackIcon />
         </IconButton>
         <Typography variant="body2" color="text.secondary">
@@ -318,7 +318,7 @@ export const StudentDetailsPage: React.FC = () => {
             </Box>
             <Box>
               <Stack direction="row" spacing={1} alignItems="center">
-                <Typography variant="h5" fontWeight={700} color="#0f172a">
+                <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
                   {student.fullName}
                 </Typography>
                 <Chip
@@ -431,7 +431,7 @@ export const StudentDetailsPage: React.FC = () => {
         </Stack>
 
         {/* Instant 360° Top-Level KPI Summary */}
-        <Grid container spacing={2} sx={{ mt: 2, pt: 2, borderTop: '1px solid #e2e8f0' }}>
+        <Grid container spacing={2} sx={{ mt: 2, pt: 2, borderTop: '1px solid var(--rbg-border)' }}>
           <Grid item xs={6} sm={3}>
             <Typography variant="caption" color="text.secondary" fontWeight={700}>
               ATTENDANCE
@@ -569,7 +569,7 @@ export const StudentDetailsPage: React.FC = () => {
           {/* Academic Lifecycle Integration Metrics */}
           <Card sx={{ borderRadius: 3 }}>
             <CardContent>
-              <Typography variant="subtitle1" fontWeight={700} color="#0f172a" mb={2}>
+              <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" mb={2}>
                 Academic Lifecycle Integration Metrics
               </Typography>
               <Grid container spacing={2}>
@@ -579,9 +579,9 @@ export const StudentDetailsPage: React.FC = () => {
                     sx={{
                       p: 2,
                       textAlign: 'center',
-                      bgcolor: '#f8fafc',
+                      bgcolor: 'var(--rbg-bg-subtle)',
                       cursor: 'pointer',
-                      '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' }
+                      '&:hover': { borderColor: 'primary.main', bgcolor: 'var(--rbg-bg-soft-blue)' }
                     }}
                     onClick={() => setTabValue(4)}
                   >
@@ -603,9 +603,9 @@ export const StudentDetailsPage: React.FC = () => {
                     sx={{
                       p: 2,
                       textAlign: 'center',
-                      bgcolor: '#f8fafc',
+                      bgcolor: 'var(--rbg-bg-subtle)',
                       cursor: 'pointer',
-                      '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' },
+                      '&:hover': { borderColor: 'primary.main', bgcolor: 'var(--rbg-bg-soft-blue)' },
                     }}
                     onClick={() => setTabValue(5)}
                   >
@@ -627,9 +627,9 @@ export const StudentDetailsPage: React.FC = () => {
                     sx={{
                       p: 2,
                       textAlign: 'center',
-                      bgcolor: '#f8fafc',
+                      bgcolor: 'var(--rbg-bg-subtle)',
                       cursor: 'pointer',
-                      '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' },
+                      '&:hover': { borderColor: 'primary.main', bgcolor: 'var(--rbg-bg-soft-blue)' },
                     }}
                     onClick={() => setTabValue(6)}
                   >
@@ -664,7 +664,7 @@ export const StudentDetailsPage: React.FC = () => {
                           : eligibility?.overallStatus === 'NOT_ELIGIBLE'
                           ? 'error.light'
                           : 'divider',
-                      '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' },
+                      '&:hover': { borderColor: 'primary.main', bgcolor: 'var(--rbg-bg-soft-blue)' },
                     }}
                     onClick={() => setTabValue(7)}
                   >
@@ -892,17 +892,17 @@ export const StudentDetailsPage: React.FC = () => {
           {/* Summary Cards */}
           <Grid container spacing={2}>
             <Grid item xs={6} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2 }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={600}>
                   TOTAL CLASS DAYS
                 </Typography>
-                <Typography variant="h5" fontWeight={800} color="#0f172a" mt={0.5}>
+                <Typography variant="h5" fontWeight={800} color="var(--rbg-text-primary)" mt={0.5}>
                   {attSummary ? attSummary.classDays : 0}
                 </Typography>
               </Paper>
             </Grid>
             <Grid item xs={6} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#f0fdf4', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-green)', borderRadius: 2 }}>
                 <Typography variant="caption" color="success.main" fontWeight={600}>
                   PRESENT
                 </Typography>
@@ -912,7 +912,7 @@ export const StudentDetailsPage: React.FC = () => {
               </Paper>
             </Grid>
             <Grid item xs={6} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#fef2f2', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-red)', borderRadius: 2 }}>
                 <Typography variant="caption" color="error.main" fontWeight={600}>
                   ABSENT
                 </Typography>
@@ -922,7 +922,7 @@ export const StudentDetailsPage: React.FC = () => {
               </Paper>
             </Grid>
             <Grid item xs={6} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#fffbeb', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-amber)', borderRadius: 2 }}>
                 <Typography variant="caption" color="warning.main" fontWeight={600}>
                   LEAVE
                 </Typography>
@@ -932,7 +932,7 @@ export const StudentDetailsPage: React.FC = () => {
               </Paper>
             </Grid>
             <Grid item xs={12} sm={2.4}>
-              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: '#eff6ff', borderRadius: 2 }}>
+              <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2 }}>
                 <Typography variant="caption" color="#1e40af" fontWeight={600}>
                   ATTENDANCE %
                 </Typography>
@@ -944,10 +944,10 @@ export const StudentDetailsPage: React.FC = () => {
           </Grid>
 
           {/* History Table */}
-          <Card sx={{ borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <Card sx={{ borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <CardContent sx={{ p: 3 }}>
               <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems="center" mb={2.5} spacing={2}>
-                <Typography variant="h6" fontWeight={700} color="#0f172a">
+                <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                   Attendance Records
                 </Typography>
                 <TextField
@@ -964,10 +964,10 @@ export const StudentDetailsPage: React.FC = () => {
                 </TextField>
               </Stack>
 
-              <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+              <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
                 <Table size="small">
                   <TableHead>
-                    <TableRow sx={{ bgcolor: '#f8fafc' }}>
+                    <TableRow sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                       <TableCell sx={{ fontWeight: 700 }}>Date</TableCell>
                       <TableCell sx={{ fontWeight: 700 }}>Program</TableCell>
                       <TableCell sx={{ fontWeight: 700 }}>Course</TableCell>
@@ -1061,7 +1061,7 @@ export const StudentDetailsPage: React.FC = () => {
                   <Typography variant="caption" color="text.secondary">
                     EXAMS ATTEMPTED
                   </Typography>
-                  <Typography variant="h5" fontWeight={800} color="#0f172a">
+                  <Typography variant="h5" fontWeight={800} color="var(--rbg-text-primary)">
                     {examPerformance ? examPerformance.totalExams : 0}
                   </Typography>
                 </CardContent>
@@ -1096,7 +1096,7 @@ export const StudentDetailsPage: React.FC = () => {
           {/* Exam Attempts Performance Table */}
           <Card sx={{ borderRadius: 3 }}>
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h6" fontWeight={700} color="#0f172a" mb={2}>
+              <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" mb={2}>
                 Examination Performance Record
               </Typography>
 
@@ -1109,7 +1109,7 @@ export const StudentDetailsPage: React.FC = () => {
               ) : (
                 <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
                   <Table>
-                    <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                    <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                       <TableRow>
                         <TableCell sx={{ fontWeight: 700 }}>Exam</TableCell>
                         <TableCell sx={{ fontWeight: 700 }}>Subject</TableCell>
@@ -1128,7 +1128,7 @@ export const StudentDetailsPage: React.FC = () => {
                     <TableBody>
                       {examPerformance.records.map((rec, i) => (
                         <TableRow key={i} hover>
-                          <TableCell sx={{ fontWeight: 600, color: '#0f172a' }}>{rec.examName}</TableCell>
+                          <TableCell sx={{ fontWeight: 600, color: 'var(--rbg-text-primary)' }}>{rec.examName}</TableCell>
                           <TableCell>{rec.subject || '-'}</TableCell>
                           <TableCell>{rec.examDate}</TableCell>
                           <TableCell align="center">
@@ -1179,7 +1179,7 @@ export const StudentDetailsPage: React.FC = () => {
                       <Typography variant="caption" color="text.secondary" fontWeight={700}>
                         TOTAL PAYABLE
                       </Typography>
-                      <Typography variant="h5" fontWeight={800} color="#1e293b" sx={{ mt: 0.5 }}>
+                      <Typography variant="h5" fontWeight={800} color="var(--rbg-text-heading)" sx={{ mt: 0.5 }}>
                         ₹{feeProfile.totalFees.toLocaleString('en-IN')}
                       </Typography>
                     </CardContent>
@@ -1242,7 +1242,7 @@ export const StudentDetailsPage: React.FC = () => {
               <Card sx={{ borderRadius: 3 }}>
                 <CardContent>
                   <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                    <Typography variant="h6" fontWeight={700} color="#0f172a">
+                    <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                       Fee Accounts ({feeProfile.fees.length})
                     </Typography>
                     {hasPermission('FEE_CREATE') && (
@@ -1257,9 +1257,9 @@ export const StudentDetailsPage: React.FC = () => {
                     )}
                   </Stack>
 
-                  <TableContainer sx={{ border: '1px solid #e2e8f0', borderRadius: 2 }}>
+                  <TableContainer sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
                     <Table size="small">
-                      <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                      <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                         <TableRow>
                           <TableCell sx={{ fontWeight: 700 }}>Fee Type</TableCell>
                           <TableCell sx={{ fontWeight: 700 }}>Description</TableCell>
@@ -1340,11 +1340,11 @@ export const StudentDetailsPage: React.FC = () => {
       {tabValue === 7 && (
         <Stack spacing={3}>
           {/* Eligibility Header Card */}
-          <Card sx={{ borderRadius: 3, border: '1px solid #e2e8f0' }}>
+          <Card sx={{ borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
             <CardContent sx={{ p: 3 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2, mb: 3 }}>
                 <Box>
-                  <Typography variant="h6" fontWeight={700} color="#0f172a">
+                  <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                     Automated Eligibility Assessment
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
@@ -1820,7 +1820,7 @@ export const StudentDetailsPage: React.FC = () => {
               <Alert severity="info">
                 Share these temporary credentials with {student.fullName}. They will be prompted to set a new password upon signing in.
               </Alert>
-              <Box sx={{ p: 2, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #cbd5e1' }}>
+              <Box sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, border: '1px solid var(--rbg-border-strong)' }}>
                 <Typography variant="caption" color="text.secondary">Portal Username</Typography>
                 <Typography variant="h6" fontWeight={700}>{portalCreds.username}</Typography>
                 <Divider sx={{ my: 1 }} />

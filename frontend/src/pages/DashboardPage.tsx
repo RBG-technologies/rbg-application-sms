@@ -253,7 +253,7 @@ export const DashboardPage: React.FC = () => {
               onClick={loadDashboardData}
               disabled={loading}
               sx={{
-                bgcolor: '#ffffff',
+                bgcolor: 'var(--rbg-bg-surface)',
                 color: '#1e40af',
                 fontWeight: 700,
                 textTransform: 'none',
@@ -309,7 +309,7 @@ export const DashboardPage: React.FC = () => {
       {/* Primary KPI Cards Grid */}
       {summary && (
         <Box sx={{ mb: 4 }}>
-          <Typography variant="h6" fontWeight={700} color="#0f172a" sx={{ mb: 2 }}>
+          <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)" sx={{ mb: 2 }}>
             Institute Key Performance Indicators
           </Typography>
 
@@ -446,7 +446,7 @@ export const DashboardPage: React.FC = () => {
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
             <Stack direction="row" spacing={1} alignItems="center">
               <FactCheckIcon color="primary" />
-              <Typography variant="h6" fontWeight={700} color="#0f172a">
+              <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                 Student Program & Activity Eligibility Overview
               </Typography>
             </Stack>
@@ -514,21 +514,21 @@ export const DashboardPage: React.FC = () => {
           {/* Course-wise Student Distribution */}
           {summary.courses && (
             <Grid item xs={12} md={5}>
-              <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+              <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
                 <CardContent sx={{ p: 2.5 }}>
-                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a" gutterBottom>
+                  <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" gutterBottom>
                     Course Enrollment Distribution
                   </Typography>
                   <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
                     Student counts enrolled per training program
                   </Typography>
 
-                  <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #f1f5f9', borderRadius: 2 }}>
+                  <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
                     <Table size="small">
-                      <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                      <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                         <TableRow>
-                          <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Course</TableCell>
-                          <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>Students</TableCell>
+                          <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Course</TableCell>
+                          <TableCell align="right" sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Students</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -559,23 +559,23 @@ export const DashboardPage: React.FC = () => {
           {/* Batches Overview */}
           {summary.batches && (
             <Grid item xs={12} md={7}>
-              <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+              <Card sx={{ height: '100%', borderRadius: 3, border: '1px solid var(--rbg-border)' }}>
                 <CardContent sx={{ p: 2.5 }}>
-                  <Typography variant="subtitle1" fontWeight={700} color="#0f172a" gutterBottom>
+                  <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-primary)" gutterBottom>
                     Batches Overview
                   </Typography>
                   <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
                     Active and planned student training batches
                   </Typography>
 
-                  <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #f1f5f9', borderRadius: 2 }}>
+                  <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2 }}>
                     <Table size="small">
-                      <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                      <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                         <TableRow>
-                          <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Batch</TableCell>
-                          <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Course</TableCell>
-                          <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>Students</TableCell>
-                          <TableCell align="center" sx={{ fontWeight: 700, color: '#475569' }}>Status</TableCell>
+                          <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Batch</TableCell>
+                          <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Course</TableCell>
+                          <TableCell align="right" sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Students</TableCell>
+                          <TableCell align="center" sx={{ fontWeight: 700, color: 'var(--rbg-text-muted)' }}>Status</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>

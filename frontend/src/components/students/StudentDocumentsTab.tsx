@@ -155,7 +155,7 @@ export const StudentDocumentsTab: React.FC<Props> = ({ studentId }) => {
       <CardContent sx={{ p: 3 }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} mb={3}>
           <Box>
-            <Typography variant="h6" fontWeight={700} color="#0f172a">
+            <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
               Student Document Vault
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -197,12 +197,12 @@ export const StudentDocumentsTab: React.FC<Props> = ({ studentId }) => {
               px: 3,
               textAlign: 'center',
               borderRadius: 3,
-              bgcolor: '#f8fafc',
-              borderColor: '#e2e8f0',
+              bgcolor: 'var(--rbg-bg-subtle)',
+              borderColor: 'var(--rbg-border)',
             }}
           >
             <DescriptionIcon sx={{ fontSize: 48, color: '#94a3b8', mb: 1.5 }} />
-            <Typography variant="subtitle1" fontWeight={700} color="#1e293b">
+            <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-heading)">
               No Documents Uploaded Yet
             </Typography>
             <Typography variant="body2" color="text.secondary" maxWidth={420} mx="auto" mt={0.5}>
@@ -212,7 +212,7 @@ export const StudentDocumentsTab: React.FC<Props> = ({ studentId }) => {
         ) : (
           <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
             <Table>
-              <TableHead sx={{ bgcolor: '#f8fafc' }}>
+              <TableHead sx={{ bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <TableRow>
                   <TableCell sx={{ fontWeight: 700 }}>Document</TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>Type</TableCell>
@@ -231,7 +231,7 @@ export const StudentDocumentsTab: React.FC<Props> = ({ studentId }) => {
                       <Stack direction="row" spacing={1.5} alignItems="center">
                         {getDocIcon(doc.documentType, doc.mimeType)}
                         <Box>
-                          <Typography variant="body2" fontWeight={600} color="#0f172a">
+                          <Typography variant="body2" fontWeight={600} color="var(--rbg-text-primary)">
                             {doc.documentTitle || doc.fileName}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
@@ -326,13 +326,13 @@ export const StudentDocumentsTab: React.FC<Props> = ({ studentId }) => {
 
             <Box
               sx={{
-                border: '2px dashed #cbd5e1',
+                border: '2px dashed var(--rbg-border-strong)',
                 borderRadius: 2,
                 p: 3,
                 textAlign: 'center',
-                bgcolor: '#f8fafc',
+                bgcolor: 'var(--rbg-bg-subtle)',
                 cursor: 'pointer',
-                '&:hover': { borderColor: 'primary.main', bgcolor: '#eff6ff' },
+                '&:hover': { borderColor: 'primary.main', bgcolor: 'var(--rbg-bg-soft-blue)' },
               }}
               onClick={() => document.getElementById('student-doc-file-input')?.click()}
             >
@@ -348,7 +348,7 @@ export const StudentDocumentsTab: React.FC<Props> = ({ studentId }) => {
                 }}
               />
               <UploadFileIcon sx={{ fontSize: 36, color: '#3b82f6', mb: 1 }} />
-              <Typography variant="body2" fontWeight={600} color="#0f172a">
+              <Typography variant="body2" fontWeight={600} color="var(--rbg-text-primary)">
                 {selectedFile ? selectedFile.name : 'Click to select or drag and drop document'}
               </Typography>
               <Typography variant="caption" color="text.secondary">
