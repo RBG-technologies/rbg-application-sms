@@ -51,6 +51,15 @@ public class AssignmentSubmission {
     @Column(name = "remarks", columnDefinition = "TEXT")
     private String remarks;
 
+    @Column(name = "submission_text", columnDefinition = "TEXT")
+    private String submissionText;
+
+    @Column(name = "submission_url", length = 500)
+    private String submissionUrl;
+
+    @Column(name = "feedback", columnDefinition = "TEXT")
+    private String feedback;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

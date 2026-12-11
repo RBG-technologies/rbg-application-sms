@@ -34,14 +34,14 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (requiredPermission && !hasPermission(requiredPermission)) {
     if (isStudentOnly) {
-      return <Navigate to="/my-exams" replace />;
+      return <Navigate to="/student-dashboard" replace />;
     }
     return <Navigate to="/unauthorized" replace />;
   }
 
   if (requiredRole && !hasRole(requiredRole)) {
     if (isStudentOnly) {
-      return <Navigate to="/my-exams" replace />;
+      return <Navigate to="/student-dashboard" replace />;
     }
     return <Navigate to="/unauthorized" replace />;
   }

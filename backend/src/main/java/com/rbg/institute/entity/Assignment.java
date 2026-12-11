@@ -39,4 +39,10 @@ public class Assignment extends BaseEntity {
 
     @Column(name = "max_marks", nullable = false, precision = 6, scale = 2)
     private BigDecimal maxMarks = new BigDecimal("100.00");
+
+    @Column(name = "allow_submission", nullable = false)
+    private Boolean allowSubmission = true;
+
+    @Column(name = "is_published", nullable = false)
+    private Boolean isPublished = true;
 }

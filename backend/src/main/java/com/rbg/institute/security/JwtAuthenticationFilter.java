@@ -25,6 +25,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtTokenProvider tokenProvider;
     private final CustomUserDetailsService userDetailsService;
+    private final MaterialAccessTokenService materialAccessTokenService;
 
     @Override
     protected void doFilterInternal(
@@ -34,9 +35,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
         try {
             String jwt = getJwtFromRequest(request);
+            String username = null;
 
             if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
-                String username = tokenProvider.getUsernameFromToken(jwt);
+                username = tokenProvider.getUsernameFromToken(jwt);
+            } else if (request.getRequestURI().startsWith("/api/materials/stream/")) {
+                String vt = request.getParameter("vt");
+                if (StringUtils.hasText(vt)) {
+                    Long pathMatId = extractTrailingId(request.getRequestURI());
+                    var claims = materialAccessTokenService.validateStreamToken(vt, pathMatId);
+                    username = claims.username();
+                }
+            }
+
+            if (StringUtils.hasText(username)) {
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
                 UsernamePasswordAuthenticationToken authentication =
@@ -50,6 +62,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private Long extractTrailingId(String uri) {
+        int idx = uri.lastIndexOf('/');
+        if (idx >= 0 && idx < uri.length() - 1) {
+            return Long.parseLong(uri.substring(idx + 1));
+        }
+        return null;
     }
 
     private String getJwtFromRequest(HttpServletRequest request) {

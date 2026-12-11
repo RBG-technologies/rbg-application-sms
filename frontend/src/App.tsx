@@ -44,6 +44,12 @@ const AnnouncementsPage = React.lazy(() => import('./pages/announcements/Announc
 const FeeRemindersPage = React.lazy(() => import('./pages/notifications/FeeRemindersPage').then(m => ({ default: m.FeeRemindersPage })));
 const LowAttendanceAlertsPage = React.lazy(() => import('./pages/notifications/LowAttendanceAlertsPage').then(m => ({ default: m.LowAttendanceAlertsPage })));
 const FollowUpsPage = React.lazy(() => import('./pages/followups/FollowUpsPage').then(m => ({ default: m.FollowUpsPage })));
+const AdminMaterialsPage = React.lazy(() => import('./pages/materials/AdminMaterialsPage').then(m => ({ default: m.AdminMaterialsPage })));
+const StudentMaterialsPage = React.lazy(() => import('./pages/materials/StudentMaterialsPage').then(m => ({ default: m.StudentMaterialsPage })));
+const StudentDashboardPage = React.lazy(() => import('./pages/studentPortal/StudentDashboardPage').then(m => ({ default: m.StudentDashboardPage })));
+const StudentAssignmentsPage = React.lazy(() => import('./pages/studentPortal/StudentAssignmentsPage').then(m => ({ default: m.StudentAssignmentsPage })));
+const StudentSupportPage = React.lazy(() => import('./pages/studentPortal/StudentSupportPage').then(m => ({ default: m.StudentSupportPage })));
+const StaffLearningHubPage = React.lazy(() => import('./pages/staff/StaffLearningHubPage').then(m => ({ default: m.StaffLearningHubPage })));
 
 // Smooth Page Loader for lazy route loading
 const PageFallbackLoader: React.FC = () => (
@@ -100,7 +106,7 @@ const RootRedirect: React.FC = () => {
   const { user } = useAuth();
   const isStudentOnly = user?.roles?.includes('STUDENT') &&
     !user?.roles?.some(r => ['SUPER_ADMIN', 'ADMIN', 'TRAINER', 'ACCOUNTS', 'COUNSELLOR', 'PLACEMENT', 'VIEWER'].includes(r));
-  return <Navigate to={isStudentOnly ? "/my-exams" : "/dashboard"} replace />;
+  return <Navigate to={isStudentOnly ? "/student-dashboard" : "/dashboard"} replace />;
 };
 
 export const App: React.FC = () => {
@@ -431,6 +437,55 @@ export const App: React.FC = () => {
                 element={
                   <ProtectedRoute requiredPermission="ATTENDANCE_VIEW">
                     <LowAttendanceAlertsPage />
+                  </ProtectedRoute>
+                }
+              />
+              {/* Material Management & Student Portal */}
+              <Route
+                path="/materials-admin"
+                element={
+                  <ProtectedRoute requiredRole="SUPER_ADMIN">
+                    <AdminMaterialsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/staff-learning-hub"
+                element={
+                  <ProtectedRoute requiredPermission="SUPPORT_MANAGE">
+                    <StaffLearningHubPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/student-dashboard"
+                element={
+                  <ProtectedRoute requiredPermission="STUDENT_PORTAL_VIEW">
+                    <StudentDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/materials"
+                element={
+                  <ProtectedRoute requiredPermission="MATERIAL_VIEW">
+                    <StudentMaterialsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-assignments"
+                element={
+                  <ProtectedRoute requiredPermission="ASSIGNMENT_VIEW">
+                    <StudentAssignmentsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/support"
+                element={
+                  <ProtectedRoute requiredPermission="STUDENT_SUPPORT_CREATE">
+                    <StudentSupportPage />
                   </ProtectedRoute>
                 }
               />

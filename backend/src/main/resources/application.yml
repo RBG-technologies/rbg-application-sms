@@ -3,6 +3,10 @@ spring:
     name: rbg-institute-backend
   profiles:
     active: dev
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
   flyway:
     enabled: true
     baseline-on-migrate: true

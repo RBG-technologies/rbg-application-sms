@@ -104,7 +104,7 @@ export const LoginPage: React.FC = () => {
         );
 
       const requestedPath = (location.state as any)?.from?.pathname;
-      const defaultDest = isStudent ? '/my-exams' : '/dashboard';
+      const defaultDest = isStudent ? '/student-dashboard' : '/dashboard';
       const destination =
         requestedPath && requestedPath !== '/' && requestedPath !== '/dashboard'
           ? requestedPath

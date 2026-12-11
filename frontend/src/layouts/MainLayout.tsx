@@ -45,6 +45,11 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import CampaignIcon from '@mui/icons-material/Campaign';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import EventNoteIcon from '@mui/icons-material/EventNote';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import SupportAgentIcon from '@mui/icons-material/SupportAgent';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { GlobalStudentSearch } from '../components/common/GlobalStudentSearch';
@@ -57,6 +62,9 @@ interface NavItem {
   icon: React.ReactElement;
   path: string;
   permission?: string;
+  requiredRole?: string;
+  hideForStaff?: boolean;
+  hideForStudent?: boolean;
 }
 
 export const MainLayout: React.FC = () => {
@@ -66,7 +74,13 @@ export const MainLayout: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLButtonElement | null>(null);
 
-  const { user, logout, hasPermission } = useAuth();
+  const { user, logout, hasPermission, hasRole } = useAuth();
+  const isStudentOnly = Boolean(
+    user?.roles?.includes('STUDENT') &&
+      !user?.roles?.some((r) =>
+        ['SUPER_ADMIN', 'ADMIN', 'TRAINER', 'ACCOUNTS', 'COUNSELLOR', 'PLACEMENT', 'VIEWER'].includes(r)
+      )
+  );
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -89,33 +103,42 @@ export const MainLayout: React.FC = () => {
   };
 
   const navItems: NavItem[] = [
-    { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard', permission: 'DASHBOARD_VIEW' },
-    { text: 'Students', icon: <PeopleIcon />, path: '/students', permission: 'STUDENT_VIEW' },
-    { text: 'Follow-ups', icon: <EventNoteIcon />, path: '/follow-ups', permission: 'FOLLOW_UP_VIEW' },
-    { text: 'Courses', icon: <SchoolIcon />, path: '/courses', permission: 'COURSE_VIEW' },
-    { text: 'Batches', icon: <ClassIcon />, path: '/batches', permission: 'BATCH_VIEW' },
-    { text: 'Attendance', icon: <EventAvailableIcon />, path: '/attendance', permission: 'ATTENDANCE_VIEW' },
-    { text: 'Question Bank', icon: <QuizIcon />, path: '/question-bank', permission: 'QUESTION_VIEW' },
-    { text: 'Exams', icon: <AssessmentIcon />, path: '/exams', permission: 'EXAM_VIEW' },
-    { text: 'My Exams', icon: <PlayCircleOutlineIcon />, path: '/my-exams', permission: 'STUDENT_EXAM_TAKE' },
-    { text: 'My Results', icon: <EmojiEventsIcon />, path: '/my-results', permission: 'STUDENT_EXAM_TAKE' },
-    { text: 'Fees', icon: <PaymentsIcon />, path: '/fees', permission: 'FEE_VIEW' },
-    { text: 'Payments', icon: <ReceiptLongIcon />, path: '/payments', permission: 'PAYMENT_VIEW' },
-    { text: 'My Fees', icon: <AccountBalanceWalletIcon />, path: '/my-fees', permission: 'STUDENT_FEE_VIEW' },
-    { text: 'Eligibility', icon: <FactCheckIcon />, path: '/eligibility', permission: 'ELIGIBILITY_VIEW' },
-    { text: 'Reports', icon: <AssessmentIcon />, path: '/reports', permission: 'REPORT_VIEW' },
+    { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard', permission: 'DASHBOARD_VIEW', hideForStudent: true },
+    { text: 'Dashboard', icon: <DashboardIcon />, path: '/student-dashboard', permission: 'STUDENT_PORTAL_VIEW', hideForStaff: true },
+    { text: 'Materials', icon: <MenuBookIcon />, path: '/materials', permission: 'MATERIAL_VIEW', hideForStaff: true },
+    { text: 'Material Management', icon: <LibraryBooksIcon />, path: '/materials-admin', requiredRole: 'SUPER_ADMIN' },
+    { text: 'Students', icon: <PeopleIcon />, path: '/students', permission: 'STUDENT_VIEW', hideForStudent: true },
+    { text: 'Follow-ups', icon: <EventNoteIcon />, path: '/follow-ups', permission: 'FOLLOW_UP_VIEW', hideForStudent: true },
+    { text: 'Courses', icon: <SchoolIcon />, path: '/courses', permission: 'COURSE_VIEW', hideForStudent: true },
+    { text: 'Batches', icon: <ClassIcon />, path: '/batches', permission: 'BATCH_VIEW', hideForStudent: true },
+    { text: 'Attendance', icon: <EventAvailableIcon />, path: '/attendance', permission: 'ATTENDANCE_VIEW', hideForStudent: true },
+    { text: 'Question Bank', icon: <QuizIcon />, path: '/question-bank', permission: 'QUESTION_VIEW', hideForStudent: true },
+    { text: 'Exams', icon: <AssessmentIcon />, path: '/exams', permission: 'EXAM_VIEW', hideForStudent: true },
+    { text: 'Learning Hub', icon: <CalendarMonthIcon />, path: '/staff-learning-hub', permission: 'SUPPORT_MANAGE', hideForStudent: true },
+    { text: 'My Exams', icon: <PlayCircleOutlineIcon />, path: '/my-exams', permission: 'STUDENT_EXAM_TAKE', hideForStaff: true },
+    { text: 'My Results', icon: <EmojiEventsIcon />, path: '/my-results', permission: 'STUDENT_EXAM_TAKE', hideForStaff: true },
+    { text: 'Assignments', icon: <AssignmentIcon />, path: '/my-assignments', permission: 'ASSIGNMENT_SUBMIT', hideForStaff: true },
+    { text: 'Fees', icon: <PaymentsIcon />, path: '/fees', permission: 'FEE_VIEW', hideForStudent: true },
+    { text: 'Payments', icon: <ReceiptLongIcon />, path: '/payments', permission: 'PAYMENT_VIEW', hideForStudent: true },
+    { text: 'My Fees', icon: <AccountBalanceWalletIcon />, path: '/my-fees', permission: 'STUDENT_FEE_VIEW', hideForStaff: true },
+    { text: 'Eligibility', icon: <FactCheckIcon />, path: '/eligibility', permission: 'ELIGIBILITY_VIEW', hideForStudent: true },
+    { text: 'Reports', icon: <AssessmentIcon />, path: '/reports', permission: 'REPORT_VIEW', hideForStudent: true },
     { text: 'Notifications', icon: <NotificationsIcon />, path: '/notifications', permission: 'NOTIFICATION_VIEW' },
     { text: 'Announcements', icon: <CampaignIcon />, path: '/announcements', permission: 'ANNOUNCEMENT_VIEW' },
-    { text: 'Fee Reminders', icon: <ReceiptLongIcon />, path: '/fee-reminders', permission: 'FEE_VIEW' },
-    { text: 'Attendance Alerts', icon: <WarningAmberIcon />, path: '/low-attendance', permission: 'ATTENDANCE_VIEW' },
-    { text: 'Users', icon: <ManageAccountsIcon />, path: '/users', permission: 'USER_VIEW' },
-    { text: 'Settings', icon: <SettingsIcon />, path: '/settings', permission: 'SYSTEM_SETTINGS' },
-    { text: 'Audit Logs', icon: <HistoryIcon />, path: '/audit-logs', permission: 'AUDIT_LOG_VIEW' },
+    { text: 'Help & Support', icon: <SupportAgentIcon />, path: '/support', permission: 'STUDENT_SUPPORT_CREATE', hideForStaff: true },
+    { text: 'Fee Reminders', icon: <ReceiptLongIcon />, path: '/fee-reminders', permission: 'FEE_VIEW', hideForStudent: true },
+    { text: 'Attendance Alerts', icon: <WarningAmberIcon />, path: '/low-attendance', permission: 'ATTENDANCE_VIEW', hideForStudent: true },
+    { text: 'Users', icon: <ManageAccountsIcon />, path: '/users', permission: 'USER_VIEW', hideForStudent: true },
+    { text: 'Settings', icon: <SettingsIcon />, path: '/settings', permission: 'SYSTEM_SETTINGS', hideForStudent: true },
+    { text: 'Audit Logs', icon: <HistoryIcon />, path: '/audit-logs', permission: 'AUDIT_LOG_VIEW', hideForStudent: true },
   ];
 
   const visibleNavItems = navItems.filter((item) => {
-    if (!item.permission) return true;
-    return hasPermission(item.permission);
+    if (item.hideForStudent && isStudentOnly) return false;
+    if (item.hideForStaff && !isStudentOnly) return false;
+    if (item.requiredRole && !hasRole(item.requiredRole)) return false;
+    if (item.permission && !hasPermission(item.permission)) return false;
+    return true;
   });
 
   const drawerContent = (
