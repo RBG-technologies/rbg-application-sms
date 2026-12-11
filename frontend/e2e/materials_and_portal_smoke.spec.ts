@@ -234,6 +234,11 @@ test('Super Admin /materials-admin and /staff-learning-hub render cleanly withou
   await page.getByRole('button', { name: 'toggle color mode' }).click();
   await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('dark');
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(11, 17, 32)');
+  await expect.poll(() => page.evaluate(() => {
+    const img = document.querySelector('img[alt="RBG Technologies Logo"]');
+    const toolbar = img?.closest('.MuiToolbar-root');
+    return toolbar ? getComputedStyle(toolbar).backgroundColor : '';
+  })).toBe('rgb(15, 23, 42)');
   await page.reload({ waitUntil: 'networkidle' });
   await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('dark');
   await page.getByRole('button', { name: 'toggle color mode' }).click();

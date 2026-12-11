@@ -210,7 +210,7 @@ export const ExamQuestionsPage: React.FC = () => {
           p: 3,
           mb: 3,
           borderRadius: 2,
-          bgcolor: 'var(--rbg-text-primary)',
+          bgcolor: '#0f172a',
           color: '#ffffff',
           display: 'flex',
           flexWrap: 'wrap',

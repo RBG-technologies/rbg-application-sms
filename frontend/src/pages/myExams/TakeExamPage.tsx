@@ -325,7 +325,7 @@ export const TakeExamPage: React.FC = () => {
         sx={{
           py: 1.5,
           px: { xs: 2, md: 4 },
-          bgcolor: 'var(--rbg-text-primary)',
+          bgcolor: '#0f172a',
           color: '#ffffff',
           position: 'sticky',
           top: 0,

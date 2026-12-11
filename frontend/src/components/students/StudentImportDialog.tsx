@@ -114,7 +114,7 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
-      <DialogTitle sx={{ m: 0, p: 2.5, bgcolor: 'var(--rbg-text-primary)', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <DialogTitle sx={{ m: 0, p: 2.5, bgcolor: '#0f172a', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="h6" fontWeight={700} sx={{ color: '#fff' }}>
           Bulk Student Import (Excel .xlsx)
         </Typography>
@@ -324,7 +324,7 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
       </DialogContent>
 
       <DialogActions sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
-        <Button onClick={handleClose} variant="contained" sx={{ bgcolor: 'var(--rbg-text-primary)' }}>
+        <Button onClick={handleClose} variant="contained" sx={{ bgcolor: '#0f172a' }}>
           Close
         </Button>
       </DialogActions>

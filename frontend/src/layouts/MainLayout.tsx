@@ -192,7 +192,7 @@ export const MainLayout: React.FC = () => {
   const drawerContent = (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {/* Drawer Header */}
-      <Toolbar sx={{ px: 2, bgcolor: 'var(--rbg-text-primary)', color: '#ffffff', minHeight: 64, justifyContent: 'center' }}>
+      <Toolbar sx={{ px: 2, bgcolor: '#0f172a', color: '#ffffff', minHeight: 64, justifyContent: 'center' }}>
         <Box
           component="img"
           src="/rbg-emblem.png"

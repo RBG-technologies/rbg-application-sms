@@ -79,7 +79,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle sx={{ m: 0, p: 2.5, bgcolor: 'var(--rbg-text-primary)', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <DialogTitle sx={{ m: 0, p: 2.5, bgcolor: '#0f172a', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Stack direction="row" spacing={1.5} alignItems="center">
           <GroupsIcon sx={{ color: '#38bdf8' }} />
           <Box>
@@ -350,7 +350,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
       </DialogContent>
 
       <DialogActions sx={{ p: 2, bgcolor: 'var(--rbg-bg-subtle)' }}>
-        <Button onClick={onClose} variant="contained" sx={{ bgcolor: 'var(--rbg-text-primary)' }}>
+        <Button onClick={onClose} variant="contained" sx={{ bgcolor: '#0f172a' }}>
           Close
         </Button>
       </DialogActions>

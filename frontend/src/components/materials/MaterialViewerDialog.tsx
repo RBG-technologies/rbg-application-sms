@@ -136,7 +136,7 @@ export const MaterialViewerDialog: React.FC<MaterialViewerDialogProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 1.5,
-          bgcolor: 'var(--rbg-text-primary)',
+          bgcolor: '#0f172a',
           color: '#ffffff',
           py: 1.5,
           px: 2.5,
@@ -231,7 +231,7 @@ export const MaterialViewerDialog: React.FC<MaterialViewerDialogProps> = ({
             />
           </Box>
         ) : session?.viewerMode === 'IMAGE' && blobUrl ? (
-          <Box sx={{ flex: 1, overflow: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3, bgcolor: 'var(--rbg-text-primary)' }}>
+          <Box sx={{ flex: 1, overflow: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3, bgcolor: '#0f172a' }}>
             <Box
               component="img"
               src={blobUrl}
