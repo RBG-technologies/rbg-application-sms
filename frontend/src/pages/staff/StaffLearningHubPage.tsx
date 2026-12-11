@@ -90,9 +90,10 @@ export const StaffLearningHubPage: React.FC = () => {
   const [replyStatus, setReplyStatus] = useState<SupportTicketStatus>('IN_PROGRESS');
 
   useEffect(() => {
-    Promise.all([courseApi.getActiveCourses(), batchApi.getBatches()]).then(([c, b]) => {
-      setCourses(c || []);
-      setBatches(b || []);
+    Promise.all([courseApi.getActiveCourses(), batchApi.getBatches({ size: 200 })]).then(([c, b]) => {
+      setCourses(Array.isArray(c) ? c : []);
+      const batchList = Array.isArray(b) ? b : (b?.data?.content || b?.content || []);
+      setBatches(Array.isArray(batchList) ? batchList : []);
     }).catch(() => {});
   }, []);
 

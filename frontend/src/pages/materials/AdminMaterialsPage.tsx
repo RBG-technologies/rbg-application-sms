@@ -182,13 +182,15 @@ export const AdminMaterialsPage: React.FC = () => {
       const [cats, crs, bts, stdPage] = await Promise.all([
         adminMaterialApi.getCategories(),
         courseApi.getActiveCourses(),
-        batchApi.getBatches(),
+        batchApi.getBatches({ size: 200 }),
         studentApi.getStudents({ page: 0, size: 200 }),
       ]);
-      setCategories(cats);
-      setCourses(crs || []);
-      setBatches(bts || []);
-      setStudents(stdPage?.content || []);
+      setCategories(Array.isArray(cats) ? cats : []);
+      setCourses(Array.isArray(crs) ? crs : []);
+      const batchList = Array.isArray(bts) ? bts : (bts?.data?.content || bts?.content || []);
+      setBatches(Array.isArray(batchList) ? batchList : []);
+      const studentList = stdPage?.data?.content || stdPage?.content || [];
+      setStudents(Array.isArray(studentList) ? studentList : []);
     } catch {
       // fail-safe
     }
