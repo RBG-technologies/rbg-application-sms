@@ -143,7 +143,28 @@ async function installApiMocks(page: import('@playwright/test').Page, user: type
     if (url.includes('/api/student/portal/support')) return ok([]);
     if (url.includes('/api/staff/portal/classes')) return ok([]);
     if (url.includes('/api/staff/portal/assignments')) return ok([]);
-    if (url.includes('/api/staff/portal/support')) return ok({ content: [], totalElements: 0, totalPages: 0, number: 0, size: 20 });
+    if (url.includes('/api/staff/portal/support')) {
+      return ok({
+        content: [{
+          id: 9,
+          ticketNumber: 'SUP-MXIT1E55',
+          studentId: 50,
+          studentCode: 'RBG-001',
+          studentName: 'Aarav Kumar',
+          category: 'OTHER',
+          subject: 'Leave Request',
+          description: 'i want leave for 2 days so please grant me leave',
+          status: 'OPEN',
+          priority: 'NORMAL',
+          createdAt: new Date().toISOString(),
+          replies: [],
+        }],
+        totalElements: 1,
+        totalPages: 1,
+        number: 0,
+        size: 20,
+      });
+    }
     if (url.includes('/api/announcements/active')) {
       return ok([{
         id: 1,
@@ -204,6 +225,10 @@ test('Super Admin /materials-admin and /staff-learning-hub render cleanly withou
   await page.goto('/announcements', { waitUntil: 'networkidle' });
   await expect(page.getByRole('button', { name: 'Create Announcement' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Delete' })).toBeVisible();
+
+  await page.goto('/support-desk', { waitUntil: 'networkidle' });
+  await expect(page.getByText('Leave Request')).toBeVisible();
+  await expect(page.getByRole('button', { name: /View & Reply/i })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/materials-admin', { waitUntil: 'networkidle' });

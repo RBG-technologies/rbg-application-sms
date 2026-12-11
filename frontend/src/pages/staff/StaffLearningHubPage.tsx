@@ -42,8 +42,8 @@ import {
   SupportTicketStatus,
 } from '../../types/material';
 
-export const StaffLearningHubPage: React.FC = () => {
-  const [tab, setTab] = useState(0);
+export const StaffLearningHubPage: React.FC<{ initialTab?: number }> = ({ initialTab = 0 }) => {
+  const [tab, setTab] = useState(initialTab);
   const [loading, setLoading] = useState(false);
   const [alert, setAlert] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
 
@@ -85,9 +85,14 @@ export const StaffLearningHubPage: React.FC = () => {
 
   // Support Tickets
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
+  const [ticketStatusFilter, setTicketStatusFilter] = useState<SupportTicketStatus | ''>('');
   const [ticketTarget, setTicketTarget] = useState<SupportTicket | null>(null);
   const [replyText, setReplyText] = useState('');
   const [replyStatus, setReplyStatus] = useState<SupportTicketStatus>('IN_PROGRESS');
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
 
   useEffect(() => {
     Promise.all([courseApi.getActiveCourses(), batchApi.getBatches({ size: 200 })]).then(([c, b]) => {
@@ -99,7 +104,7 @@ export const StaffLearningHubPage: React.FC = () => {
 
   useEffect(() => {
     loadCurrentTab();
-  }, [tab]);
+  }, [tab, ticketStatusFilter]);
 
   const loadCurrentTab = async () => {
     setLoading(true);
@@ -107,7 +112,7 @@ export const StaffLearningHubPage: React.FC = () => {
       if (tab === 0) setClasses(await staffPortalApi.listClasses());
       if (tab === 1) setAssignments(await staffPortalApi.listAssignments());
       if (tab === 2) {
-        const res = await staffPortalApi.listTickets();
+        const res = await staffPortalApi.listTickets(ticketStatusFilter);
         setTickets(res.content || []);
       }
     } catch {
@@ -277,6 +282,25 @@ export const StaffLearningHubPage: React.FC = () => {
           </Box>
         ) : (
           <Box sx={{ p: 2.5 }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={1.5} mb={2.5}>
+              <TextField
+                select
+                size="small"
+                label="Filter by Status"
+                value={ticketStatusFilter}
+                onChange={(e) => setTicketStatusFilter(e.target.value as SupportTicketStatus | '')}
+                sx={{ minWidth: 200 }}
+              >
+                <MenuItem value="">All Tickets</MenuItem>
+                <MenuItem value="OPEN">OPEN</MenuItem>
+                <MenuItem value="IN_PROGRESS">IN_PROGRESS</MenuItem>
+                <MenuItem value="RESOLVED">RESOLVED</MenuItem>
+                <MenuItem value="CLOSED">CLOSED</MenuItem>
+              </TextField>
+              <Button variant="outlined" size="small" onClick={loadCurrentTab} sx={{ textTransform: 'none', fontWeight: 600 }}>
+                Refresh Tickets
+              </Button>
+            </Stack>
             <Grid container spacing={2}>
               {tickets.length === 0 ? (
                 <Grid item xs={12}><Typography textAlign="center" py={4} color="text.secondary">No student support tickets yet.</Typography></Grid>

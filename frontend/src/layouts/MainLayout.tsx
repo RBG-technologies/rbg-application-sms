@@ -157,6 +157,7 @@ export const MainLayout: React.FC = () => {
     { text: 'Question Bank', icon: <QuizIcon />, path: '/question-bank', permission: 'QUESTION_VIEW', hideForStudent: true },
     { text: 'Exams', icon: <AssessmentIcon />, path: '/exams', permission: 'EXAM_VIEW', hideForStudent: true },
     { text: 'Learning Hub', icon: <CalendarMonthIcon />, path: '/staff-learning-hub', permission: 'SUPPORT_MANAGE', hideForStudent: true },
+    { text: 'Student Support', icon: <SupportAgentIcon />, path: '/support-desk', permission: 'SUPPORT_MANAGE', hideForStudent: true },
     { text: 'My Exams', icon: <PlayCircleOutlineIcon />, path: '/my-exams', permission: 'STUDENT_EXAM_TAKE', hideForStaff: true },
     { text: 'My Results', icon: <EmojiEventsIcon />, path: '/my-results', permission: 'STUDENT_EXAM_TAKE', hideForStaff: true },
     { text: 'Assignments', icon: <AssignmentIcon />, path: '/my-assignments', permission: 'ASSIGNMENT_SUBMIT', hideForStaff: true },

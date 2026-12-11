@@ -569,6 +569,32 @@ public class StudentPortalServiceImpl implements StudentPortalService {
         ticket.setStatus(SupportTicketStatus.OPEN);
         StudentSupportTicket saved = ticketRepository.save(ticket);
 
+        // Notify Super Admins / Admins about incoming student support request
+        try {
+            for (User u : userRepository.findAll()) {
+                if (Boolean.TRUE.equals(u.getActive()) && u.getRoles() != null && u.getRoles().stream()
+                        .anyMatch(r -> "SUPER_ADMIN".equals(r.getRoleName()) || "ADMIN".equals(r.getRoleName()))) {
+                    String key = "SUP_NEW_" + saved.getId() + "_" + u.getId();
+                    if (!notificationRepository.existsByIdempotencyKey(key)) {
+                        Notification n = Notification.builder()
+                                .recipient(u)
+                                .student(student)
+                                .type(NotificationType.GENERAL_ANNOUNCEMENT)
+                                .title("New Support Request: " + saved.getTicketNumber())
+                                .message(student.getFullName() + " (" + student.getStudentCode() + "): " + saved.getSubject())
+                                .priority(NotificationPriority.NORMAL)
+                                .isRead(false)
+                                .actionUrl("/support-desk")
+                                .idempotencyKey(key)
+                                .build();
+                        notificationRepository.save(n);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            log.warn("Fail-safe: Could not notify admins for support ticket {}: {}", saved.getId(), e.getMessage());
+        }
+
         return mapSupportTicket(saved);
     }
 

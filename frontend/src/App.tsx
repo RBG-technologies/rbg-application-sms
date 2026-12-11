@@ -453,7 +453,15 @@ export const App: React.FC = () => {
                 path="/staff-learning-hub"
                 element={
                   <ProtectedRoute requiredPermission="SUPPORT_MANAGE">
-                    <StaffLearningHubPage />
+                    <StaffLearningHubPage initialTab={0} />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/support-desk"
+                element={
+                  <ProtectedRoute requiredPermission="SUPPORT_MANAGE">
+                    <StaffLearningHubPage initialTab={2} />
                   </ProtectedRoute>
                 }
               />
