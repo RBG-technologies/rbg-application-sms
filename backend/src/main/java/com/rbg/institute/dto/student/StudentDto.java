@@ -40,6 +40,10 @@ public class StudentDto {
     private BigDecimal courseFee;
     private StudentStatus status;
     private String photoPath;
+    private Boolean portalAccountCreated;
+    private String portalUsername;
+    private String generatedPassword;
+    private Boolean mustChangePassword;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

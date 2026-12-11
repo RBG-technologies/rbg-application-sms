@@ -133,6 +133,10 @@ async function installApiMocks(page: import('@playwright/test').Page, user: type
         recentAnnouncements: [],
         examPerformanceTrends: [],
         unreadNotificationsCount: 2,
+        previewMode: user.roles.includes('SUPER_ADMIN'),
+        previewStudents: user.roles.includes('SUPER_ADMIN')
+          ? [{ studentId: 50, studentCode: 'RBG-001', fullName: 'Aarav Kumar', courseName: 'Java Full Stack', batchNumber: 101, batchName: 'Morning Java Batch' }]
+          : [],
       });
     }
     if (url.includes('/api/student/portal/assignments')) return ok([]);
@@ -163,6 +167,10 @@ test('Super Admin /materials-admin and /staff-learning-hub render cleanly withou
 
   await page.goto('/staff-learning-hub', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { name: 'Classes, Assignments & Support Desk' })).toBeVisible();
+
+  await page.goto('/student-dashboard', { waitUntil: 'networkidle' });
+  await expect(page.getByText('Super Admin Preview Mode')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Welcome back, Aarav Kumar!' })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/materials-admin', { waitUntil: 'networkidle' });

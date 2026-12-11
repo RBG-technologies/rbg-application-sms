@@ -26,10 +26,13 @@ import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import HistoryIcon from '@mui/icons-material/History';
 import { studentMaterialApi } from '../../api/materialApi';
+import { useSearchParams } from 'react-router-dom';
 import { CourseMaterial, MaterialCategory, MaterialType } from '../../types/material';
 import { MaterialViewerDialog } from '../../components/materials/MaterialViewerDialog';
 
 export const StudentMaterialsPage: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const previewStudentId = searchParams.get('studentId') ? Number(searchParams.get('studentId')) : undefined;
   const [tab, setTab] = useState(0); // 0=All, 1=Bookmarks, 2=Recently Viewed
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -57,7 +60,7 @@ export const StudentMaterialsPage: React.FC = () => {
     setError(null);
     try {
       if (tab === 2) {
-        setRecentlyViewed(await studentMaterialApi.getRecentlyViewed(15));
+        setRecentlyViewed(await studentMaterialApi.getRecentlyViewed(15, previewStudentId));
       } else {
         const res = await studentMaterialApi.getMaterials({
           search: search || undefined,
@@ -66,6 +69,7 @@ export const StudentMaterialsPage: React.FC = () => {
           bookmarkedOnly: tab === 1,
           page: 0,
           size: 50,
+          studentId: previewStudentId,
         });
         setMaterials(res.content || []);
       }

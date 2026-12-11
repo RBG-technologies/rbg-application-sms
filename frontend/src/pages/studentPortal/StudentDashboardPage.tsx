@@ -12,8 +12,10 @@ import {
   Grid,
   IconButton,
   LinearProgress,
+  MenuItem,
   Paper,
   Stack,
+  TextField,
   Typography,
 } from '@mui/material';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
@@ -27,27 +29,30 @@ import VideoCallIcon from '@mui/icons-material/VideoCall';
 import CampaignIcon from '@mui/icons-material/Campaign';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { studentMaterialApi, studentPortalApi } from '../../api/materialApi';
 import { CourseMaterial, StudentDashboardOverview } from '../../types/material';
 import { MaterialViewerDialog } from '../../components/materials/MaterialViewerDialog';
 
 export const StudentDashboardPage: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialStudentId = searchParams.get('studentId') ? Number(searchParams.get('studentId')) : undefined;
+  const [previewStudentId, setPreviewStudentId] = useState<number | undefined>(initialStudentId);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [overview, setOverview] = useState<StudentDashboardOverview | null>(null);
   const [viewerTarget, setViewerTarget] = useState<CourseMaterial | null>(null);
 
   useEffect(() => {
-    loadOverview();
-  }, []);
+    loadOverview(previewStudentId);
+  }, [previewStudentId]);
 
-  const loadOverview = async () => {
+  const loadOverview = async (studentIdOverride?: number) => {
     setLoading(true);
     setError(null);
     try {
-      const data = await studentPortalApi.getOverview();
+      const data = await studentPortalApi.getOverview(studentIdOverride);
       setOverview(data);
     } catch (err: any) {
       setError(err.response?.data?.message || 'Unable to load student learning overview.');
@@ -87,6 +92,52 @@ export const StudentDashboardPage: React.FC = () => {
 
   return (
     <Box>
+      {overview.previewMode && (
+        <Paper
+          elevation={0}
+          sx={{
+            p: 2,
+            mb: 2.5,
+            borderRadius: 2.5,
+            bgcolor: '#eff6ff',
+            border: '1px solid #bfdbfe',
+          }}
+        >
+          <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2}>
+            <Box>
+              <Typography variant="subtitle2" fontWeight={700} color="#1e3a8a">
+                Super Admin Preview Mode — Student Learning Portal
+              </Typography>
+              <Typography variant="caption" color="#1e40af">
+                {overview.previewStudents && overview.previewStudents.length > 0
+                  ? 'Select any student below to preview their dashboard, assigned materials, attendance, and classes.'
+                  : 'Enroll a student in Students -> Add Student to preview live student portal data.'}
+              </Typography>
+            </Box>
+            {overview.previewStudents && overview.previewStudents.length > 0 && (
+              <TextField
+                select
+                size="small"
+                label="Preview Student"
+                value={overview.studentId || ''}
+                onChange={(e) => {
+                  const id = Number(e.target.value);
+                  setPreviewStudentId(id);
+                  setSearchParams({ studentId: String(id) });
+                }}
+                sx={{ minWidth: { xs: '100%', sm: 280 }, bgcolor: '#ffffff' }}
+              >
+                {overview.previewStudents.map((ps) => (
+                  <MenuItem key={ps.studentId} value={ps.studentId}>
+                    {ps.studentCode} - {ps.fullName} ({ps.courseName})
+                  </MenuItem>
+                ))}
+              </TextField>
+            )}
+          </Stack>
+        </Paper>
+      )}
+
       {/* A. Welcome Section */}
       <Paper
         elevation={0}
@@ -121,7 +172,7 @@ export const StudentDashboardPage: React.FC = () => {
             <Button
               variant="contained"
               size="small"
-              onClick={() => navigate('/materials')}
+              onClick={() => navigate(overview.previewMode && overview.studentId ? `/materials?studentId=${overview.studentId}` : '/materials')}
               sx={{ bgcolor: '#ffffff', color: '#1e40af', fontWeight: 700, textTransform: 'none', '&:hover': { bgcolor: '#f1f5f9' } }}
             >
               Browse Materials

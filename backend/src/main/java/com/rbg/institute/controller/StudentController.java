@@ -145,4 +145,16 @@ public class StudentController {
         List<StudentTimelineEventDto> timeline = studentService.getStudentTimeline(id);
         return ResponseEntity.ok(ApiResponse.success(timeline));
     }
+
+    @PostMapping("/{id}/portal-credentials")
+    @PreAuthorize("hasAnyAuthority('STUDENT_CREATE', 'STUDENT_UPDATE', 'ROLE_SUPER_ADMIN')")
+    public ResponseEntity<ApiResponse<StudentDto>> resetOrCreatePortalCredentials(
+            @PathVariable Long id,
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            HttpServletRequest servletRequest
+    ) {
+        String ipAddress = servletRequest.getRemoteAddr();
+        StudentDto dto = studentService.resetOrCreatePortalCredentials(id, userDetails.getId(), ipAddress);
+        return ResponseEntity.ok(ApiResponse.success("Student portal login credentials generated.", dto));
+    }
 }

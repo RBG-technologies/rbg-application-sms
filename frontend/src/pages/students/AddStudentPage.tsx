@@ -67,6 +67,7 @@ export const AddStudentPage: React.FC = () => {
   const [createdStudent, setCreatedStudent] = useState<Student | null>(null);
   const [successDialogOpen, setSuccessDialogOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedCreds, setCopiedCreds] = useState(false);
 
   // Duplicate Check State
   const [duplicateWarning, setDuplicateWarning] = useState<{
@@ -183,6 +184,7 @@ export const AddStudentPage: React.FC = () => {
         batchId: parseInt(formData.batchId, 10),
         address: formData.address.trim() || undefined,
         emergencyContact: formData.emergencyContact.trim() || undefined,
+        createPortalAccount: true,
       };
 
       const result = await studentApi.createStudent(payload);
@@ -201,6 +203,14 @@ export const AddStudentPage: React.FC = () => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     }
+  };
+
+  const handleCopyCredentials = () => {
+    if (!createdStudent?.portalUsername) return;
+    const text = `RBG Technologies Student Portal\nLogin URL: ${window.location.origin}/login\nUsername: ${createdStudent.portalUsername}\nTemporary Password: ${createdStudent.generatedPassword || '(existing password retained)'}`;
+    navigator.clipboard.writeText(text);
+    setCopiedCreds(true);
+    setTimeout(() => setCopiedCreds(false), 2500);
   };
 
   const handleResetForm = () => {
@@ -561,42 +571,79 @@ export const AddStudentPage: React.FC = () => {
         </Stack>
       </form>
 
-      {/* Success Dialog displaying generated Student Code */}
-      <Dialog open={successDialogOpen} maxWidth="xs" fullWidth>
+      {/* Success Dialog displaying generated Student Code & Portal Credentials */}
+      <Dialog open={successDialogOpen} maxWidth="sm" fullWidth>
         <DialogTitle sx={{ textAlign: 'center', pt: 3 }}>
           <CheckCircleIcon sx={{ fontSize: 56, color: '#16a34a', mb: 1 }} />
           <Typography variant="h5" fontWeight={700}>
             Student Registered!
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Deterministic RBG Student ID has been generated
+            Student ID and Portal Login Credentials generated
           </Typography>
         </DialogTitle>
         <DialogContent sx={{ textAlign: 'center', pb: 2 }}>
           {createdStudent && (
-            <Box sx={{ p: 2.5, bgcolor: '#eff6ff', borderRadius: 2.5, border: '2px dashed #3b82f6', my: 1 }}>
-              <Typography variant="caption" color="#1e40af" fontWeight={600} letterSpacing={0.5}>
-                GENERATED STUDENT CODE
-              </Typography>
-              <Stack direction="row" alignItems="center" justifyContent="center" spacing={1} mt={0.5}>
-                <Typography variant="h4" fontWeight={800} color="#1e40af">
-                  {createdStudent.studentCode}
+            <Stack spacing={2}>
+              <Box sx={{ p: 2.5, bgcolor: '#eff6ff', borderRadius: 2.5, border: '2px dashed #3b82f6' }}>
+                <Typography variant="caption" color="#1e40af" fontWeight={600} letterSpacing={0.5}>
+                  GENERATED STUDENT CODE
                 </Typography>
-                <Tooltip title={copied ? 'Copied!' : 'Copy Code'}>
-                  <IconButton onClick={handleCopyCode} color="primary" size="small">
-                    <ContentCopyIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              </Stack>
-              <Typography variant="body2" color="#334155" mt={1}>
-                {createdStudent.fullName}
-              </Typography>
-              <Chip
-                label={`${createdStudent.courseName} | Batch #${createdStudent.batchNumber}`}
-                size="small"
-                sx={{ mt: 1, bgcolor: '#dbeafe', color: '#1e40af', fontWeight: 600 }}
-              />
-            </Box>
+                <Stack direction="row" alignItems="center" justifyContent="center" spacing={1} mt={0.5}>
+                  <Typography variant="h4" fontWeight={800} color="#1e40af">
+                    {createdStudent.studentCode}
+                  </Typography>
+                  <Tooltip title={copied ? 'Copied!' : 'Copy Code'}>
+                    <IconButton onClick={handleCopyCode} color="primary" size="small">
+                      <ContentCopyIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                </Stack>
+                <Typography variant="body2" color="#334155" mt={0.5} fontWeight={600}>
+                  {createdStudent.fullName}
+                </Typography>
+                <Chip
+                  label={`${createdStudent.courseName} | Batch #${createdStudent.batchNumber}`}
+                  size="small"
+                  sx={{ mt: 1, bgcolor: '#dbeafe', color: '#1e40af', fontWeight: 600 }}
+                />
+              </Box>
+
+              {createdStudent.portalUsername && (
+                <Box sx={{ p: 2, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #cbd5e1', textAlign: 'left' }}>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
+                    <Typography variant="caption" fontWeight={700} color="#0f172a">
+                      STUDENT PORTAL LOGIN CREDENTIALS
+                    </Typography>
+                    <Button
+                      size="small"
+                      startIcon={<ContentCopyIcon fontSize="small" />}
+                      onClick={handleCopyCredentials}
+                      sx={{ textTransform: 'none', fontWeight: 600 }}
+                    >
+                      {copiedCreds ? 'Copied!' : 'Copy Credentials'}
+                    </Button>
+                  </Stack>
+                  <Grid container spacing={1.5}>
+                    <Grid item xs={12} sm={6}>
+                      <Typography variant="caption" color="text.secondary">Username</Typography>
+                      <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
+                        {createdStudent.portalUsername}
+                      </Typography>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <Typography variant="caption" color="text.secondary">Temporary Password</Typography>
+                      <Typography variant="subtitle1" fontWeight={700} color="#b45309">
+                        {createdStudent.generatedPassword}
+                      </Typography>
+                    </Grid>
+                  </Grid>
+                  <Alert severity="info" sx={{ mt: 1.5, py: 0.5 }}>
+                    Share these credentials with the student. They will be prompted to set a new password upon signing in.
+                  </Alert>
+                </Box>
+              )}
+            </Stack>
           )}
         </DialogContent>
         <DialogActions sx={{ p: 2.5, flexDirection: 'column', gap: 1 }}>

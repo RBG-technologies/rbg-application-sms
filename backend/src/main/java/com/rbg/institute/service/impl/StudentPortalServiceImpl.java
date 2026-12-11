@@ -17,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -54,7 +55,63 @@ public class StudentPortalServiceImpl implements StudentPortalService {
     @Override
     @Transactional(readOnly = true)
     public StudentDashboardOverviewDto getStudentDashboardOverview(CustomUserDetails userDetails) {
-        Student student = studentResolver.requireStudent(userDetails);
+        return getStudentDashboardOverview(userDetails, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public StudentDashboardOverviewDto getStudentDashboardOverview(CustomUserDetails userDetails, Long previewStudentId) {
+        Optional<Student> studentOpt = studentResolver.resolveStudentOrPreview(userDetails, previewStudentId);
+        boolean isSuperAdminPreview = studentResolver.isSuperAdmin(userDetails) && studentResolver.findStudent(userDetails).isEmpty();
+
+        List<StudentDashboardOverviewDto.PreviewStudentOption> previewOptions = isSuperAdminPreview
+                ? studentRepository.findAll(PageRequest.of(0, 100, Sort.by(Sort.Direction.DESC, "id"))).getContent()
+                        .stream()
+                        .map(s -> StudentDashboardOverviewDto.PreviewStudentOption.builder()
+                                .studentId(s.getId())
+                                .studentCode(s.getStudentCode())
+                                .fullName(s.getFullName())
+                                .courseName(s.getBatch() != null && s.getBatch().getCourse() != null ? s.getBatch().getCourse().getCourseName() : null)
+                                .batchNumber(s.getBatch() != null ? s.getBatch().getBatchNumber() : null)
+                                .batchName(s.getBatch() != null ? s.getBatch().getBatchName() : null)
+                                .build())
+                        .toList()
+                : List.of();
+
+        if (studentOpt.isEmpty()) {
+            if (!studentResolver.isSuperAdmin(userDetails)) {
+                studentResolver.requireStudent(userDetails);
+            }
+            List<AnnouncementDto> announcements = announcementService.getActiveAnnouncementsForCurrentUser(userDetails.getId())
+                    .stream().limit(5).toList();
+            return StudentDashboardOverviewDto.builder()
+                    .studentCode("PREVIEW")
+                    .studentName("Student Portal Preview")
+                    .courseName("No Students Enrolled Yet")
+                    .attendancePercentage(100.0)
+                    .presentDays(0L)
+                    .totalAttendanceDays(0L)
+                    .courseProgressPercentage(0.0)
+                    .completedTopicsCount(0)
+                    .pendingTopicsCount(0)
+                    .totalAssignedMaterials(0)
+                    .upcomingExamsCount(0)
+                    .pendingAssignmentsCount(0)
+                    .overallExamAveragePercent(0.0)
+                    .completedTopics(List.of())
+                    .pendingTopics(List.of())
+                    .recentMaterials(List.of())
+                    .recentlyViewedMaterials(List.of())
+                    .upcomingClasses(List.of())
+                    .upcomingExams(List.of())
+                    .recentAnnouncements(announcements)
+                    .examPerformanceTrends(List.of())
+                    .previewMode(true)
+                    .previewStudents(previewOptions)
+                    .build();
+        }
+
+        Student student = studentOpt.get();
         Batch batch = student.getBatch();
         Course course = batch != null ? batch.getCourse() : null;
 
@@ -68,10 +125,10 @@ public class StudentPortalServiceImpl implements StudentPortalService {
 
         // 2. Materials & Learning Progress
         List<CourseMaterialDto> allAssigned = materialService
-                .getStudentMaterials(userDetails, null, null, null, null, false, PageRequest.of(0, 200))
+                .getStudentMaterials(userDetails, null, null, null, null, false, PageRequest.of(0, 200), student.getId())
                 .getContent();
         List<CourseMaterialDto> recentMaterials = allAssigned.stream().limit(5).toList();
-        List<CourseMaterialDto> recentlyViewed = materialService.getRecentlyViewedMaterials(userDetails, 5);
+        List<CourseMaterialDto> recentlyViewed = materialService.getRecentlyViewedMaterials(userDetails, 5, student.getId());
 
         List<String> completedTopics = new ArrayList<>();
         List<String> pendingTopics = new ArrayList<>();
@@ -136,7 +193,7 @@ public class StudentPortalServiceImpl implements StudentPortalService {
         }
 
         // 5. Upcoming Classes
-        List<ClassSessionDto> upcomingClasses = getUpcomingClassesForStudent(userDetails);
+        List<ClassSessionDto> upcomingClasses = getUpcomingClassesForStudent(userDetails, student.getId());
 
         // 6. Recent Announcements
         List<AnnouncementDto> announcements = announcementService.getActiveAnnouncementsForCurrentUser(userDetails.getId())
@@ -154,6 +211,8 @@ public class StudentPortalServiceImpl implements StudentPortalService {
                 .batchName(batch != null ? batch.getBatchName() : null)
                 .batchTiming(batch != null ? batch.getTiming() : null)
                 .trainerName(batch != null ? batch.getTrainerName() : null)
+                .previewMode(isSuperAdminPreview)
+                .previewStudents(previewOptions)
                 .attendancePercentage(attendancePct)
                 .presentDays(presentDays)
                 .totalAttendanceDays(totalDays)
@@ -180,7 +239,18 @@ public class StudentPortalServiceImpl implements StudentPortalService {
     @Override
     @Transactional(readOnly = true)
     public List<ClassSessionDto> getUpcomingClassesForStudent(CustomUserDetails userDetails) {
-        Student student = studentResolver.requireStudent(userDetails);
+        return getUpcomingClassesForStudent(userDetails, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClassSessionDto> getUpcomingClassesForStudent(CustomUserDetails userDetails, Long previewStudentId) {
+        Optional<Student> studentOpt = studentResolver.resolveStudentOrPreview(userDetails, previewStudentId);
+        if (studentOpt.isEmpty()) {
+            if (studentResolver.isSuperAdmin(userDetails)) return List.of();
+            studentResolver.requireStudent(userDetails);
+        }
+        Student student = studentOpt.get();
         if (student.getBatch() == null) {
             return List.of();
         }
@@ -249,7 +319,18 @@ public class StudentPortalServiceImpl implements StudentPortalService {
     @Override
     @Transactional(readOnly = true)
     public List<AssignmentPortalDto> getAssignmentsForStudent(CustomUserDetails userDetails) {
-        Student student = studentResolver.requireStudent(userDetails);
+        return getAssignmentsForStudent(userDetails, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AssignmentPortalDto> getAssignmentsForStudent(CustomUserDetails userDetails, Long previewStudentId) {
+        Optional<Student> studentOpt = studentResolver.resolveStudentOrPreview(userDetails, previewStudentId);
+        if (studentOpt.isEmpty()) {
+            if (studentResolver.isSuperAdmin(userDetails)) return List.of();
+            studentResolver.requireStudent(userDetails);
+        }
+        Student student = studentOpt.get();
         if (student.getBatch() == null) return List.of();
 
         List<Assignment> assignments = assignmentRepository.findPublishedByBatchId(student.getBatch().getId());
@@ -449,7 +530,18 @@ public class StudentPortalServiceImpl implements StudentPortalService {
     @Override
     @Transactional(readOnly = true)
     public List<SupportTicketDto> getMySupportTickets(CustomUserDetails userDetails) {
-        Student student = studentResolver.requireStudent(userDetails);
+        return getMySupportTickets(userDetails, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<SupportTicketDto> getMySupportTickets(CustomUserDetails userDetails, Long previewStudentId) {
+        Optional<Student> studentOpt = studentResolver.resolveStudentOrPreview(userDetails, previewStudentId);
+        if (studentOpt.isEmpty()) {
+            if (studentResolver.isSuperAdmin(userDetails)) return List.of();
+            studentResolver.requireStudent(userDetails);
+        }
+        Student student = studentOpt.get();
         return ticketRepository.findByStudentIdOrderByCreatedAtDesc(student.getId()).stream()
                 .map(this::mapSupportTicket)
                 .toList();

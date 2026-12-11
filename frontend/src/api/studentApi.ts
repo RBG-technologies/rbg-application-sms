@@ -114,4 +114,9 @@ export const studentApi = {
     });
     return response.data.data;
   },
+
+  resetPortalCredentials: async (id: number): Promise<Student> => {
+    const response = await client.post(`/students/${id}/portal-credentials`);
+    return response.data.data;
+  },
 };

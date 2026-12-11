@@ -64,4 +64,10 @@ public class CreateStudentRequest {
     private Long batchId;
 
     private String photoPath;
+
+    @Builder.Default
+    private Boolean createPortalAccount = true;
+
+    @Size(min = 8, max = 64, message = "Temporary portal password must be between 8 and 64 characters")
+    private String portalPassword;
 }

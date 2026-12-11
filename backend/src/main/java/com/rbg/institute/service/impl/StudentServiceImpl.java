@@ -33,6 +33,7 @@ public class StudentServiceImpl implements StudentService {
     private final StudentDocumentRepository studentDocumentRepository;
     private final StudentFollowUpRepository followUpRepository;
     private final CertificateRepository certificateRepository;
+    private final StudentPortalAccountProvisioner portalAccountProvisioner;
 
     @Override
     @Transactional(readOnly = true)
@@ -110,6 +111,13 @@ public class StudentServiceImpl implements StudentService {
 
         Student saved = studentRepository.save(student);
 
+        StudentPortalAccountProvisioner.ProvisionedCredentials creds = null;
+        if (!Boolean.FALSE.equals(request.getCreatePortalAccount())) {
+            creds = portalAccountProvisioner
+                    .provisionAccountForNewStudent(saved, currentUserId, request.getPortalPassword())
+                    .orElse(null);
+        }
+
         auditService.logEvent(
                 currentUserId,
                 "STUDENT_CREATED",
@@ -120,7 +128,41 @@ public class StudentServiceImpl implements StudentService {
                 ipAddress
         );
 
-        return mapToDto(saved);
+        StudentDto dto = mapToDto(saved);
+        if (creds != null) {
+            dto.setPortalAccountCreated(true);
+            dto.setPortalUsername(creds.username());
+            dto.setGeneratedPassword(creds.rawPassword());
+            dto.setMustChangePassword(true);
+        }
+        return dto;
+    }
+
+    @Override
+    @Transactional
+    public StudentDto resetOrCreatePortalCredentials(Long studentId, Long currentUserId, String ipAddress) {
+        Student student = studentRepository.findById(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + studentId));
+
+        StudentPortalAccountProvisioner.ProvisionedCredentials creds =
+                portalAccountProvisioner.resetOrCreatePortalCredentials(student, currentUserId);
+
+        auditService.logEvent(
+                currentUserId,
+                creds.newlyCreated() ? "STUDENT_PORTAL_ACCOUNT_CREATED" : "STUDENT_PORTAL_PASSWORD_RESET",
+                "Student",
+                student.getId().toString(),
+                null,
+                "studentCode=" + student.getStudentCode() + ", portalUsername=" + creds.username(),
+                ipAddress
+        );
+
+        StudentDto dto = mapToDto(student);
+        dto.setPortalAccountCreated(true);
+        dto.setPortalUsername(creds.username());
+        dto.setGeneratedPassword(creds.rawPassword());
+        dto.setMustChangePassword(true);
+        return dto;
     }
 
     @Override
@@ -469,6 +511,9 @@ public class StudentServiceImpl implements StudentService {
                 .courseFee(batch.getCourse().getFee())
                 .status(student.getStatus())
                 .photoPath(student.getPhotoPath())
+                .portalAccountCreated(student.getUser() != null)
+                .portalUsername(student.getUser() != null ? student.getUser().getUsername() : null)
+                .mustChangePassword(student.getUser() != null && Boolean.TRUE.equals(student.getUser().getMustChangePassword()))
                 .createdAt(student.getCreatedAt())
                 .updatedAt(student.getUpdatedAt())
                 .build();

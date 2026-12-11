@@ -43,6 +43,7 @@ public class StudentImportServiceImpl implements StudentImportService {
     private static final Pattern PHONE_PATTERN = Pattern.compile("^[0-9]{10,15}$");
 
     private final StudentRepository studentRepository;
+    private final StudentPortalAccountProvisioner portalAccountProvisioner;
     private final BatchRepository batchRepository;
     private final CourseRepository courseRepository;
     private final StudentCodeGenerator studentCodeGenerator;
@@ -371,7 +372,8 @@ public class StudentImportServiceImpl implements StudentImportService {
                     student.setStatus(StudentStatus.ACTIVE);
                     student.setCreatedBy(currentUser.getId());
 
-                    studentRepository.save(student);
+                    Student savedStudent = studentRepository.save(student);
+                    portalAccountProvisioner.provisionAccountForNewStudent(savedStudent, currentUser.getId(), null);
                     generatedCodes.add(studentCode);
                     importedCount++;
                 } catch (Exception e) {

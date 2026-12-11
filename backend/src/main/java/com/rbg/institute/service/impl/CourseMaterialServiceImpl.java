@@ -614,7 +614,29 @@ public class CourseMaterialServiceImpl implements CourseMaterialService {
             boolean bookmarkedOnly,
             Pageable pageable
     ) {
-        Student student = studentResolver.requireStudent(userDetails);
+        return getStudentMaterials(userDetails, search, categoryId, materialType, subject, bookmarkedOnly, pageable, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<CourseMaterialDto> getStudentMaterials(
+            CustomUserDetails userDetails,
+            String search,
+            Long categoryId,
+            MaterialType materialType,
+            String subject,
+            boolean bookmarkedOnly,
+            Pageable pageable,
+            Long previewStudentId
+    ) {
+        Optional<Student> studentOpt = studentResolver.resolveStudentOrPreview(userDetails, previewStudentId);
+        if (studentOpt.isEmpty()) {
+            if (studentResolver.isSuperAdmin(userDetails)) {
+                return new PageImpl<>(List.of(), pageable, 0);
+            }
+            studentResolver.requireStudent(userDetails);
+        }
+        Student student = studentOpt.get();
         LocalDateTime now = LocalDateTime.now();
 
         List<CourseMaterial> candidates = materialRepository.findAllPublishedActive();
@@ -646,7 +668,20 @@ public class CourseMaterialServiceImpl implements CourseMaterialService {
     @Override
     @Transactional(readOnly = true)
     public List<CourseMaterialDto> getRecentlyViewedMaterials(CustomUserDetails userDetails, int limit) {
-        Student student = studentResolver.requireStudent(userDetails);
+        return getRecentlyViewedMaterials(userDetails, limit, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<CourseMaterialDto> getRecentlyViewedMaterials(CustomUserDetails userDetails, int limit, Long previewStudentId) {
+        Optional<Student> studentOpt = studentResolver.resolveStudentOrPreview(userDetails, previewStudentId);
+        if (studentOpt.isEmpty()) {
+            if (studentResolver.isSuperAdmin(userDetails)) {
+                return List.of();
+            }
+            studentResolver.requireStudent(userDetails);
+        }
+        Student student = studentOpt.get();
         LocalDateTime now = LocalDateTime.now();
         Set<Long> bookmarkedIds = bookmarkRepository.findByStudentIdOrderByCreatedAtDesc(student.getId()).stream()
                 .map(b -> b.getMaterial().getId())

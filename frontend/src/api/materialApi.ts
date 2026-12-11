@@ -159,6 +159,7 @@ export const studentMaterialApi = {
     bookmarkedOnly?: boolean;
     page?: number;
     size?: number;
+    studentId?: number;
   }): Promise<PagedResponse<CourseMaterial>> => {
     const cleaned: Record<string, unknown> = {};
     Object.entries(params).forEach(([k, v]) => {
@@ -168,8 +169,10 @@ export const studentMaterialApi = {
     return res.data.data;
   },
 
-  getRecentlyViewed: async (limit = 8): Promise<CourseMaterial[]> => {
-    const res = await apiClient.get('/student/materials/recently-viewed', { params: { limit } });
+  getRecentlyViewed: async (limit = 8, studentId?: number): Promise<CourseMaterial[]> => {
+    const res = await apiClient.get('/student/materials/recently-viewed', {
+      params: { limit, ...(studentId ? { studentId } : {}) },
+    });
     return res.data.data || [];
   },
 
@@ -200,8 +203,10 @@ export const studentMaterialApi = {
 };
 
 export const studentPortalApi = {
-  getOverview: async (): Promise<StudentDashboardOverview> => {
-    const res = await apiClient.get('/student/portal/overview');
+  getOverview: async (studentId?: number): Promise<StudentDashboardOverview> => {
+    const res = await apiClient.get('/student/portal/overview', {
+      params: studentId ? { studentId } : {},
+    });
     return res.data.data;
   },
 

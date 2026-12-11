@@ -38,12 +38,13 @@ public class StudentMaterialController {
             @RequestParam(required = false) String subject,
             @RequestParam(defaultValue = "false") boolean bookmarkedOnly,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "12") int size
+            @RequestParam(defaultValue = "12") int size,
+            @RequestParam(required = false) Long studentId
     ) {
         return ResponseEntity.ok(ApiResponse.success(
                 materialService.getStudentMaterials(
                         userDetails, search, categoryId, materialType, subject,
-                        bookmarkedOnly, PageRequest.of(page, size)
+                        bookmarkedOnly, PageRequest.of(page, size), studentId
                 )
         ));
     }
@@ -51,10 +52,11 @@ public class StudentMaterialController {
     @GetMapping("/recently-viewed")
     public ResponseEntity<ApiResponse<List<CourseMaterialDto>>> getRecentlyViewed(
             @AuthenticationPrincipal CustomUserDetails userDetails,
-            @RequestParam(defaultValue = "6") int limit
+            @RequestParam(defaultValue = "6") int limit,
+            @RequestParam(required = false) Long studentId
     ) {
         return ResponseEntity.ok(ApiResponse.success(
-                materialService.getRecentlyViewedMaterials(userDetails, Math.min(limit, 20))
+                materialService.getRecentlyViewedMaterials(userDetails, Math.min(limit, 20), studentId)
         ));
     }
 

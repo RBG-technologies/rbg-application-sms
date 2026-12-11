@@ -198,6 +198,15 @@ export interface StudentDashboardOverview {
   batchName?: string;
   batchTiming?: string;
   trainerName?: string;
+  previewMode?: boolean;
+  previewStudents?: Array<{
+    studentId: number;
+    studentCode: string;
+    fullName: string;
+    courseName?: string;
+    batchNumber?: number;
+    batchName?: string;
+  }>;
   attendancePercentage: number;
   presentDays: number;
   totalAttendanceDays: number;

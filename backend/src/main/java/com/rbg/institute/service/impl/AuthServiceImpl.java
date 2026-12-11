@@ -162,6 +162,7 @@ public class AuthServiceImpl implements AuthService {
         }
 
         user.setPasswordHash(passwordEncoder.encode(request.getNewPassword()));
+        user.setMustChangePassword(false);
         userRepository.save(user);
 
         auditService.logSecurityEvent(user.getId(), "PASSWORD_CHANGED", user.getUsername(), ipAddress);
@@ -189,6 +190,7 @@ public class AuthServiceImpl implements AuthService {
                 .email(user.getEmail())
                 .phone(user.getPhone())
                 .active(user.getActive())
+                .mustChangePassword(Boolean.TRUE.equals(user.getMustChangePassword()))
                 .roles(roleNames)
                 .permissions(permissionNames)
                 .createdAt(user.getCreatedAt())

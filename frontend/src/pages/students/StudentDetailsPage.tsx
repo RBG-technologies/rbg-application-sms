@@ -34,6 +34,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import EditIcon from '@mui/icons-material/Edit';
 import PublishedWithChangesIcon from '@mui/icons-material/PublishedWithChanges';
+import VpnKeyIcon from '@mui/icons-material/VpnKey';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import PaymentsIcon from '@mui/icons-material/Payments';
@@ -83,6 +84,11 @@ export const StudentDetailsPage: React.FC = () => {
   // Status Change Dialog
   const [statusDialogOpen, setStatusDialogOpen] = useState(false);
   const [newStatus, setNewStatus] = useState<StudentStatus>('ACTIVE');
+
+  // Portal Credentials Dialog
+  const [portalCreds, setPortalCreds] = useState<{ username: string; password: string } | null>(null);
+  const [portalCredsLoading, setPortalCredsLoading] = useState(false);
+  const [copiedPortalCreds, setCopiedPortalCreds] = useState(false);
 
   // Edit Modal State
   const [editModalOpen, setEditModalOpen] = useState(false);
@@ -380,7 +386,30 @@ export const StudentDetailsPage: React.FC = () => {
 
           {/* Action Buttons */}
           {hasPermission('STUDENT_UPDATE') && (
-            <Stack direction="row" spacing={1.5}>
+            <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
+              <Button
+                variant="outlined"
+                color="secondary"
+                startIcon={<VpnKeyIcon />}
+                disabled={portalCredsLoading}
+                onClick={async () => {
+                  try {
+                    setPortalCredsLoading(true);
+                    const updated = await studentApi.resetPortalCredentials(student.id);
+                    setStudent(updated);
+                    if (updated.portalUsername && updated.generatedPassword) {
+                      setPortalCreds({ username: updated.portalUsername, password: updated.generatedPassword });
+                    }
+                  } catch (err: any) {
+                    setAlertMsg({ type: 'error', message: err.response?.data?.message || 'Failed to generate portal credentials' });
+                  } finally {
+                    setPortalCredsLoading(false);
+                  }
+                }}
+                sx={{ textTransform: 'none' }}
+              >
+                {student.portalUsername ? 'Reset Portal Login' : 'Create Portal Login'}
+              </Button>
               <Button
                 variant="outlined"
                 startIcon={<PublishedWithChangesIcon />}
@@ -1778,6 +1807,45 @@ export const StudentDetailsPage: React.FC = () => {
           </Button>
           <Button onClick={handleSaveEdit} variant="contained" sx={{ bgcolor: '#1e40af' }}>
             Save Changes
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Portal Credentials Dialog */}
+      <Dialog open={Boolean(portalCreds)} onClose={() => setPortalCreds(null)} maxWidth="xs" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700 }}>Student Portal Credentials</DialogTitle>
+        <DialogContent dividers>
+          {portalCreds && (
+            <Stack spacing={2}>
+              <Alert severity="info">
+                Share these temporary credentials with {student.fullName}. They will be prompted to set a new password upon signing in.
+              </Alert>
+              <Box sx={{ p: 2, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #cbd5e1' }}>
+                <Typography variant="caption" color="text.secondary">Portal Username</Typography>
+                <Typography variant="h6" fontWeight={700}>{portalCreds.username}</Typography>
+                <Divider sx={{ my: 1 }} />
+                <Typography variant="caption" color="text.secondary">Temporary Password</Typography>
+                <Typography variant="h6" fontWeight={700} color="#b45309">{portalCreds.password}</Typography>
+              </Box>
+            </Stack>
+          )}
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button
+            startIcon={<ContentCopyIcon />}
+            onClick={() => {
+              if (!portalCreds) return;
+              navigator.clipboard.writeText(
+                `RBG Technologies Student Portal\nLogin URL: ${window.location.origin}/login\nUsername: ${portalCreds.username}\nTemporary Password: ${portalCreds.password}`
+              );
+              setCopiedPortalCreds(true);
+              setTimeout(() => setCopiedPortalCreds(false), 2500);
+            }}
+          >
+            {copiedPortalCreds ? 'Copied!' : 'Copy'}
+          </Button>
+          <Button variant="contained" onClick={() => setPortalCreds(null)} sx={{ bgcolor: '#1e40af' }}>
+            Done
           </Button>
         </DialogActions>
       </Dialog>

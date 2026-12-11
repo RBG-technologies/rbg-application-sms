@@ -26,6 +26,10 @@ export interface Student {
   courseFee?: number;
   status: StudentStatus;
   photoPath?: string;
+  portalAccountCreated?: boolean;
+  portalUsername?: string;
+  generatedPassword?: string;
+  mustChangePassword?: boolean;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -46,6 +50,8 @@ export interface CreateStudentPayload {
   jobGuarantee: boolean;
   batchId: number;
   photoPath?: string;
+  createPortalAccount?: boolean;
+  portalPassword?: string;
 }
 
 export interface UpdateStudentPayload {

@@ -1,9 +1,15 @@
 import React, { useState, useRef } from 'react';
 import {
+  Alert,
   AppBar,
   Box,
+  Button,
   CircularProgress,
   CssBaseline,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Divider,
   Drawer,
   IconButton,
@@ -12,6 +18,7 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  TextField,
   Toolbar,
   Typography,
   Avatar,
@@ -52,6 +59,7 @@ import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { authApi } from '../api/authApi';
 import { GlobalStudentSearch } from '../components/common/GlobalStudentSearch';
 import { NotificationBell } from '../components/notifications/NotificationBell';
 
@@ -74,7 +82,41 @@ export const MainLayout: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLButtonElement | null>(null);
 
-  const { user, logout, hasPermission, hasRole } = useAuth();
+  const { user, logout, hasPermission, hasRole, refreshUser } = useAuth();
+  const [pwCurrent, setPwCurrent] = useState('');
+  const [pwNew, setPwNew] = useState('');
+  const [pwConfirm, setPwConfirm] = useState('');
+  const [pwError, setPwError] = useState<string | null>(null);
+  const [pwSubmitting, setPwSubmitting] = useState(false);
+
+  const handleForcedPasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pwCurrent || !pwNew || !pwConfirm) {
+      setPwError('All password fields are required.');
+      return;
+    }
+    if (pwNew.length < 8) {
+      setPwError('New password must be at least 8 characters long.');
+      return;
+    }
+    if (pwNew !== pwConfirm) {
+      setPwError('New password and confirmation do not match.');
+      return;
+    }
+    setPwError(null);
+    setPwSubmitting(true);
+    try {
+      await authApi.changePassword(pwCurrent, pwNew);
+      setPwCurrent('');
+      setPwNew('');
+      setPwConfirm('');
+      await refreshUser();
+    } catch (err: any) {
+      setPwError(err.response?.data?.message || 'Failed to update password.');
+    } finally {
+      setPwSubmitting(false);
+    }
+  };
   const isStudentOnly = Boolean(
     user?.roles?.includes('STUDENT') &&
       !user?.roles?.some((r) =>
@@ -415,6 +457,58 @@ export const MainLayout: React.FC = () => {
           <Outlet />
         </React.Suspense>
       </Box>
+
+      {/* Mandatory Password Change Dialog for Newly Provisioned / Reset Accounts */}
+      <Dialog
+        open={Boolean(user?.mustChangePassword)}
+        disableEscapeKeyDown
+        maxWidth="xs"
+        fullWidth
+      >
+        <form onSubmit={handleForcedPasswordChange}>
+          <DialogTitle sx={{ fontWeight: 700 }}>Change Your Temporary Password</DialogTitle>
+          <DialogContent dividers>
+            <Stack spacing={2}>
+              <Alert severity="info">
+                Welcome to RBG Technologies! For security, please set a new personal password before accessing the portal.
+              </Alert>
+              {pwError && <Alert severity="error">{pwError}</Alert>}
+              <TextField
+                type="password"
+                label="Temporary Password"
+                fullWidth
+                required
+                value={pwCurrent}
+                onChange={(e) => setPwCurrent(e.target.value)}
+              />
+              <TextField
+                type="password"
+                label="New Password (min 8 chars)"
+                fullWidth
+                required
+                value={pwNew}
+                onChange={(e) => setPwNew(e.target.value)}
+              />
+              <TextField
+                type="password"
+                label="Confirm New Password"
+                fullWidth
+                required
+                value={pwConfirm}
+                onChange={(e) => setPwConfirm(e.target.value)}
+              />
+            </Stack>
+          </DialogContent>
+          <DialogActions sx={{ px: 3, pb: 2, justifyContent: 'space-between' }}>
+            <Button onClick={handleLogout} color="inherit" disabled={pwSubmitting}>
+              Sign Out
+            </Button>
+            <Button type="submit" variant="contained" disabled={pwSubmitting} sx={{ bgcolor: '#1e40af' }}>
+              {pwSubmitting ? 'Updating...' : 'Save New Password'}
+            </Button>
+          </DialogActions>
+        </form>
+      </Dialog>
     </Box>
   );
 };

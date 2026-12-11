@@ -34,4 +34,6 @@ public interface StudentService {
     DuplicateCheckResponse checkDuplicate(DuplicateCheckRequest request);
 
     List<StudentTimelineEventDto> getStudentTimeline(Long studentId);
+
+    StudentDto resetOrCreatePortalCredentials(Long studentId, Long currentUserId, String ipAddress);
 }

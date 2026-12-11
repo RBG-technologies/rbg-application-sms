@@ -26,6 +26,8 @@ public class StudentDashboardOverviewDto {
     private String batchName;
     private String batchTiming;
     private String trainerName;
+    private Boolean previewMode;
+    private List<PreviewStudentOption> previewStudents;
 
     // My Learning Overview metrics
     private Double attendancePercentage;
@@ -79,6 +81,19 @@ public class StudentDashboardOverviewDto {
         private Double percentage;
         private String result;
         private LocalDateTime submittedAt;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PreviewStudentOption {
+        private Long studentId;
+        private String studentCode;
+        private String fullName;
+        private String courseName;
+        private Integer batchNumber;
+        private String batchName;
     }
 }
 

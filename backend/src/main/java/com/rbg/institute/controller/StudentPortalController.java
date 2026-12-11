@@ -24,25 +24,28 @@ public class StudentPortalController {
     @GetMapping("/overview")
     @PreAuthorize("hasAnyAuthority('STUDENT_PORTAL_VIEW', 'ROLE_STUDENT', 'ROLE_SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<StudentDashboardOverviewDto>> getOverview(
-            @AuthenticationPrincipal CustomUserDetails userDetails
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestParam(required = false) Long studentId
     ) {
-        return ResponseEntity.ok(ApiResponse.success(portalService.getStudentDashboardOverview(userDetails)));
+        return ResponseEntity.ok(ApiResponse.success(portalService.getStudentDashboardOverview(userDetails, studentId)));
     }
 
     @GetMapping("/classes")
     @PreAuthorize("hasAnyAuthority('STUDENT_PORTAL_VIEW', 'ROLE_STUDENT', 'ROLE_SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<List<ClassSessionDto>>> getUpcomingClasses(
-            @AuthenticationPrincipal CustomUserDetails userDetails
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestParam(required = false) Long studentId
     ) {
-        return ResponseEntity.ok(ApiResponse.success(portalService.getUpcomingClassesForStudent(userDetails)));
+        return ResponseEntity.ok(ApiResponse.success(portalService.getUpcomingClassesForStudent(userDetails, studentId)));
     }
 
     @GetMapping("/assignments")
-    @PreAuthorize("hasAnyAuthority('ASSIGNMENT_VIEW', 'STUDENT_PORTAL_VIEW', 'ROLE_STUDENT')")
+    @PreAuthorize("hasAnyAuthority('ASSIGNMENT_VIEW', 'STUDENT_PORTAL_VIEW', 'ROLE_STUDENT', 'ROLE_SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<List<AssignmentPortalDto>>> getMyAssignments(
-            @AuthenticationPrincipal CustomUserDetails userDetails
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestParam(required = false) Long studentId
     ) {
-        return ResponseEntity.ok(ApiResponse.success(portalService.getAssignmentsForStudent(userDetails)));
+        return ResponseEntity.ok(ApiResponse.success(portalService.getAssignmentsForStudent(userDetails, studentId)));
     }
 
     @PostMapping("/assignments/{id}/submit")
@@ -57,11 +60,12 @@ public class StudentPortalController {
     }
 
     @GetMapping("/support")
-    @PreAuthorize("hasAnyAuthority('STUDENT_SUPPORT_CREATE', 'ROLE_STUDENT')")
+    @PreAuthorize("hasAnyAuthority('STUDENT_SUPPORT_CREATE', 'STUDENT_PORTAL_VIEW', 'ROLE_STUDENT', 'ROLE_SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<List<SupportTicketDto>>> getMyTickets(
-            @AuthenticationPrincipal CustomUserDetails userDetails
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestParam(required = false) Long studentId
     ) {
-        return ResponseEntity.ok(ApiResponse.success(portalService.getMySupportTickets(userDetails)));
+        return ResponseEntity.ok(ApiResponse.success(portalService.getMySupportTickets(userDetails, studentId)));
     }
 
     @PostMapping("/support")

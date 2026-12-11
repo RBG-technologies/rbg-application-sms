@@ -77,7 +77,24 @@ public interface CourseMaterialService {
             Pageable pageable
     );
 
+    default Page<CourseMaterialDto> getStudentMaterials(
+            CustomUserDetails userDetails,
+            String search,
+            Long categoryId,
+            MaterialType materialType,
+            String subject,
+            boolean bookmarkedOnly,
+            Pageable pageable,
+            Long previewStudentId
+    ) {
+        return getStudentMaterials(userDetails, search, categoryId, materialType, subject, bookmarkedOnly, pageable);
+    }
+
     List<CourseMaterialDto> getRecentlyViewedMaterials(CustomUserDetails userDetails, int limit);
+
+    default List<CourseMaterialDto> getRecentlyViewedMaterials(CustomUserDetails userDetails, int limit, Long previewStudentId) {
+        return getRecentlyViewedMaterials(userDetails, limit);
+    }
 
     void setBookmark(Long materialId, boolean bookmarked, CustomUserDetails userDetails);
 

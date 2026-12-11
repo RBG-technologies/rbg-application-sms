@@ -12,8 +12,16 @@ public interface StudentPortalService {
 
     StudentDashboardOverviewDto getStudentDashboardOverview(CustomUserDetails userDetails);
 
+    default StudentDashboardOverviewDto getStudentDashboardOverview(CustomUserDetails userDetails, Long previewStudentId) {
+        return getStudentDashboardOverview(userDetails);
+    }
+
     // Upcoming Batch Class Sessions
     List<ClassSessionDto> getUpcomingClassesForStudent(CustomUserDetails userDetails);
+
+    default List<ClassSessionDto> getUpcomingClassesForStudent(CustomUserDetails userDetails, Long previewStudentId) {
+        return getUpcomingClassesForStudent(userDetails);
+    }
 
     List<ClassSessionDto> getClassSessionsForStaff(Long batchId);
 
@@ -23,6 +31,10 @@ public interface StudentPortalService {
 
     // Assignments
     List<AssignmentPortalDto> getAssignmentsForStudent(CustomUserDetails userDetails);
+
+    default List<AssignmentPortalDto> getAssignmentsForStudent(CustomUserDetails userDetails, Long previewStudentId) {
+        return getAssignmentsForStudent(userDetails);
+    }
 
     AssignmentPortalDto submitAssignment(Long assignmentId, SubmitAssignmentRequest request, CustomUserDetails userDetails);
 
@@ -36,6 +48,10 @@ public interface StudentPortalService {
 
     // Support Tickets
     List<SupportTicketDto> getMySupportTickets(CustomUserDetails userDetails);
+
+    default List<SupportTicketDto> getMySupportTickets(CustomUserDetails userDetails, Long previewStudentId) {
+        return getMySupportTickets(userDetails);
+    }
 
     SupportTicketDto createSupportTicket(CreateSupportTicketRequest request, CustomUserDetails userDetails);
 

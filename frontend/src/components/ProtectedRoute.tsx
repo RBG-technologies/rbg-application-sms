@@ -32,7 +32,15 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const isStudentOnly = user?.roles?.includes('STUDENT') &&
     !user?.roles?.some(r => ['SUPER_ADMIN', 'ADMIN', 'TRAINER', 'ACCOUNTS', 'COUNSELLOR', 'PLACEMENT', 'VIEWER'].includes(r));
 
-  if (requiredPermission && !hasPermission(requiredPermission)) {
+  const isStudentPortalPerm = requiredPermission && [
+    'STUDENT_PORTAL_VIEW',
+    'MATERIAL_VIEW',
+    'STUDENT_SUPPORT_CREATE',
+    'ASSIGNMENT_VIEW',
+    'ASSIGNMENT_SUBMIT',
+  ].includes(requiredPermission);
+
+  if (requiredPermission && !hasPermission(requiredPermission) && !(isStudentOnly && isStudentPortalPerm)) {
     if (isStudentOnly) {
       return <Navigate to="/student-dashboard" replace />;
     }

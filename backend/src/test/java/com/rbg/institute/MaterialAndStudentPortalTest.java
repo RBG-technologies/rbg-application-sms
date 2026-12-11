@@ -333,6 +333,85 @@ class MaterialAndStudentPortalTest {
                 .andExpect(jsonPath("$.data.sheets[0].sheetName").value("Syllabus"));
     }
 
+    @Test
+    @DisplayName("Auto-Create Student Portal Credentials + Forced Password Change + Super Admin Dashboard Preview")
+    void testStudentPortalProvisioningAndSuperAdminPreview() throws Exception {
+        // 1. Register a new student -> automatically creates STUDENT account with temporary password
+        long uniq = Math.abs(System.nanoTime());
+        String uniquePhone = "98" + String.format("%08d", uniq % 100000000L);
+        String createBody = String.format(
+                "{\"fullName\":\"Kiran Rao\",\"phone\":\"%s\",\"email\":\"kiran.rao%d@rbgtechnologies.com\"," +
+                "\"gender\":\"MALE\",\"qualification\":\"B.Tech\",\"experienceType\":\"FRESHER\"," +
+                "\"jobGuarantee\":true,\"batchId\":%d}",
+                uniquePhone, uniq, batchA.getId()
+        );
+        MvcResult createRes = mockMvc.perform(post("/api/students")
+                        .header("Authorization", "Bearer " + superAdminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(createBody))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.portalAccountCreated").value(true))
+                .andExpect(jsonPath("$.data.portalUsername").isNotEmpty())
+                .andExpect(jsonPath("$.data.generatedPassword").isNotEmpty())
+                .andExpect(jsonPath("$.data.mustChangePassword").value(true))
+                .andReturn();
+
+        JsonNode studentData = objectMapper.readTree(createRes.getResponse().getContentAsString()).path("data");
+        Long newStudentId = studentData.path("id").asLong();
+        String portalUsername = studentData.path("portalUsername").asText();
+        String tempPassword = studentData.path("generatedPassword").asText();
+        String studentCode = studentData.path("studentCode").asText();
+        assertEquals(studentCode, portalUsername);
+        assertTrue(tempPassword.length() >= 8);
+
+        // 2. New student logs in with generated dummy credentials -> receives mustChangePassword = true
+        MvcResult loginRes = mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(String.format("{\"username\":\"%s\",\"password\":\"%s\"}", portalUsername, tempPassword)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.user.mustChangePassword").value(true))
+                .andExpect(jsonPath("$.data.user.roles[0]").value("STUDENT"))
+                .andReturn();
+
+        String newStudentToken = objectMapper.readTree(loginRes.getResponse().getContentAsString())
+                .path("data").path("accessToken").asText();
+
+        // 3. New student opens /api/student/portal/overview -> succeeds cleanly (no Access Denied)
+        mockMvc.perform(get("/api/student/portal/overview")
+                        .header("Authorization", "Bearer " + newStudentToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.studentCode").value(studentCode))
+                .andExpect(jsonPath("$.data.studentName").value("Kiran Rao"));
+
+        // 4. Student updates temporary password -> clears mustChangePassword flag
+        mockMvc.perform(post("/api/auth/change-password")
+                        .header("Authorization", "Bearer " + newStudentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(String.format("{\"currentPassword\":\"%s\",\"newPassword\":\"KiranNew@2026\"}", tempPassword)))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/auth/me")
+                        .header("Authorization", "Bearer " + newStudentToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.mustChangePassword").value(false));
+
+        // 5. Super Admin opens /api/student/portal/overview -> previews student dashboard cleanly instead of 403
+        mockMvc.perform(get("/api/student/portal/overview")
+                        .param("studentId", String.valueOf(newStudentId))
+                        .header("Authorization", "Bearer " + superAdminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.previewMode").value(true))
+                .andExpect(jsonPath("$.data.studentCode").value(studentCode));
+
+        // 6. Super Admin can reset/generate fresh dummy password cleanly
+        mockMvc.perform(post("/api/students/" + newStudentId + "/portal-credentials")
+                        .header("Authorization", "Bearer " + superAdminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.portalUsername").value(portalUsername))
+                .andExpect(jsonPath("$.data.generatedPassword").isNotEmpty())
+                .andExpect(jsonPath("$.data.mustChangePassword").value(true));
+    }
+
     private User createUser(String username, String password, Role role) {
         User user = new User();
         user.setUsername(username);

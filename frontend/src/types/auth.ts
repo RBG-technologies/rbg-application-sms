@@ -5,6 +5,7 @@ export interface User {
   email: string;
   phone?: string;
   active: boolean;
+  mustChangePassword?: boolean;
   roles: string[];
   permissions: string[];
   createdAt?: string;

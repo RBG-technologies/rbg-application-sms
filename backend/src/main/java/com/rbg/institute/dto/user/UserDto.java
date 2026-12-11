@@ -20,6 +20,7 @@ public class UserDto {
     private String email;
     private String phone;
     private Boolean active;
+    private Boolean mustChangePassword;
     private Set<String> roles;
     private Set<String> permissions;
     private LocalDateTime createdAt;
