@@ -6,7 +6,7 @@ const adminUser = {
   fullName: 'Super Admin',
   email: 'admin@rbgtechnologies.com',
   roles: ['SUPER_ADMIN'],
-  permissions: ['MATERIAL_MANAGE', 'SUPPORT_MANAGE', 'CLASS_SESSION_MANAGE', 'ASSIGNMENT_CREATE', 'NOTIFICATION_VIEW'],
+  permissions: ['MATERIAL_MANAGE', 'SUPPORT_MANAGE', 'CLASS_SESSION_MANAGE', 'ASSIGNMENT_CREATE', 'NOTIFICATION_VIEW', 'ANNOUNCEMENT_VIEW', 'ANNOUNCEMENT_CREATE'],
 };
 
 const studentUser = {
@@ -15,7 +15,7 @@ const studentUser = {
   fullName: 'Aarav Kumar',
   email: 'student01@rbgtechnologies.com',
   roles: ['STUDENT'],
-  permissions: ['STUDENT_PORTAL_VIEW', 'MATERIAL_VIEW', 'ASSIGNMENT_VIEW', 'ASSIGNMENT_SUBMIT', 'STUDENT_SUPPORT_CREATE', 'NOTIFICATION_VIEW'],
+  permissions: ['STUDENT_PORTAL_VIEW', 'MATERIAL_VIEW', 'ASSIGNMENT_VIEW', 'ASSIGNMENT_SUBMIT', 'STUDENT_SUPPORT_CREATE', 'NOTIFICATION_VIEW', 'ANNOUNCEMENT_VIEW'],
 };
 
 async function installApiMocks(page: import('@playwright/test').Page, user: typeof adminUser) {
@@ -144,6 +144,35 @@ async function installApiMocks(page: import('@playwright/test').Page, user: type
     if (url.includes('/api/staff/portal/classes')) return ok([]);
     if (url.includes('/api/staff/portal/assignments')) return ok([]);
     if (url.includes('/api/staff/portal/support')) return ok({ content: [], totalElements: 0, totalPages: 0, number: 0, size: 20 });
+    if (url.includes('/api/announcements/active')) {
+      return ok([{
+        id: 1,
+        title: 'Holiday Notice',
+        message: 'Institute will reopen on 27th.',
+        priority: 'HIGH',
+        targetAudience: 'ALL',
+        status: 'PUBLISHED',
+        createdAt: new Date().toISOString(),
+      }]);
+    }
+    if (url.includes('/api/announcements')) {
+      return ok({
+        content: [{
+          id: 1,
+          title: 'Holiday Notice',
+          message: 'Institute will reopen on 27th.',
+          priority: 'HIGH',
+          targetAudience: 'ALL',
+          status: 'CANCELLED',
+          createdByUsername: 'admin',
+          createdAt: new Date().toISOString(),
+        }],
+        totalElements: 1,
+        totalPages: 1,
+        number: 0,
+        size: 50,
+      });
+    }
 
     return ok({});
   });
@@ -171,6 +200,10 @@ test('Super Admin /materials-admin and /staff-learning-hub render cleanly withou
   await page.goto('/student-dashboard', { waitUntil: 'networkidle' });
   await expect(page.getByText('Super Admin Preview Mode')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Welcome back, Aarav Kumar!' })).toBeVisible();
+
+  await page.goto('/announcements', { waitUntil: 'networkidle' });
+  await expect(page.getByRole('button', { name: 'Create Announcement' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Delete' })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/materials-admin', { waitUntil: 'networkidle' });
@@ -201,6 +234,13 @@ test('Student portal pages render cleanly on desktop and mobile with view-only r
 
   await page.goto('/support', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { name: 'Help & Student Support' })).toBeVisible();
+
+  await page.goto('/announcements', { waitUntil: 'networkidle' });
+  await expect(page.getByText('Holiday Notice')).toBeVisible();
+  await expect(page.getByText('Institute will reopen on 27th.')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Create Announcement/i })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Delete/i })).toHaveCount(0);
+  await expect(page.getByText('Target Audience')).toHaveCount(0);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/student-dashboard', { waitUntil: 'networkidle' });

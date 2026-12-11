@@ -68,13 +68,19 @@ export interface Announcement {
   title: string;
   message: string;
   priority: NotificationPriority;
-  target: AnnouncementTarget;
+  target?: AnnouncementTarget;
+  targetAudience?: AnnouncementTarget;
   targetId?: number;
+  targetCourseId?: number;
+  targetCourseName?: string;
+  targetBatchId?: number;
+  targetBatchName?: string;
   targetRole?: string;
   status: AnnouncementStatus;
   startDate?: string;
   expiryDate?: string;
   createdByName?: string;
+  createdByUsername?: string;
   createdAt: string;
   publishedAt?: string;
 }
@@ -83,8 +89,11 @@ export interface CreateAnnouncementRequest {
   title: string;
   message: string;
   priority: NotificationPriority;
-  target: AnnouncementTarget;
+  target?: AnnouncementTarget;
+  targetAudience?: AnnouncementTarget;
   targetId?: number;
+  targetCourseId?: number;
+  targetBatchId?: number;
   targetRole?: string;
   startDate?: string;
   expiryDate?: string;
@@ -95,8 +104,11 @@ export interface UpdateAnnouncementRequest {
   title: string;
   message: string;
   priority: NotificationPriority;
-  target: AnnouncementTarget;
+  target?: AnnouncementTarget;
+  targetAudience?: AnnouncementTarget;
   targetId?: number;
+  targetCourseId?: number;
+  targetBatchId?: number;
   targetRole?: string;
   startDate?: string;
   expiryDate?: string;

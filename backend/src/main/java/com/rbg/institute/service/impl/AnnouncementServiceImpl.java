@@ -200,6 +200,18 @@ public class AnnouncementServiceImpl implements AnnouncementService {
         return mapToDto(saved);
     }
 
+    @Override
+    @Transactional
+    public void deleteAnnouncement(Long id, Long userId) {
+        Announcement announcement = announcementRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Announcement not found with id: " + id));
+        String title = announcement.getTitle();
+        announcementRepository.delete(announcement);
+
+        auditService.logEvent(userId, "ANNOUNCEMENT_DELETED", "Announcement",
+                id.toString(), title, "Deleted announcement: " + title, null);
+    }
+
     private void fanOutAnnouncementNotifications(Announcement announcement) {
         try {
             Set<User> recipients = new HashSet<>();

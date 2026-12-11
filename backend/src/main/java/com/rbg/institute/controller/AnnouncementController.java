@@ -94,4 +94,14 @@ public class AnnouncementController {
         AnnouncementDto result = announcementService.deactivateAnnouncement(id, userDetails.getId());
         return ResponseEntity.ok(ApiResponse.success("Announcement deactivated successfully", result));
     }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_SUPER_ADMIN')")
+    public ResponseEntity<ApiResponse<Void>> deleteAnnouncement(
+            @PathVariable Long id,
+            @AuthenticationPrincipal CustomUserDetails userDetails
+    ) {
+        announcementService.deleteAnnouncement(id, userDetails.getId());
+        return ResponseEntity.ok(ApiResponse.success("Announcement deleted successfully", null));
+    }
 }

@@ -23,4 +23,6 @@ public interface AnnouncementService {
     AnnouncementDto publishAnnouncement(Long id, Long userId);
 
     AnnouncementDto deactivateAnnouncement(Long id, Long userId);
+
+    void deleteAnnouncement(Long id, Long userId);
 }

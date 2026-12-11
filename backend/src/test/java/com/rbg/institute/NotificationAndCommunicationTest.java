@@ -305,5 +305,22 @@ public class NotificationAndCommunicationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isForbidden());
+
+        // 6. Non-Super-Admin cannot delete announcement; Super Admin deletes permanently
+        mockMvc.perform(delete("/api/announcements/" + announcementId)
+                        .header("Authorization", "Bearer " + trainerToken))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(delete("/api/announcements/" + announcementId)
+                        .header("Authorization", "Bearer " + viewerToken))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(delete("/api/announcements/" + announcementId)
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/announcements/" + announcementId)
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isNotFound());
     }
 }

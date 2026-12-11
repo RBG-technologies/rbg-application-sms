@@ -22,17 +22,27 @@ import {
   MenuItem,
   CircularProgress,
   Alert,
-  Tooltip
+  Tooltip,
+  Stack,
+  Card,
+  CardContent,
+  Divider
 } from '@mui/material';
 import CampaignIcon from '@mui/icons-material/Campaign';
 import AddIcon from '@mui/icons-material/Add';
 import PublishIcon from '@mui/icons-material/Publish';
 import BlockIcon from '@mui/icons-material/Block';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { announcementApi } from '../../api/announcementApi';
 import { Announcement, AnnouncementTarget, NotificationPriority, CreateAnnouncementRequest } from '../../types/notification';
+import { useAuth } from '../../context/AuthContext';
 
 export const AnnouncementsPage: React.FC = () => {
+  const { hasPermission, hasRole } = useAuth();
+  const canManageAnnouncements = hasRole('SUPER_ADMIN') || hasPermission('ANNOUNCEMENT_CREATE');
+  const isSuperAdmin = hasRole('SUPER_ADMIN');
+
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,12 +50,15 @@ export const AnnouncementsPage: React.FC = () => {
 
   // Modal State
   const [openCreate, setOpenCreate] = useState<boolean>(false);
+  const [deleteTarget, setDeleteTarget] = useState<Announcement | null>(null);
+  const [deleting, setDeleting] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
   const [formData, setFormData] = useState<CreateAnnouncementRequest>({
     title: '',
     message: '',
     priority: 'NORMAL',
     target: 'ALL',
+    targetAudience: 'ALL',
     publishImmediately: true
   });
 
@@ -53,8 +66,13 @@ export const AnnouncementsPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await announcementApi.getAnnouncements(0, 50);
-      setAnnouncements(res.content || []);
+      if (canManageAnnouncements) {
+        const res = await announcementApi.getAnnouncements(0, 50);
+        setAnnouncements(res.content || []);
+      } else {
+        const activeList = await announcementApi.getActiveAnnouncements();
+        setAnnouncements(Array.isArray(activeList) ? activeList : []);
+      }
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to load announcements.');
     } finally {
@@ -64,7 +82,7 @@ export const AnnouncementsPage: React.FC = () => {
 
   useEffect(() => {
     loadAnnouncements();
-  }, []);
+  }, [canManageAnnouncements]);
 
   const handleCreateSubmit = async () => {
     if (!formData.title.trim() || !formData.message.trim()) return;
@@ -109,6 +127,21 @@ export const AnnouncementsPage: React.FC = () => {
     }
   };
 
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await announcementApi.deleteAnnouncement(deleteTarget.id);
+      setSuccessMsg(`Announcement "${deleteTarget.title}" deleted successfully.`);
+      setDeleteTarget(null);
+      loadAnnouncements();
+    } catch (err: any) {
+      setError(err.response?.data?.message || 'Failed to delete announcement.');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   const getStatusChip = (status: string) => {
     switch (status) {
       case 'PUBLISHED':
@@ -131,7 +164,9 @@ export const AnnouncementsPage: React.FC = () => {
             Institute Announcements
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Broadcast official notices, schedule changes, holiday updates, and events to students and staff.
+            {canManageAnnouncements
+              ? 'Broadcast official notices, schedule changes, holiday updates, and events to students and staff.'
+              : 'Official notices, schedule updates, holidays, and important announcements.'}
           </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 1 }}>
@@ -144,15 +179,17 @@ export const AnnouncementsPage: React.FC = () => {
           >
             Refresh
           </Button>
-          <Button
-            id="create-announcement-btn"
-            startIcon={<AddIcon />}
-            variant="contained"
-            onClick={() => setOpenCreate(true)}
-            sx={{ textTransform: 'none', fontWeight: 600 }}
-          >
-            Create Announcement
-          </Button>
+          {canManageAnnouncements && (
+            <Button
+              id="create-announcement-btn"
+              startIcon={<AddIcon />}
+              variant="contained"
+              onClick={() => setOpenCreate(true)}
+              sx={{ textTransform: 'none', fontWeight: 600 }}
+            >
+              Create Announcement
+            </Button>
+          )}
         </Box>
       </Box>
 
@@ -183,8 +220,53 @@ export const AnnouncementsPage: React.FC = () => {
               No Announcements Yet
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Create and publish your first announcement to notify students or staff.
+              {canManageAnnouncements
+                ? 'Create and publish your first announcement to notify students or staff.'
+                : 'No active institute announcements at this time.'}
             </Typography>
+          </Box>
+        ) : !canManageAnnouncements ? (
+          <Box sx={{ p: { xs: 2, sm: 3 } }}>
+            <Stack spacing={2}>
+              {announcements.map((item) => (
+                <Card
+                  key={item.id}
+                  elevation={0}
+                  sx={{
+                    borderRadius: 2.5,
+                    border: '1px solid #e2e8f0',
+                    borderLeft: `4px solid ${
+                      item.priority === 'URGENT' || item.priority === 'HIGH' ? '#dc2626' : '#1e40af'
+                    }`,
+                  }}
+                >
+                  <CardContent sx={{ p: 2.5 }}>
+                    <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={1} mb={1}>
+                      <Typography variant="h6" fontWeight={700} color="#0f172a">
+                        {item.title}
+                      </Typography>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Chip
+                          size="small"
+                          label={item.priority}
+                          color={item.priority === 'HIGH' || item.priority === 'URGENT' ? 'error' : 'default'}
+                          sx={{ fontWeight: 600, fontSize: '0.72rem' }}
+                        />
+                        {item.createdAt && (
+                          <Typography variant="caption" color="text.secondary">
+                            {new Date(item.createdAt).toLocaleDateString()}
+                          </Typography>
+                        )}
+                      </Stack>
+                    </Stack>
+                    <Divider sx={{ my: 1 }} />
+                    <Typography variant="body1" color="#334155" sx={{ whiteSpace: 'pre-line', lineHeight: 1.65 }}>
+                      {item.message}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              ))}
+            </Stack>
           </Box>
         ) : (
           <TableContainer>
@@ -223,7 +305,7 @@ export const AnnouncementsPage: React.FC = () => {
                     <TableCell align="center">
                       <Chip
                         size="small"
-                        label={item.target}
+                        label={item.targetAudience || item.target || 'ALL'}
                         variant="outlined"
                         color="primary"
                         sx={{ fontWeight: 600, fontSize: '0.7rem' }}
@@ -242,14 +324,14 @@ export const AnnouncementsPage: React.FC = () => {
                     </TableCell>
                     <TableCell>
                       <Typography variant="body2" fontWeight={500}>
-                        {item.createdByName || 'Staff'}
+                        {item.createdByUsername || item.createdByName || 'Staff'}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
                         {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : ''}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
-                      <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1 }}>
+                      <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1, flexWrap: 'wrap' }}>
                         {item.status === 'DRAFT' && (
                           <Tooltip title="Publish announcement">
                             <Button
@@ -269,12 +351,26 @@ export const AnnouncementsPage: React.FC = () => {
                             <Button
                               size="small"
                               variant="outlined"
-                              color="error"
+                              color="warning"
                               startIcon={<BlockIcon />}
                               onClick={() => handleDeactivate(item.id)}
                               sx={{ textTransform: 'none', fontSize: '0.75rem' }}
                             >
                               Deactivate
+                            </Button>
+                          </Tooltip>
+                        )}
+                        {isSuperAdmin && (
+                          <Tooltip title="Delete announcement permanently">
+                            <Button
+                              size="small"
+                              variant="outlined"
+                              color="error"
+                              startIcon={<DeleteOutlineIcon />}
+                              onClick={() => setDeleteTarget(item)}
+                              sx={{ textTransform: 'none', fontSize: '0.75rem' }}
+                            >
+                              Delete
                             </Button>
                           </Tooltip>
                         )}
@@ -336,9 +432,12 @@ export const AnnouncementsPage: React.FC = () => {
               <FormControl fullWidth>
                 <InputLabel>Target Audience</InputLabel>
                 <Select
-                  value={formData.target}
+                  value={formData.targetAudience || formData.target || 'ALL'}
                   label="Target Audience"
-                  onChange={(e) => setFormData({ ...formData, target: e.target.value as AnnouncementTarget })}
+                  onChange={(e) => {
+                    const v = e.target.value as AnnouncementTarget;
+                    setFormData({ ...formData, target: v, targetAudience: v });
+                  }}
                 >
                   <MenuItem value="ALL">All Institute</MenuItem>
                   <MenuItem value="COURSE">Specific Course</MenuItem>
@@ -373,6 +472,29 @@ export const AnnouncementsPage: React.FC = () => {
             startIcon={saving ? <CircularProgress size={16} /> : <CampaignIcon />}
           >
             Create Announcement
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Super Admin Delete Announcement Confirmation Dialog */}
+      <Dialog open={Boolean(deleteTarget)} onClose={() => !deleting && setDeleteTarget(null)} maxWidth="xs" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700 }}>Delete Announcement?</DialogTitle>
+        <DialogContent dividers>
+          <Typography variant="body2" color="text.secondary">
+            Are you sure you want to permanently delete <strong>{deleteTarget?.title}</strong>? This action cannot be undone.
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ p: 2 }}>
+          <Button onClick={() => setDeleteTarget(null)} disabled={deleting}>
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            color="error"
+            onClick={handleConfirmDelete}
+            disabled={deleting}
+          >
+            {deleting ? 'Deleting...' : 'Delete Permanently'}
           </Button>
         </DialogActions>
       </Dialog>
