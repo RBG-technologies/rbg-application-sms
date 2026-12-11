@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useLayoutEffect } from 'react';
 import {
   Box,
   TextField,
@@ -31,6 +31,55 @@ export const LoginPage: React.FC = () => {
   const [rememberMe, setRememberMe] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
+
+  const emblemRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLDivElement | null>(null);
+  const subtitleRef = useRef<HTMLDivElement | null>(null);
+  const lineRef = useRef<HTMLDivElement | null>(null);
+
+  useLayoutEffect(() => {
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setIntroReady(true);
+      return;
+    }
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const items = [
+      { el: emblemRef.current, gapBelow: 22 },
+      { el: titleRef.current, gapBelow: 10 },
+      { el: subtitleRef.current, gapBelow: 16 },
+      { el: lineRef.current, gapBelow: 0 },
+    ];
+
+    if (items.every((item) => item.el)) {
+      const rects = items.map((item) => item.el!.getBoundingClientRect());
+      const totalHeight =
+        rects.reduce((sum, r) => sum + r.height, 0) +
+        items.reduce((sum, item) => sum + item.gapBelow, 0);
+      let cursorY = (vh - totalHeight) / 2;
+      const scale = vw < 600 ? 1.04 : 1.14;
+
+      items.forEach((item, idx) => {
+        const rect = rects[idx];
+        const targetCenterY = cursorY + rect.height / 2;
+        const currentCenterX = rect.left + rect.width / 2;
+        const currentCenterY = rect.top + rect.height / 2;
+        const dx = vw / 2 - currentCenterX;
+        const dy = targetCenterY - currentCenterY;
+
+        item.el!.style.setProperty('--intro-dx', `${dx}px`);
+        item.el!.style.setProperty('--intro-dy', `${dy}px`);
+        item.el!.style.setProperty('--intro-scale', `${scale}`);
+
+        cursorY += rect.height + item.gapBelow;
+      });
+    }
+
+    setIntroReady(true);
+  }, []);
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -171,7 +220,7 @@ export const LoginPage: React.FC = () => {
             justifyContent: 'center',
           }}
         >
-          {/* Left Column: Sci-Fi Materializing Logo & RBG Technologies (settles into left column) */}
+          {/* Left Column: Sci-Fi Materializing Logo & RBG Technologies (starts dead-center, settles into left column) */}
           <Box
             sx={{
               display: 'flex',
@@ -179,67 +228,44 @@ export const LoginPage: React.FC = () => {
               alignItems: { xs: 'center', md: 'flex-start' },
               textAlign: { xs: 'center', md: 'left' },
               pl: { md: 2 },
-              animation: {
-                xs: 'scifiBrandSettleMobile 1.85s cubic-bezier(0.22, 1, 0.36, 1) both',
-                md: 'scifiBrandSettleDesktop 1.85s cubic-bezier(0.22, 1, 0.36, 1) both',
-              },
-              '@keyframes scifiBrandSettleDesktop': {
-                '0%': {
-                  opacity: 0,
-                  transform: 'translateX(48%) scale(1.12)',
-                  filter: 'blur(10px) brightness(1.35)',
-                },
-                '24%': {
-                  opacity: 1,
-                  transform: 'translateX(48%) scale(1.12)',
-                  filter: 'blur(0px) brightness(1.12)',
-                },
-                '58%': {
-                  opacity: 1,
-                  transform: 'translateX(48%) scale(1.1)',
-                  filter: 'blur(0px) brightness(1.05)',
-                },
-                '100%': {
-                  opacity: 1,
-                  transform: 'translateX(0) scale(1)',
-                  filter: 'blur(0px) brightness(1)',
-                },
-              },
-              '@keyframes scifiBrandSettleMobile': {
-                '0%': {
-                  opacity: 0,
-                  transform: 'translateY(48px) scale(1.1)',
-                  filter: 'blur(8px) brightness(1.3)',
-                },
-                '25%': {
-                  opacity: 1,
-                  transform: 'translateY(48px) scale(1.08)',
-                  filter: 'blur(0px) brightness(1.1)',
-                },
-                '60%': {
-                  opacity: 1,
-                  transform: 'translateY(36px) scale(1.05)',
-                  filter: 'blur(0px) brightness(1.04)',
-                },
-                '100%': {
-                  opacity: 1,
-                  transform: 'translateY(0) scale(1)',
-                  filter: 'blur(0px) brightness(1)',
-                },
-              },
-              '@media (prefers-reduced-motion: reduce)': {
-                animation: 'none',
-              },
+              opacity: introReady ? 1 : 0,
             }}
           >
             {/* Full-Size Glowing RGB Emblem with Sci-Fi HUD Rings */}
             <Box
+              ref={emblemRef}
               sx={{
                 position: 'relative',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 mb: 2.5,
+                animation: introReady ? 'scifiEmblemCenterSettle 2s cubic-bezier(0.22, 1, 0.36, 1) both' : 'none',
+                '@keyframes scifiEmblemCenterSettle': {
+                  '0%': {
+                    opacity: 0,
+                    transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scale(calc(var(--intro-scale, 1) * 0.68))',
+                    filter: 'blur(10px) brightness(1.35)',
+                  },
+                  '20%': {
+                    opacity: 1,
+                    transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scale(var(--intro-scale, 1))',
+                    filter: 'blur(0px) brightness(1.15)',
+                  },
+                  '58%': {
+                    opacity: 1,
+                    transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scale(var(--intro-scale, 1))',
+                    filter: 'blur(0px) brightness(1.06)',
+                  },
+                  '100%': {
+                    opacity: 1,
+                    transform: 'translate(0px, 0px) scale(1)',
+                    filter: 'blur(0px) brightness(1)',
+                  },
+                },
+                '@media (prefers-reduced-motion: reduce)': {
+                  animation: 'none',
+                },
               }}
             >
               {/* Expanding Sci-Fi Boot Shockwave Ring */}
@@ -352,73 +378,127 @@ export const LoginPage: React.FC = () => {
             </Box>
 
             {/* Sci-Fi Holographic Brand Typography */}
-            <Box>
-              <Typography
-                variant="h2"
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' } }}>
+              <Box
+                ref={titleRef}
                 sx={{
-                  fontWeight: 900,
-                  letterSpacing: -0.5,
-                  fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.2rem' },
-                  lineHeight: 1.1,
-                  color: '#ffffff',
-                  whiteSpace: { sm: 'nowrap' },
-                  animation: 'brandTextLock 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both',
-                  '@keyframes brandTextLock': {
+                  width: 'fit-content',
+                  animation: introReady ? 'scifiTitleCenterSettle 2s cubic-bezier(0.22, 1, 0.36, 1) both' : 'none',
+                  '@keyframes scifiTitleCenterSettle': {
                     '0%': {
                       opacity: 0,
-                      transform: 'translateY(14px) scale(0.95)',
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scale(var(--intro-scale, 1))',
                       filter: 'blur(8px)',
                       textShadow: '0 0 28px rgba(56, 189, 248, 0.95)',
                     },
-                    '65%': {
+                    '10%': {
+                      opacity: 0,
+                      transform: 'translate(var(--intro-dx, 0px), calc(var(--intro-dy, 0px) + 12px)) scale(calc(var(--intro-scale, 1) * 0.96))',
+                      filter: 'blur(8px)',
+                      textShadow: '0 0 28px rgba(56, 189, 248, 0.95)',
+                    },
+                    '30%': {
                       opacity: 1,
-                      transform: 'translateY(0) scale(1)',
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scale(var(--intro-scale, 1))',
                       filter: 'blur(0px)',
                       textShadow: '0 0 18px rgba(56, 189, 248, 0.55)',
                     },
+                    '58%': {
+                      opacity: 1,
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scale(var(--intro-scale, 1))',
+                      filter: 'blur(0px)',
+                      textShadow: '0 0 8px rgba(56, 189, 248, 0.25)',
+                    },
                     '100%': {
                       opacity: 1,
-                      transform: 'translateY(0) scale(1)',
+                      transform: 'translate(0px, 0px) scale(1)',
                       filter: 'blur(0px)',
                       textShadow: '0 0 0 transparent',
                     },
                   },
-                }}
-              >
-                RBG{' '}
-                <Box
-                  component="span"
-                  sx={{
-                    fontWeight: 300,
-                    letterSpacing: { xs: 2, sm: 3 },
-                    color: '#e2e8f0',
-                  }}
-                >
-                  TECHNOLOGIES
-                </Box>
-              </Typography>
-
-              <Typography
-                variant="subtitle1"
-                sx={{
-                  fontWeight: 600,
-                  letterSpacing: { xs: 3, sm: 4 },
-                  color: '#94a3b8',
-                  fontSize: { xs: '0.8rem', sm: '0.95rem' },
-                  mt: 0.75,
-                  textTransform: 'uppercase',
-                  animation: 'subtitleHudReveal 0.65s ease-out 0.45s both',
-                  '@keyframes subtitleHudReveal': {
-                    '0%': { opacity: 0, transform: 'translateY(8px)', textShadow: '0 0 14px rgba(56, 189, 248, 0.8)' },
-                    '100%': { opacity: 1, transform: 'translateY(0)', textShadow: '0 0 0 transparent' },
+                  '@media (prefers-reduced-motion: reduce)': {
+                    animation: 'none',
                   },
                 }}
               >
-                Student Management System
-              </Typography>
+                <Typography
+                  variant="h2"
+                  sx={{
+                    fontWeight: 900,
+                    letterSpacing: -0.5,
+                    fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.2rem' },
+                    lineHeight: 1.1,
+                    color: '#ffffff',
+                    whiteSpace: { sm: 'nowrap' },
+                  }}
+                >
+                  RBG{' '}
+                  <Box
+                    component="span"
+                    sx={{
+                      fontWeight: 300,
+                      letterSpacing: { xs: 2, sm: 3 },
+                      color: '#e2e8f0',
+                    }}
+                  >
+                    TECHNOLOGIES
+                  </Box>
+                </Typography>
+              </Box>
+
+              <Box
+                ref={subtitleRef}
+                sx={{
+                  width: 'fit-content',
+                  animation: introReady ? 'scifiSubCenterSettle 2s cubic-bezier(0.22, 1, 0.36, 1) both' : 'none',
+                  '@keyframes scifiSubCenterSettle': {
+                    '0%': {
+                      opacity: 0,
+                      transform: 'translate(var(--intro-dx, 0px), calc(var(--intro-dy, 0px) + 10px)) scale(var(--intro-scale, 1))',
+                    },
+                    '18%': {
+                      opacity: 0,
+                      transform: 'translate(var(--intro-dx, 0px), calc(var(--intro-dy, 0px) + 10px)) scale(var(--intro-scale, 1))',
+                    },
+                    '36%': {
+                      opacity: 1,
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scale(var(--intro-scale, 1))',
+                      textShadow: '0 0 14px rgba(56, 189, 248, 0.7)',
+                    },
+                    '58%': {
+                      opacity: 1,
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scale(var(--intro-scale, 1))',
+                      textShadow: '0 0 0 transparent',
+                    },
+                    '100%': {
+                      opacity: 1,
+                      transform: 'translate(0px, 0px) scale(1)',
+                      textShadow: '0 0 0 transparent',
+                    },
+                  },
+                  '@media (prefers-reduced-motion: reduce)': {
+                    animation: 'none',
+                  },
+                }}
+              >
+                <Typography
+                  variant="subtitle1"
+                  sx={{
+                    fontWeight: 600,
+                    letterSpacing: { xs: 3, sm: 4 },
+                    color: '#94a3b8',
+                    fontSize: { xs: '0.8rem', sm: '0.95rem' },
+                    mt: 0.75,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Student Management System
+                </Typography>
+              </Box>
 
               {/* Sci-Fi Tri-Color Laser Accent Line */}
               <Box
+                ref={lineRef}
                 sx={{
                   width: { xs: 120, sm: 150 },
                   height: '3px',
@@ -427,11 +507,31 @@ export const LoginPage: React.FC = () => {
                   mx: { xs: 'auto', md: '0' },
                   background: 'linear-gradient(90deg, #ef4444 0%, #3b82f6 50%, #10b981 100%)',
                   boxShadow: '0 0 10px rgba(59, 130, 246, 0.5)',
-                  transformOrigin: { xs: 'center', md: 'left' },
-                  animation: 'laserLineDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both',
-                  '@keyframes laserLineDraw': {
-                    '0%': { opacity: 0, transform: 'scaleX(0)' },
-                    '100%': { opacity: 1, transform: 'scaleX(1)' },
+                  animation: introReady ? 'scifiLineCenterSettle 2s cubic-bezier(0.22, 1, 0.36, 1) both' : 'none',
+                  '@keyframes scifiLineCenterSettle': {
+                    '0%': {
+                      opacity: 0,
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scaleX(0)',
+                    },
+                    '22%': {
+                      opacity: 0,
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scaleX(0)',
+                    },
+                    '40%': {
+                      opacity: 1,
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scaleX(1.1)',
+                    },
+                    '58%': {
+                      opacity: 1,
+                      transform: 'translate(var(--intro-dx, 0px), var(--intro-dy, 0px)) scaleX(1.1)',
+                    },
+                    '100%': {
+                      opacity: 1,
+                      transform: 'translate(0px, 0px) scaleX(1)',
+                    },
+                  },
+                  '@media (prefers-reduced-motion: reduce)': {
+                    animation: 'none',
                   },
                 }}
               />
@@ -444,7 +544,7 @@ export const LoginPage: React.FC = () => {
               display: 'flex',
               justifyContent: { xs: 'center', md: 'flex-end' },
               width: '100%',
-              animation: 'loginCardMaterialize 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both',
+              animation: 'loginCardMaterialize 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both',
               '@keyframes loginCardMaterialize': {
                 '0%': {
                   opacity: 0,
