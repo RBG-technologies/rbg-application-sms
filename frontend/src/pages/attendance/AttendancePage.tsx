@@ -267,9 +267,9 @@ export const AttendancePage: React.FC = () => {
   const attendancePercentage = considered > 0 ? Math.round((presentCount / considered) * 10000) / 100 : 100;
 
   return (
-    <Box sx={{ p: { xs: 2, md: 3 } }}>
+    <Box sx={{ p: { xs: 0, md: 1 } }}>
       {/* Header */}
-      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems="center" mb={3} spacing={2}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} mb={3} spacing={2}>
         <Box>
           <Typography variant="h4" fontWeight={800} color="#0f172a" gutterBottom>
             Attendance Management
@@ -280,7 +280,7 @@ export const AttendancePage: React.FC = () => {
         </Box>
 
         {/* View and Calendar Action */}
-        <Stack direction="row" spacing={1.5}>
+        <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
           <ToggleButtonGroup
             value={activeTab}
             exclusive
@@ -288,10 +288,10 @@ export const AttendancePage: React.FC = () => {
             size="small"
             sx={{ bgcolor: '#fff' }}
           >
-            <ToggleButton value="DAILY" sx={{ textTransform: 'none', fontWeight: 600, px: 2 }}>
+            <ToggleButton value="DAILY" sx={{ textTransform: 'none', fontWeight: 600, px: 2, whiteSpace: 'nowrap' }}>
               Daily Attendance
             </ToggleButton>
-            <ToggleButton value="MONTHLY" sx={{ textTransform: 'none', fontWeight: 600, px: 2 }}>
+            <ToggleButton value="MONTHLY" sx={{ textTransform: 'none', fontWeight: 600, px: 2, whiteSpace: 'nowrap' }}>
               Monthly Matrix
             </ToggleButton>
           </ToggleButtonGroup>
@@ -301,7 +301,7 @@ export const AttendancePage: React.FC = () => {
             size="small"
             startIcon={<EventBusyIcon />}
             onClick={() => setHolidayModalOpen(true)}
-            sx={{ textTransform: 'none', bgcolor: '#fff' }}
+            sx={{ textTransform: 'none', bgcolor: '#fff', whiteSpace: 'nowrap' }}
           >
             Holidays & Overrides
           </Button>
@@ -311,7 +311,7 @@ export const AttendancePage: React.FC = () => {
       {/* Program Selector */}
       <Card sx={{ mb: 3, borderRadius: 3, border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
         <CardContent sx={{ p: 2 }}>
-          <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={2}>
+          <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', md: 'center' }} spacing={2}>
             {/* Program Type Tabs */}
             <ToggleButtonGroup
               value={programType}
@@ -323,16 +323,18 @@ export const AttendancePage: React.FC = () => {
                 }
               }}
               color="primary"
-              sx={{ bgcolor: '#f8fafc' }}
+              sx={{ bgcolor: '#f8fafc', width: { xs: '100%', sm: 'auto' }, flexWrap: { xs: 'wrap', sm: 'nowrap' } }}
             >
               <ToggleButton
                 value="MAIN_COURSE"
                 sx={{
                   textTransform: 'none',
                   fontWeight: 700,
-                  px: 3,
+                  px: { xs: 1.5, sm: 3 },
                   py: 1,
-                  fontSize: '0.95rem'
+                  fontSize: { xs: '0.82rem', sm: '0.95rem' },
+                  whiteSpace: 'nowrap',
+                  flex: { xs: 1, sm: 'initial' },
                 }}
               >
                 Main Course Attendance
@@ -342,9 +344,11 @@ export const AttendancePage: React.FC = () => {
                 sx={{
                   textTransform: 'none',
                   fontWeight: 700,
-                  px: 3,
+                  px: { xs: 1.5, sm: 3 },
                   py: 1,
-                  fontSize: '0.95rem'
+                  fontSize: { xs: '0.82rem', sm: '0.95rem' },
+                  whiteSpace: 'nowrap',
+                  flex: { xs: 1, sm: 'initial' },
                 }}
               >
                 Job Guarantee Attendance
@@ -449,13 +453,22 @@ export const AttendancePage: React.FC = () => {
         <Alert
           severity={dayStatus.isSunday ? 'warning' : 'info'}
           icon={<WarningAmberIcon />}
-          sx={{ mb: 3, borderRadius: 2 }}
+          sx={{
+            mb: 3,
+            borderRadius: 2,
+            flexWrap: { xs: 'wrap', sm: 'nowrap' },
+            '& .MuiAlert-action': {
+              pl: { xs: 0, sm: 2 },
+              pt: { xs: 1, sm: 0 },
+              alignItems: 'center',
+            },
+          }}
           action={
             <Button
               color="inherit"
               size="small"
               onClick={() => setHolidayModalOpen(true)}
-              sx={{ textTransform: 'none', fontWeight: 600 }}
+              sx={{ textTransform: 'none', fontWeight: 600, whiteSpace: 'nowrap' }}
             >
               Add Class Override
             </Button>

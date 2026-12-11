@@ -229,7 +229,7 @@ export const EligibilityFilterBar: React.FC<EligibilityFilterBarProps> = ({
         </Grid>
 
         {/* Search Input */}
-        <Grid item xs={12} sm={12} md={4.5}>
+        <Grid item xs={12} sm={12} md={5}>
           <TextField
             fullWidth
             size="small"
@@ -256,8 +256,8 @@ export const EligibilityFilterBar: React.FC<EligibilityFilterBarProps> = ({
         </Grid>
 
         {/* Action Buttons */}
-        <Grid item xs={12} sm={12} md={5}>
-          <Stack direction="row" spacing={1.5} justifyContent={{ xs: 'flex-start', md: 'flex-end' }}>
+        <Grid item xs={12} sm={12} md={7}>
+          <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap justifyContent={{ xs: 'flex-start', md: 'flex-end' }}>
             <Button
               variant="contained"
               color="primary"
@@ -265,7 +265,7 @@ export const EligibilityFilterBar: React.FC<EligibilityFilterBarProps> = ({
               startIcon={<FilterListIcon />}
               onClick={handleApply}
               disabled={isLoading}
-              sx={{ minWidth: 120, fontWeight: 600 }}
+              sx={{ fontWeight: 600, whiteSpace: 'nowrap', flex: { xs: '1 1 auto', sm: 'initial' } }}
             >
               {isLoading ? 'Evaluating...' : 'Apply Filters'}
             </Button>
@@ -277,7 +277,7 @@ export const EligibilityFilterBar: React.FC<EligibilityFilterBarProps> = ({
               startIcon={<ClearIcon />}
               onClick={handleReset}
               disabled={isLoading}
-              sx={{ fontWeight: 600 }}
+              sx={{ fontWeight: 600, whiteSpace: 'nowrap', flex: { xs: '1 1 auto', sm: 'initial' } }}
             >
               Reset
             </Button>
@@ -289,7 +289,7 @@ export const EligibilityFilterBar: React.FC<EligibilityFilterBarProps> = ({
               startIcon={<FileDownloadIcon />}
               onClick={onExportExcel}
               disabled={isLoading || isExporting}
-              sx={{ fontWeight: 600 }}
+              sx={{ fontWeight: 600, whiteSpace: 'nowrap', flex: { xs: '1 1 auto', sm: 'initial' } }}
             >
               {isExporting ? 'Exporting...' : 'Export Excel'}
             </Button>

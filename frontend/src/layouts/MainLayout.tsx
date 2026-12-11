@@ -229,10 +229,34 @@ export const MainLayout: React.FC = () => {
             <MenuIcon />
           </IconButton>
 
-          <Typography variant="h6" noWrap component="div" fontWeight={600} sx={{ display: { xs: 'none', sm: 'block' }, minWidth: 0 }}>
+          <Typography
+            variant="h6"
+            noWrap
+            component="div"
+            fontWeight={600}
+            sx={{
+              fontSize: { xs: '1.05rem', sm: '1.25rem' },
+              flexGrow: { xs: 1, sm: 0 },
+              minWidth: 0,
+              mr: 1,
+            }}
+          >
             {location.pathname === '/profile'
               ? 'My Profile'
-              : navItems.find((n) => n.path === location.pathname)?.text || 'RBG Technologies'}
+              : navItems.find((n) => n.path === location.pathname)?.text ||
+                (location.pathname.startsWith('/students/new')
+                  ? 'Add Student'
+                  : location.pathname.startsWith('/students/')
+                  ? 'Student Profile'
+                  : location.pathname.startsWith('/exams/')
+                  ? 'Exams'
+                  : location.pathname.startsWith('/fees/')
+                  ? 'Fees & Payments'
+                  : location.pathname.startsWith('/payments/')
+                  ? 'Payment Receipt'
+                  : location.pathname.startsWith('/question-bank/')
+                  ? 'Question Bank'
+                  : 'RBG Technologies')}
           </Typography>
 
           {/* Quick Global Student Search */}
@@ -242,13 +266,19 @@ export const MainLayout: React.FC = () => {
             </Box>
           )}
 
-          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ flexShrink: 0, ml: 'auto' }}>
+          <Stack direction="row" spacing={{ xs: 1, sm: 1.5 }} alignItems="center" sx={{ flexShrink: 0, ml: 'auto' }}>
             <NotificationBell />
             {user?.roles?.[0] && (
               <Chip
                 label={user.roles[0]}
                 size="small"
-                sx={{ bgcolor: '#eff6ff', color: '#1d4ed8', fontWeight: 600 }}
+                sx={{
+                  bgcolor: '#eff6ff',
+                  color: '#1d4ed8',
+                  fontWeight: 600,
+                  fontSize: { xs: '0.68rem', sm: '0.75rem' },
+                  maxWidth: { xs: 112, sm: 'none' },
+                }}
               />
             )}
             <IconButton

@@ -264,14 +264,14 @@ export const StudentListPage: React.FC = () => {
             }}
           />
 
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems="center" flexWrap="wrap">
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} alignItems={{ xs: 'stretch', md: 'center' }} flexWrap="wrap" useFlexGap>
             <TextField
               select
               label="Course Filter"
               size="small"
               value={selectedCourse}
               onChange={(e) => setSelectedCourse(e.target.value)}
-              sx={{ minWidth: 180, flexGrow: 1 }}
+              sx={{ minWidth: { md: 180 }, width: { xs: '100%', md: 'auto' }, flexGrow: 1 }}
             >
               <MenuItem value="ALL">All Courses</MenuItem>
               {courses.map((c) => (
@@ -290,7 +290,7 @@ export const StudentListPage: React.FC = () => {
                 setSelectedBatch(e.target.value);
                 setPage(0);
               }}
-              sx={{ minWidth: 180, flexGrow: 1 }}
+              sx={{ minWidth: { md: 180 }, width: { xs: '100%', md: 'auto' }, flexGrow: 1 }}
             >
               <MenuItem value="ALL">All Batches</MenuItem>
               {filteredBatches.map((b) => (
@@ -309,7 +309,7 @@ export const StudentListPage: React.FC = () => {
                 setSelectedStatus(e.target.value);
                 setPage(0);
               }}
-              sx={{ minWidth: 140 }}
+              sx={{ minWidth: { md: 140 }, width: { xs: '100%', md: 'auto' } }}
             >
               <MenuItem value="ALL">All Statuses</MenuItem>
               <MenuItem value="ACTIVE">ACTIVE</MenuItem>
@@ -328,7 +328,7 @@ export const StudentListPage: React.FC = () => {
                 setSelectedJobGuarantee(e.target.value);
                 setPage(0);
               }}
-              sx={{ minWidth: 140 }}
+              sx={{ minWidth: { md: 140 }, width: { xs: '100%', md: 'auto' } }}
             >
               <MenuItem value="ALL">All</MenuItem>
               <MenuItem value="YES">Yes</MenuItem>
@@ -340,7 +340,7 @@ export const StudentListPage: React.FC = () => {
               color="inherit"
               startIcon={<FilterAltOffIcon />}
               onClick={handleClearFilters}
-              sx={{ textTransform: 'none', height: 40 }}
+              sx={{ textTransform: 'none', height: 40, whiteSpace: 'nowrap', width: { xs: '100%', md: 'auto' } }}
             >
               Clear
             </Button>

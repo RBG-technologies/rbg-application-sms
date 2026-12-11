@@ -405,14 +405,14 @@ export const ReportFilterBar: React.FC<ReportFilterBarProps> = ({
               </Stack>
             )}
 
-            <Box sx={{ ml: 'auto', display: 'flex', gap: 1.5, width: { xs: '100%', sm: 'auto' } }}>
+            <Box sx={{ ml: 'auto', display: 'flex', flexWrap: 'wrap', gap: 1.5, width: { xs: '100%', sm: 'auto' } }}>
               <Button
                 variant="outlined"
                 color="secondary"
                 size="medium"
                 startIcon={<ClearIcon />}
                 onClick={handleClear}
-                sx={{ flexGrow: { xs: 1, sm: 0 } }}
+                sx={{ flexGrow: { xs: 1, sm: 0 }, whiteSpace: 'nowrap' }}
               >
                 Clear Filters
               </Button>
@@ -423,7 +423,7 @@ export const ReportFilterBar: React.FC<ReportFilterBarProps> = ({
                 startIcon={<FilterListIcon />}
                 onClick={handleApply}
                 disabled={isLoading}
-                sx={{ flexGrow: { xs: 1, sm: 0 }, px: 3, fontWeight: 600 }}
+                sx={{ flexGrow: { xs: 1, sm: 0 }, px: 3, fontWeight: 600, whiteSpace: 'nowrap' }}
               >
                 Apply Filters
               </Button>

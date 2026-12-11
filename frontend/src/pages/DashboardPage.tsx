@@ -184,7 +184,7 @@ export const DashboardPage: React.FC = () => {
       <Paper
         elevation={0}
         sx={{
-          p: 3.5,
+          p: { xs: 2.5, sm: 3.5 },
           borderRadius: 3,
           background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #0369a1 100%)',
           color: '#ffffff',
@@ -194,11 +194,16 @@ export const DashboardPage: React.FC = () => {
         <Stack
           direction={{ xs: 'column', md: 'row' }}
           justifyContent="space-between"
-          alignItems={{ xs: 'flex-start', md: 'center' }}
+          alignItems={{ xs: 'center', md: 'center' }}
           spacing={2.5}
           useFlexGap
         >
-          <Stack direction="row" spacing={2.5} alignItems="center" sx={{ minWidth: 0, flex: 1 }}>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={2.5}
+            alignItems="center"
+            sx={{ minWidth: 0, flex: 1, textAlign: { xs: 'center', sm: 'left' } }}
+          >
             <Box
               component="img"
               src="/rbg-emblem.png"
@@ -214,7 +219,7 @@ export const DashboardPage: React.FC = () => {
               }}
             />
             <Box sx={{ minWidth: 0 }}>
-              <Typography variant="h4" fontWeight={800} gutterBottom sx={{ letterSpacing: -0.5, lineHeight: 1.2 }}>
+              <Typography variant="h4" fontWeight={800} gutterBottom sx={{ fontSize: { xs: '1.5rem', sm: '2rem', md: '2.125rem' }, letterSpacing: -0.5, lineHeight: 1.2 }}>
                 RBG Technologies Dashboard
               </Typography>
               <Typography variant="body1" sx={{ color: '#e0f2fe', fontWeight: 500 }}>

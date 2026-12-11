@@ -121,17 +121,19 @@ export const LoginPage: React.FC = () => {
   return (
     <Box
       sx={{
-        height: '100vh',
-        maxHeight: '100vh',
-        width: '100vw',
-        overflow: 'hidden',
+        minHeight: '100dvh',
+        height: { md: '100vh' },
+        maxHeight: { md: '100vh' },
+        width: '100%',
+        overflowX: 'hidden',
+        overflowY: { xs: 'auto', md: 'hidden' },
         position: 'relative',
         bgcolor: '#060913',
         color: '#ffffff',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        p: { xs: 2, md: 4 },
+        p: { xs: 2, sm: 3, md: 4 },
         boxSizing: 'border-box',
         backgroundImage: `
           radial-gradient(circle at 20% 35%, rgba(0, 240, 255, 0.08) 0%, transparent 45%),

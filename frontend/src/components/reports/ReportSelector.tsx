@@ -51,6 +51,25 @@ export const ReportSelector: React.FC<ReportSelectorProps> = ({
           value={selectedReport}
           label="Select Report"
           onChange={(e) => onSelectReport(e.target.value as ReportType)}
+          renderValue={(value) => {
+            const selected = REPORT_REGISTRY.find((r) => r.type === value);
+            if (!selected) return value;
+            return (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0, overflow: 'hidden', width: '100%' }}>
+                <Typography variant="body2" fontWeight={700} noWrap>
+                  {selected.displayName}
+                </Typography>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  noWrap
+                  sx={{ display: { xs: 'none', sm: 'block' }, flexShrink: 1, minWidth: 0 }}
+                >
+                  — {selected.description}
+                </Typography>
+              </Box>
+            );
+          }}
           sx={{
             borderRadius: 2,
             bgcolor: 'background.paper',
@@ -60,6 +79,7 @@ export const ReportSelector: React.FC<ReportSelectorProps> = ({
               alignItems: 'center',
               gap: 1.5,
               py: 1.5,
+              minWidth: 0,
             },
           }}
         >
