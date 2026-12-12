@@ -122,7 +122,7 @@ export const FeeSection: React.FC<FeeSectionProps> = ({
               <Stack direction="row" justifyContent="space-around" sx={{ mt: 1, pt: 1.5, borderTop: '1px solid var(--rbg-border)' }}>
                 <Box sx={{ textAlign: 'center' }}>
                   <Typography variant="caption" color="text.secondary">Total</Typography>
-                  <Typography variant="subtitle2" fontWeight={700} color="#1e40af">
+                  <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-accent)">
                     {formatCurrency(summary?.totalFees)}
                   </Typography>
                 </Box>
@@ -242,7 +242,7 @@ export const FeeSection: React.FC<FeeSectionProps> = ({
                           sx={{ cursor: 'pointer' }}
                           onClick={() => navigate(`/students/${f.studentId}`)}
                         >
-                          <TableCell sx={{ fontWeight: 700, color: '#1e40af' }}>{f.studentCode}</TableCell>
+                          <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-accent)' }}>{f.studentCode}</TableCell>
                           <TableCell sx={{ fontWeight: 600 }}>{f.studentName}</TableCell>
                           <TableCell>{f.courseName || '-'}</TableCell>
                           <TableCell>{f.batchNumber ? `Batch #${f.batchNumber}` : '-'}</TableCell>

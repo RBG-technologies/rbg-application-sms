@@ -448,7 +448,7 @@ export const FeeListPage: React.FC = () => {
                 fees.map((fee) => (
                   <TableRow key={fee.id} hover>
                     <TableCell>
-                      <Typography variant="body2" fontWeight={700} color="#1e40af">
+                      <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                         {fee.studentRbgId}
                       </Typography>
                     </TableCell>

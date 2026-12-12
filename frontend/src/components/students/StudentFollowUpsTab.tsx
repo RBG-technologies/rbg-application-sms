@@ -254,7 +254,7 @@ export const StudentFollowUpsTab: React.FC<Props> = ({ studentId }) => {
           <CardContent sx={{ p: 3 }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <EventNoteIcon sx={{ color: '#0284c7' }} />
+                <EventNoteIcon sx={{ color: 'var(--rbg-text-accent)' }} />
                 <Typography variant="h6" fontWeight={700} color="var(--rbg-text-primary)">
                   Follow-up Tracker
                 </Typography>

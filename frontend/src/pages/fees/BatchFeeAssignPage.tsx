@@ -323,7 +323,7 @@ export const BatchFeeAssignPage: React.FC = () => {
                     {batchStudents.map((s) => (
                       <TableRow key={s.id} hover>
                         <TableCell>
-                          <Typography variant="body2" fontWeight={700} color="#1e40af">
+                          <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                             {s.studentCode}
                           </Typography>
                         </TableCell>

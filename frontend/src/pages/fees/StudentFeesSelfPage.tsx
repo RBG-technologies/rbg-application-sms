@@ -250,7 +250,7 @@ export const StudentFeesSelfPage: React.FC = () => {
                   {payments.map((p) => (
                     <TableRow key={p.id} hover>
                       <TableCell>
-                        <Typography variant="body2" fontWeight={700} color="#1e40af">
+                        <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                           {p.receiptNumber}
                         </Typography>
                       </TableCell>

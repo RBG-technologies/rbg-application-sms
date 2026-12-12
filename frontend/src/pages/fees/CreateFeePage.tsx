@@ -408,7 +408,7 @@ export const CreateFeePage: React.FC = () => {
                     <Typography variant="caption" color="text.secondary" fontWeight={700}>
                       FINAL PAYABLE AMOUNT
                     </Typography>
-                    <Typography variant="h5" fontWeight={800} color="#1e40af">
+                    <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)">
                       ₹{finalAmount.toLocaleString('en-IN')}
                     </Typography>
                   </CardContent>

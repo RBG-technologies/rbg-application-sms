@@ -295,7 +295,7 @@ export const FeeDetailsPage: React.FC = () => {
               <Typography variant="caption" color="text.secondary" fontWeight={700}>
                 FINAL PAYABLE
               </Typography>
-              <Typography variant="h6" fontWeight={800} color="#1e40af">
+              <Typography variant="h6" fontWeight={800} color="var(--rbg-text-accent)">
                 {formatCurrency(fee.finalAmount)}
               </Typography>
             </Paper>
@@ -481,7 +481,7 @@ export const FeeDetailsPage: React.FC = () => {
                   {payments.map((p) => (
                     <TableRow key={p.id} hover sx={{ opacity: p.status === 'VOIDED' ? 0.6 : 1 }}>
                       <TableCell>
-                        <Typography variant="body2" fontWeight={700} color="#1e40af">
+                        <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                           {p.receiptNumber}
                         </Typography>
                       </TableCell>
@@ -582,7 +582,7 @@ export const FeeDetailsPage: React.FC = () => {
                     <Typography variant="caption" color="text.secondary" fontWeight={600}>
                       Outstanding Before
                     </Typography>
-                    <Typography variant="body1" fontWeight={700} color="#1e40af">
+                    <Typography variant="body1" fontWeight={700} color="var(--rbg-text-accent)">
                       {formatCurrency(fee.balanceAmount)}
                     </Typography>
                   </Grid>

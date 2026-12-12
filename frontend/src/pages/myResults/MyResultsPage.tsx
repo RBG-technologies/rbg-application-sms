@@ -136,7 +136,7 @@ export const MyResultsPage: React.FC = () => {
                           <Typography variant="caption" color="text.secondary" display="block">
                             SCORE
                           </Typography>
-                          <Typography variant="h6" fontWeight={800} color="#1e40af">
+                          <Typography variant="h6" fontWeight={800} color="var(--rbg-text-accent)">
                             {exam.score} / {exam.maxMarks}
                           </Typography>
                         </Grid>
@@ -283,10 +283,10 @@ export const MyResultsPage: React.FC = () => {
                     {/* Explanation */}
                     {q.explanation && (
                       <Box sx={{ p: 1.5, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 1.5, borderLeft: '3px solid #3b82f6' }}>
-                        <Typography variant="caption" fontWeight={700} color="#1d4ed8" display="block">
+                        <Typography variant="caption" fontWeight={700} color="var(--rbg-text-accent)" display="block">
                           EXPLANATION:
                         </Typography>
-                        <Typography variant="body2" color="#1e40af">
+                        <Typography variant="body2" color="var(--rbg-text-accent)">
                           {q.explanation}
                         </Typography>
                       </Box>

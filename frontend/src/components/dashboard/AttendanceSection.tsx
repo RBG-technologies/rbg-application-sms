@@ -251,7 +251,7 @@ export const AttendanceSection: React.FC<AttendanceSectionProps> = ({
                           sx={{ cursor: 'pointer' }}
                           onClick={() => navigate(`/students/${s.studentId}`)}
                         >
-                          <TableCell sx={{ fontWeight: 700, color: '#1e40af' }}>
+                          <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-accent)' }}>
                             {s.studentCode}
                           </TableCell>
                           <TableCell sx={{ fontWeight: 600 }}>{s.studentName}</TableCell>

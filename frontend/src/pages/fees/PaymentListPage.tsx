@@ -216,7 +216,7 @@ export const PaymentListPage: React.FC = () => {
                 payments.map((p) => (
                   <TableRow key={p.id} hover sx={{ opacity: p.status === 'VOIDED' ? 0.6 : 1 }}>
                     <TableCell>
-                      <Typography variant="body2" fontWeight={700} color="#1e40af">
+                      <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                         {p.receiptNumber}
                       </Typography>
                     </TableCell>

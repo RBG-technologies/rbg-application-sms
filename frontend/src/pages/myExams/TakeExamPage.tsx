@@ -266,7 +266,7 @@ export const TakeExamPage: React.FC = () => {
                 <Typography variant="caption" color="text.secondary" display="block">
                   PRELIMINARY SCORE (MCQ / OBJECTIVE)
                 </Typography>
-                <Typography variant="h5" fontWeight={800} color="#1e40af">
+                <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)">
                   {submissionResult.score} ({submissionResult.percentage}%)
                 </Typography>
                 {submissionResult.result && (
@@ -423,7 +423,7 @@ export const TakeExamPage: React.FC = () => {
                         />
                       )}
                     </Stack>
-                    <Typography variant="subtitle2" fontWeight={700} color="#1e40af">
+                    <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-accent)">
                       {currentQ.marks} {currentQ.marks === 1 ? 'Mark' : 'Marks'}
                     </Typography>
                   </Stack>

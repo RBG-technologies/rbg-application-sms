@@ -119,7 +119,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
                   <Typography variant="caption" color="text.secondary" fontWeight={700}>
                     BATCH IDENTIFIER
                   </Typography>
-                  <Typography variant="h5" fontWeight={800} color="#1e40af">
+                  <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)">
                     Batch #{data.batchNumber}
                   </Typography>
                   <Typography variant="body2" fontWeight={600} color="var(--rbg-text-secondary)">
@@ -175,7 +175,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
                   <TrendingUpIcon color="primary" fontSize="small" />
                   Batch Capacity & Seat Occupancy
                 </Typography>
-                <Typography variant="body2" fontWeight={700} color="#1e40af">
+                <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                   {data.enrolledStudents} / {data.maxCapacity} Enrolled ({data.occupancyPercentage.toFixed(1)}%)
                 </Typography>
               </Stack>
@@ -303,7 +303,7 @@ export const Batch360Dialog: React.FC<Batch360DialogProps> = ({ open, batchId, o
                     <TableBody>
                       {data.students.map((st: Batch360Student) => (
                         <TableRow key={st.id} hover>
-                          <TableCell sx={{ fontWeight: 700, color: '#1e40af' }}>
+                          <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-accent)' }}>
                             {st.studentCode}
                           </TableCell>
                           <TableCell sx={{ fontWeight: 600 }}>

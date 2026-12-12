@@ -274,7 +274,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
                 This is proudly presented to
               </Typography>
 
-              <Typography variant="h3" fontWeight={800} color="#1e40af" mb={1} fontFamily="serif">
+              <Typography variant="h3" fontWeight={800} color="var(--rbg-text-accent)" mb={1} fontFamily="serif">
                 {certificate.studentName}
               </Typography>
 
@@ -298,7 +298,7 @@ export const StudentCertificateTab: React.FC<Props> = ({ studentId }) => {
                   mb: 4,
                 }}
               >
-                <Typography variant="h6" fontWeight={800} color="#1e3a8a">
+                <Typography variant="h6" fontWeight={800} color="var(--rbg-text-accent)">
                   {certificate.courseName}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">

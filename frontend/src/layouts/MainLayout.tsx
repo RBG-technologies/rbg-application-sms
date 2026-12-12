@@ -359,8 +359,9 @@ export const MainLayout: React.FC = () => {
                 label={user.roles[0]}
                 size="small"
                 sx={{
-                  bgcolor: 'var(--rbg-bg-soft-blue)',
-                  color: 'var(--rbg-text-accent)',
+                  bgcolor: 'var(--rbg-bg-subtle)',
+                  color: 'var(--rbg-text-primary)',
+                  border: '1px solid var(--rbg-border-strong)',
                   fontWeight: 600,
                   fontSize: { xs: '0.68rem', sm: '0.75rem' },
                   maxWidth: { xs: 112, sm: 'none' },
@@ -475,7 +476,7 @@ export const MainLayout: React.FC = () => {
         <React.Suspense
           fallback={
             <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '50vh' }}>
-              <CircularProgress size={36} sx={{ color: '#1e40af' }} />
+              <CircularProgress size={36} sx={{ color: 'var(--rbg-text-accent)' }} />
             </Box>
           }
         >

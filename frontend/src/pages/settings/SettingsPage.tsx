@@ -420,12 +420,12 @@ export const SettingsPage: React.FC = () => {
                 <Card variant="outlined" sx={{ mb: 3, bgcolor: 'var(--rbg-bg-soft-blue)', borderColor: '#bfdbfe' }}>
                   <CardContent>
                     <Stack direction="row" spacing={1.5} alignItems="flex-start">
-                      <InfoOutlinedIcon sx={{ color: '#2563eb', mt: 0.2 }} />
+                      <InfoOutlinedIcon sx={{ color: 'var(--rbg-text-accent)', mt: 0.2 }} />
                       <Box>
-                        <Typography variant="subtitle2" fontWeight={600} color="#1e40af">
+                        <Typography variant="subtitle2" fontWeight={600} color="var(--rbg-text-accent)">
                           Eligibility Evaluation Standard
                         </Typography>
-                        <Typography variant="body2" color="#1d4ed8">
+                        <Typography variant="body2" color="var(--rbg-text-accent)">
                           The Eligibility Engine uses this percentage to calculate overall student readiness. Default: <strong>70%</strong>.
                         </Typography>
                       </Box>

@@ -64,7 +64,7 @@ const PageFallbackLoader: React.FC = () => (
       gap: 2,
     }}
   >
-    <CircularProgress size={40} sx={{ color: '#1e40af' }} />
+    <CircularProgress size={40} sx={{ color: 'var(--rbg-text-accent)' }} />
     <Typography variant="body2" color="text.secondary">
       Loading...
     </Typography>

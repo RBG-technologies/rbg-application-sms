@@ -411,7 +411,7 @@ export const BatchListPage: React.FC = () => {
             ) : (
               batches.map((batch) => (
                 <TableRow key={batch.id} hover>
-                  <TableCell sx={{ fontWeight: 700, color: '#1e40af' }}>
+                  <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-accent)' }}>
                     #{batch.batchNumber}
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600, color: 'var(--rbg-text-heading)' }}>
@@ -682,7 +682,7 @@ export const BatchListPage: React.FC = () => {
               <Typography variant="caption" color="text.secondary">
                 BATCH IDENTIFIER
               </Typography>
-              <Typography variant="h5" fontWeight={700} color="#1e40af">
+              <Typography variant="h5" fontWeight={700} color="var(--rbg-text-accent)">
                 Batch #{detailBatch.batchNumber}
               </Typography>
               <Typography variant="subtitle1" fontWeight={600} color="var(--rbg-text-primary)">
@@ -756,10 +756,10 @@ export const BatchListPage: React.FC = () => {
             <Divider />
 
             <Box sx={{ p: 2, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2, border: '1px solid #bfdbfe' }}>
-              <Typography variant="subtitle2" fontWeight={700} color="#1e40af" gutterBottom>
+              <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-accent)" gutterBottom>
                 PHASE 5 READINESS
               </Typography>
-              <Typography variant="caption" color="#1e3a8a">
+              <Typography variant="caption" color="var(--rbg-text-accent)">
                 Student IDs for this batch will follow pattern: <strong>RBG{detailBatch.batchNumber}0001</strong>, <strong>RBG{detailBatch.batchNumber}0002</strong>, etc.
               </Typography>
             </Box>

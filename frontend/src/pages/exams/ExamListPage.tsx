@@ -368,7 +368,7 @@ export const ExamListPage: React.FC = () => {
                     <Chip label={exam.totalQuestions} size="small" variant="outlined" sx={{ fontWeight: 700 }} />
                   </TableCell>
                   <TableCell align="center">
-                    <Typography variant="body2" fontWeight={700} color="#1e40af">
+                    <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                       {exam.maxMarks}
                     </Typography>
                     <Typography variant="caption" color="text.secondary" display="block">

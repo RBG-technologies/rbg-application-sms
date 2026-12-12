@@ -48,7 +48,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
   return (
     <Box sx={{ mt: 4 }}>
       <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2.5 }}>
-        <TrendingUpIcon sx={{ color: '#1e40af', fontSize: 28 }} />
+        <TrendingUpIcon sx={{ color: 'var(--rbg-text-accent)', fontSize: 28 }} />
         <Box>
           <Typography variant="h5" fontWeight={700} color="var(--rbg-text-primary)">
             Management & Operations Analytics
@@ -68,11 +68,11 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Box>
                   <Tooltip title="Calculation: Completed Students / (Completed + Dropped + Placed + Active) * 100">
-                    <Typography variant="caption" fontWeight={700} color="#1e40af" sx={{ cursor: 'help' }}>
+                    <Typography variant="caption" fontWeight={700} color="var(--rbg-text-accent)" sx={{ cursor: 'help' }}>
                       COMPLETION RATE ⓘ
                     </Typography>
                   </Tooltip>
-                  <Typography variant="h4" fontWeight={800} color="#1e3a8a" sx={{ mt: 0.5 }}>
+                  <Typography variant="h4" fontWeight={800} color="var(--rbg-text-accent)" sx={{ mt: 0.5 }}>
                     {formatPercentage(data.completionRate)}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -184,7 +184,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
                   <TableBody>
                     {data.courseSummaries.map((c) => (
                       <TableRow key={c.courseId} hover>
-                        <TableCell sx={{ fontWeight: 600, color: '#1e40af' }}>
+                        <TableCell sx={{ fontWeight: 600, color: 'var(--rbg-text-accent)' }}>
                           {c.courseName}
                         </TableCell>
                         <TableCell align="center">
@@ -235,7 +235,7 @@ export const ManagementAnalyticsSection: React.FC<ManagementAnalyticsSectionProp
                     {data.batchOccupancies.map((b) => (
                       <TableRow key={b.batchId} hover>
                         <TableCell>
-                          <Typography variant="body2" fontWeight={700} color="#1e40af">
+                          <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                             #{b.batchNumber} {b.batchName}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">

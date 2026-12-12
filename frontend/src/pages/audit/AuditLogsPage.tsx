@@ -431,7 +431,7 @@ export const AuditLogsPage: React.FC = () => {
                         <IconButton
                           size="small"
                           onClick={() => openDetails(row)}
-                          sx={{ color: '#1e40af', '&:hover': { bgcolor: 'var(--rbg-bg-soft-blue)' } }}
+                          sx={{ color: 'var(--rbg-text-accent)', '&:hover': { bgcolor: 'var(--rbg-bg-soft-blue)' } }}
                         >
                           <VisibilityIcon fontSize="small" />
                         </IconButton>

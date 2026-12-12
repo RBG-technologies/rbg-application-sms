@@ -139,7 +139,7 @@ export const ExamPreviewPage: React.FC = () => {
                 <Typography variant="caption" color="text.secondary" display="block">
                   DURATION
                 </Typography>
-                <Typography variant="h6" fontWeight={700} color="#1e40af">
+                <Typography variant="h6" fontWeight={700} color="var(--rbg-text-accent)">
                   {exam.durationMinutes}m
                 </Typography>
               </Paper>
@@ -186,7 +186,7 @@ export const ExamPreviewPage: React.FC = () => {
                     <Chip label={q.questionType.replace(/_/g, ' ')} size="small" variant="outlined" />
                     <Chip label={q.difficulty} size="small" variant="outlined" />
                   </Stack>
-                  <Typography variant="subtitle2" fontWeight={700} color="#1e40af">
+                  <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-accent)">
                     {q.marks} {q.marks === 1 ? 'Mark' : 'Marks'}
                   </Typography>
                 </Stack>
@@ -233,7 +233,7 @@ export const ExamPreviewPage: React.FC = () => {
                 {/* Descriptive evaluation guide */}
                 {q.evaluationGuide && (
                   <Box sx={{ mt: 2, p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
-                    <Typography variant="caption" fontWeight={700} color="#1e40af" display="block">
+                    <Typography variant="caption" fontWeight={700} color="var(--rbg-text-accent)" display="block">
                       TRAINER EVALUATION CRITERIA
                     </Typography>
                     <Typography variant="body2" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>
@@ -245,7 +245,7 @@ export const ExamPreviewPage: React.FC = () => {
                 {/* Explanation */}
                 {q.explanation && (
                   <Box sx={{ mt: 1.5, p: 2, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2, borderLeft: '4px solid #3b82f6' }}>
-                    <Typography variant="caption" fontWeight={700} color="#1d4ed8" display="block">
+                    <Typography variant="caption" fontWeight={700} color="var(--rbg-text-accent)" display="block">
                       EXPLANATION
                     </Typography>
                     <Typography variant="body2" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>

@@ -254,12 +254,13 @@ export const DashboardPage: React.FC = () => {
               disabled={loading}
               sx={{
                 bgcolor: 'var(--rbg-bg-surface)',
-                color: '#1e40af',
+                color: 'var(--rbg-text-primary)',
+                border: '1px solid var(--rbg-border-strong)',
                 fontWeight: 700,
                 textTransform: 'none',
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
-                '&:hover': { bgcolor: '#f0f9ff' },
+                '&:hover': { bgcolor: 'var(--rbg-bg-muted)' },
               }}
             >
               Refresh
@@ -323,7 +324,7 @@ export const DashboardPage: React.FC = () => {
                     value={summary.students.totalStudents}
                     subtitle={`Active: ${summary.students.activeStudents} | Inactive: ${summary.students.inactiveStudents}`}
                     icon={<PeopleIcon />}
-                    color="#1e40af"
+                    color="var(--rbg-text-accent)"
                     badge={`${summary.students.activeStudents} Active`}
                     onClick={() => navigate('/students')}
                   />
@@ -334,7 +335,7 @@ export const DashboardPage: React.FC = () => {
                     value={summary.students.activeStudents}
                     subtitle={`Placed: ${summary.students.placedStudents} | Completed: ${summary.students.completedStudents}`}
                     icon={<PeopleIcon />}
-                    color="#0284c7"
+                    color="var(--rbg-text-accent)"
                     onClick={() => navigate('/students')}
                   />
                 </Grid>
@@ -536,7 +537,7 @@ export const DashboardPage: React.FC = () => {
                           summary.courses.courseDistribution.map((cd) => (
                             <TableRow key={cd.courseId || cd.courseName} hover>
                               <TableCell sx={{ fontWeight: 600 }}>{cd.courseName}</TableCell>
-                              <TableCell align="right" sx={{ fontWeight: 700, color: '#1e40af' }}>
+                              <TableCell align="right" sx={{ fontWeight: 700, color: 'var(--rbg-text-accent)' }}>
                                 {cd.studentCount}
                               </TableCell>
                             </TableRow>
@@ -587,7 +588,7 @@ export const DashboardPage: React.FC = () => {
                               sx={{ cursor: 'pointer' }}
                               onClick={() => navigate('/batches')}
                             >
-                              <TableCell sx={{ fontWeight: 700, color: '#1e40af' }}>
+                              <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-accent)' }}>
                                 Batch #{b.batchNumber}
                               </TableCell>
                               <TableCell>{b.courseName}</TableCell>

@@ -200,7 +200,7 @@ export const StudentImportDialog: React.FC<StudentImportDialogProps> = ({
                   Choose Excel File
                 </Button>
                 {selectedFile && (
-                  <Typography variant="body2" fontWeight={600} color="#1e40af">
+                  <Typography variant="body2" fontWeight={600} color="var(--rbg-text-accent)">
                     {selectedFile.name} ({(selectedFile.size / 1024).toFixed(1)} KB)
                   </Typography>
                 )}

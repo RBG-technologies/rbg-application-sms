@@ -470,7 +470,7 @@ export const AdminMaterialsPage: React.FC = () => {
           <Card elevation={0} sx={{ border: '1px solid var(--rbg-border)', borderRadius: 2.5 }}>
             <CardContent sx={{ p: 2 }}>
               <Typography variant="caption" color="text.secondary" fontWeight={700}>STUDENT VIEWS</Typography>
-              <Typography variant="h4" fontWeight={800} color="#1e40af">{totalViewsCount}</Typography>
+              <Typography variant="h4" fontWeight={800} color="var(--rbg-text-accent)">{totalViewsCount}</Typography>
             </CardContent>
           </Card>
         </Grid>

@@ -48,11 +48,11 @@ export const StudentTimelineTab: React.FC<Props> = ({ studentId }) => {
   const getEventIcon = (type: string) => {
     switch (type) {
       case 'ENROLLMENT':
-        return <PersonAddIcon sx={{ color: '#2563eb' }} />;
+        return <PersonAddIcon sx={{ color: 'var(--rbg-text-accent)' }} />;
       case 'FEE_PAYMENT':
         return <PaymentsIcon sx={{ color: '#16a34a' }} />;
       case 'EXAM':
-        return <QuizIcon sx={{ color: '#0284c7' }} />;
+        return <QuizIcon sx={{ color: 'var(--rbg-text-accent)' }} />;
       case 'DOCUMENT_UPLOAD':
         return <DescriptionIcon sx={{ color: '#8b5cf6' }} />;
       case 'FOLLOW_UP':

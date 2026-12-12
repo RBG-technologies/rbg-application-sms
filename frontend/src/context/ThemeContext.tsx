@@ -150,6 +150,83 @@ export const ThemeModeProvider: React.FC<{ children: React.ReactNode }> = ({ chi
                     '&:hover .MuiOutlinedInput-notchedOutline': {
                       borderColor: '#475569',
                     },
+                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                      borderColor: '#94a3b8',
+                    },
+                  }
+                : {}),
+            },
+          },
+        },
+        MuiButton: {
+          styleOverrides: {
+            containedPrimary: {
+              ...(dark
+                ? {
+                    backgroundColor: '#2563eb',
+                    color: '#ffffff',
+                    '&:hover': {
+                      backgroundColor: '#1d4ed8',
+                    },
+                  }
+                : {}),
+            },
+            outlinedPrimary: {
+              ...(dark
+                ? {
+                    color: '#e2e8f0',
+                    borderColor: '#334155',
+                    '&:hover': {
+                      borderColor: '#64748b',
+                      backgroundColor: 'rgba(148, 163, 184, 0.08)',
+                    },
+                  }
+                : {}),
+            },
+            textPrimary: {
+              ...(dark
+                ? {
+                    color: '#e2e8f0',
+                    '&:hover': {
+                      backgroundColor: 'rgba(148, 163, 184, 0.08)',
+                    },
+                  }
+                : {}),
+            },
+          },
+        },
+        MuiChip: {
+          styleOverrides: {
+            outlinedPrimary: {
+              ...(dark
+                ? {
+                    color: '#cbd5e1',
+                    borderColor: '#334155',
+                  }
+                : {}),
+            },
+          },
+        },
+        MuiTab: {
+          styleOverrides: {
+            root: {
+              ...(dark
+                ? {
+                    color: '#94a3b8',
+                    '&.Mui-selected': {
+                      color: '#f8fafc',
+                    },
+                  }
+                : {}),
+            },
+          },
+        },
+        MuiTabs: {
+          styleOverrides: {
+            indicator: {
+              ...(dark
+                ? {
+                    backgroundColor: '#f8fafc',
                   }
                 : {}),
             },

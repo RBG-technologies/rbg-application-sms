@@ -98,7 +98,7 @@ export const MyExamsPage: React.FC = () => {
       {/* In-Progress Attempts (Resume Banner) */}
       {inProgressExams.length > 0 && (
         <Box mb={4}>
-          <Typography variant="subtitle1" fontWeight={700} color="#0284c7" mb={1.5}>
+          <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-accent)" mb={1.5}>
             In-Progress Attempts
           </Typography>
           <Grid container spacing={2}>
@@ -173,7 +173,7 @@ export const MyExamsPage: React.FC = () => {
                     <Chip
                       label={exam.examType.replace(/_/g, ' ')}
                       size="small"
-                      sx={{ bgcolor: 'var(--rbg-bg-soft-blue)', color: '#1e40af', fontWeight: 600 }}
+                      sx={{ bgcolor: 'var(--rbg-bg-soft-blue)', color: 'var(--rbg-text-accent)', fontWeight: 600 }}
                     />
                     <Chip label="AVAILABLE" size="small" color="success" sx={{ fontWeight: 700 }} />
                   </Stack>
@@ -310,7 +310,7 @@ export const MyExamsPage: React.FC = () => {
               </Typography>
 
               <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: 'var(--rbg-bg-subtle)', mb: 2 }}>
-                <Typography variant="subtitle1" fontWeight={700} color="#1e40af">
+                <Typography variant="subtitle1" fontWeight={700} color="var(--rbg-text-accent)">
                   {selectedExam.examName}
                 </Typography>
                 <Typography variant="caption" color="text.secondary" display="block" mt={0.5}>

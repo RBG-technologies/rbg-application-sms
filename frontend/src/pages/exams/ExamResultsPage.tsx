@@ -188,7 +188,7 @@ export const ExamResultsPage: React.FC = () => {
             <Typography variant="caption" color="text.secondary" display="block">
               ATTEMPTED
             </Typography>
-            <Typography variant="h5" fontWeight={800} color="#1e40af">
+            <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)">
               {summary.attemptedCount}
             </Typography>
           </Paper>
@@ -228,7 +228,7 @@ export const ExamResultsPage: React.FC = () => {
             <Typography variant="caption" color="text.secondary" display="block">
               AVERAGE %
             </Typography>
-            <Typography variant="h5" fontWeight={800} color="#1e40af">
+            <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)">
               {summary.averagePercentage}%
             </Typography>
           </Paper>
@@ -263,7 +263,7 @@ export const ExamResultsPage: React.FC = () => {
             {summary.studentResults.map((student) => (
               <TableRow key={student.studentId} hover>
                 <TableCell>
-                  <Typography variant="body2" fontWeight={700} color="#1e40af">
+                  <Typography variant="body2" fontWeight={700} color="var(--rbg-text-accent)">
                     {student.studentCode}
                   </Typography>
                 </TableCell>

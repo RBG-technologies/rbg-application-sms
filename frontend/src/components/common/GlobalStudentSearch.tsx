@@ -89,7 +89,7 @@ export const GlobalStudentSearch: React.FC = () => {
             border: '1px solid var(--rbg-border-strong)',
             bgcolor: 'var(--rbg-bg-subtle)',
             '&:focus-within': {
-              borderColor: '#1e40af',
+              borderColor: 'var(--rbg-text-accent)',
               bgcolor: 'var(--rbg-bg-surface)',
               boxShadow: '0 0 0 2px rgba(30, 64, 175, 0.1)',
             },
@@ -160,7 +160,7 @@ export const GlobalStudentSearch: React.FC = () => {
                             fontSize: '0.7rem',
                             fontWeight: 700,
                             bgcolor: 'var(--rbg-bg-soft-blue)',
-                            color: '#1e40af',
+                            color: 'var(--rbg-text-accent)',
                           }}
                         />
                       </Stack>

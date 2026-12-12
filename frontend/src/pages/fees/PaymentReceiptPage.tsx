@@ -117,7 +117,7 @@ export const PaymentReceiptPage: React.FC = () => {
         {/* Receipt Header */}
         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ pb: 3 }}>
           <Stack direction="row" spacing={1.5} alignItems="center">
-            <SchoolIcon sx={{ fontSize: 44, color: '#1e40af' }} />
+            <SchoolIcon sx={{ fontSize: 44, color: 'var(--rbg-text-accent)' }} />
             <Box>
               <Typography variant="h4" fontWeight={900} letterSpacing={0.5} color="var(--rbg-text-primary)">
                 RBG TECHNOLOGIES
@@ -132,7 +132,7 @@ export const PaymentReceiptPage: React.FC = () => {
           </Stack>
 
           <Box sx={{ textAlign: 'right' }}>
-            <Typography variant="h5" fontWeight={800} color="#1e40af">
+            <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)">
               FEE RECEIPT
             </Typography>
             <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-secondary)" sx={{ mt: 0.5 }}>

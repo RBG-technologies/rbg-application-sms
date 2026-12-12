@@ -518,7 +518,7 @@ export const StudentDetailsPage: React.FC = () => {
                   <Typography variant="caption" color="text.secondary">
                     STUDENT ID
                   </Typography>
-                  <Typography variant="h6" fontWeight={800} color="#1e40af">
+                  <Typography variant="h6" fontWeight={800} color="var(--rbg-text-accent)">
                     {student.studentCode}
                   </Typography>
                 </CardContent>
@@ -589,7 +589,7 @@ export const StudentDetailsPage: React.FC = () => {
                     <Typography variant="caption" display="block" color="text.secondary">
                       Attendance
                     </Typography>
-                    <Typography variant="subtitle2" fontWeight={800} color="#1e40af">
+                    <Typography variant="subtitle2" fontWeight={800} color="var(--rbg-text-accent)">
                       {attSummary ? `${attSummary.attendancePercentage}%` : '100%'}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -613,7 +613,7 @@ export const StudentDetailsPage: React.FC = () => {
                     <Typography variant="caption" display="block" color="text.secondary">
                       Examinations
                     </Typography>
-                    <Typography variant="subtitle2" fontWeight={800} color="#1e40af">
+                    <Typography variant="subtitle2" fontWeight={800} color="var(--rbg-text-accent)">
                       {examPerformance ? `${examPerformance.averagePercentage}% Avg` : 'Active'}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -853,7 +853,7 @@ export const StudentDetailsPage: React.FC = () => {
                 <Typography variant="caption" color="text.secondary">
                   COURSE NAME
                 </Typography>
-                <Typography variant="body1" fontWeight={700} color="#1e40af">
+                <Typography variant="body1" fontWeight={700} color="var(--rbg-text-accent)">
                   {student.courseName}
                 </Typography>
               </Grid>
@@ -933,10 +933,10 @@ export const StudentDetailsPage: React.FC = () => {
             </Grid>
             <Grid item xs={12} sm={2.4}>
               <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2 }}>
-                <Typography variant="caption" color="#1e40af" fontWeight={600}>
+                <Typography variant="caption" color="var(--rbg-text-accent)" fontWeight={600}>
                   ATTENDANCE %
                 </Typography>
-                <Typography variant="h5" fontWeight={800} color="#1e40af" mt={0.5}>
+                <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)" mt={0.5}>
                   {attSummary ? `${attSummary.attendancePercentage}%` : '100%'}
                 </Typography>
               </Paper>
@@ -1049,7 +1049,7 @@ export const StudentDetailsPage: React.FC = () => {
                   <Typography variant="caption" color="text.secondary">
                     AVERAGE SCORE
                   </Typography>
-                  <Typography variant="h5" fontWeight={800} color="#1e40af">
+                  <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)">
                     {examPerformance ? `${examPerformance.averagePercentage}%` : '0%'}
                   </Typography>
                 </CardContent>

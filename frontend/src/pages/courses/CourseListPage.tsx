@@ -544,7 +544,7 @@ export const CourseListPage: React.FC = () => {
               <Typography variant="caption" color="text.secondary">
                 COURSE NAME
               </Typography>
-              <Typography variant="h6" fontWeight={700} color="#1e40af">
+              <Typography variant="h6" fontWeight={700} color="var(--rbg-text-accent)">
                 {detailCourse.courseName}
               </Typography>
             </Box>

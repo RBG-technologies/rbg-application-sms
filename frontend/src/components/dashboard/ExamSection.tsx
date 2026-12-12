@@ -108,7 +108,7 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
                 <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 2 }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
                     <Typography variant="body2" color="text.secondary">Completed / Evaluated</Typography>
-                    <Typography variant="subtitle2" fontWeight={700} color="#1e40af">{summary?.completedExams || 0}</Typography>
+                    <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-accent)">{summary?.completedExams || 0}</Typography>
                   </Stack>
                 </Paper>
 
@@ -215,7 +215,7 @@ export const ExamSection: React.FC<ExamSectionProps> = ({
                           sx={{ cursor: 'pointer' }}
                           onClick={() => navigate(`/students/${s.studentId}`)}
                         >
-                          <TableCell sx={{ fontWeight: 700, color: '#1e40af' }}>{s.studentCode}</TableCell>
+                          <TableCell sx={{ fontWeight: 700, color: 'var(--rbg-text-accent)' }}>{s.studentCode}</TableCell>
                           <TableCell sx={{ fontWeight: 600 }}>{s.studentName}</TableCell>
                           <TableCell>{s.examName}</TableCell>
                           <TableCell align="right">{s.score}</TableCell>

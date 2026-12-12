@@ -143,7 +143,7 @@ export const EvaluateAttemptPage: React.FC = () => {
                 <Typography variant="caption" color="text.secondary" display="block">
                   CURRENT SCORE
                 </Typography>
-                <Typography variant="h6" fontWeight={800} color="#1e40af">
+                <Typography variant="h6" fontWeight={800} color="var(--rbg-text-accent)">
                   {details.score != null ? `${details.score} / ${details.maxMarks}` : `-- / ${details.maxMarks}`}
                 </Typography>
               </Paper>
@@ -210,7 +210,7 @@ export const EvaluateAttemptPage: React.FC = () => {
                   {/* Evaluation Guide if present */}
                   {item.evaluationGuide && (
                     <Box sx={{ mb: 2.5, p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
-                      <Typography variant="caption" fontWeight={700} color="#1e40af" display="block">
+                      <Typography variant="caption" fontWeight={700} color="var(--rbg-text-accent)" display="block">
                         TRAINER EVALUATION CRITERIA
                       </Typography>
                       <Typography variant="body2" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>

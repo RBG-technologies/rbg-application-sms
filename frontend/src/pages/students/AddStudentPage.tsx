@@ -586,11 +586,11 @@ export const AddStudentPage: React.FC = () => {
           {createdStudent && (
             <Stack spacing={2}>
               <Box sx={{ p: 2.5, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2.5, border: '2px dashed #3b82f6' }}>
-                <Typography variant="caption" color="#1e40af" fontWeight={600} letterSpacing={0.5}>
+                <Typography variant="caption" color="var(--rbg-text-accent)" fontWeight={600} letterSpacing={0.5}>
                   GENERATED STUDENT CODE
                 </Typography>
                 <Stack direction="row" alignItems="center" justifyContent="center" spacing={1} mt={0.5}>
-                  <Typography variant="h4" fontWeight={800} color="#1e40af">
+                  <Typography variant="h4" fontWeight={800} color="var(--rbg-text-accent)">
                     {createdStudent.studentCode}
                   </Typography>
                   <Tooltip title={copied ? 'Copied!' : 'Copy Code'}>
@@ -605,7 +605,7 @@ export const AddStudentPage: React.FC = () => {
                 <Chip
                   label={`${createdStudent.courseName} | Batch #${createdStudent.batchNumber}`}
                   size="small"
-                  sx={{ mt: 1, bgcolor: 'var(--rbg-bg-soft-blue)', color: '#1e40af', fontWeight: 600 }}
+                  sx={{ mt: 1, bgcolor: 'var(--rbg-bg-soft-blue)', color: 'var(--rbg-text-accent)', fontWeight: 600 }}
                 />
               </Box>
 

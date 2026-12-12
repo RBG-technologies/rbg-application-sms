@@ -132,7 +132,7 @@ export const QuestionBankPage: React.FC = () => {
   const getTypeChip = (type: QuestionType) => {
     switch (type) {
       case 'MCQ_SINGLE':
-        return <Chip label="MCQ Single" size="small" sx={{ bgcolor: '#e0f2fe', color: '#0284c7', fontWeight: 600 }} />;
+        return <Chip label="MCQ Single" size="small" sx={{ bgcolor: '#e0f2fe', color: 'var(--rbg-text-accent)', fontWeight: 600 }} />;
       case 'MCQ_MULTIPLE':
         return <Chip label="MCQ Multiple" size="small" sx={{ bgcolor: '#e0e7ff', color: '#4338ca', fontWeight: 600 }} />;
       case 'TRUE_FALSE':
@@ -490,7 +490,7 @@ export const QuestionBankPage: React.FC = () => {
 
               {previewQuestion.evaluationGuide && (
                 <Box sx={{ mt: 2.5, p: 2, bgcolor: 'var(--rbg-bg-subtle)', borderRadius: 2, borderLeft: '4px solid #1e40af' }}>
-                  <Typography variant="caption" fontWeight={700} color="#1e40af" display="block">
+                  <Typography variant="caption" fontWeight={700} color="var(--rbg-text-accent)" display="block">
                     EVALUATION GUIDE (TRAINER)
                   </Typography>
                   <Typography variant="body2" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>
@@ -501,7 +501,7 @@ export const QuestionBankPage: React.FC = () => {
 
               {previewQuestion.explanation && (
                 <Box sx={{ mt: 2, p: 2, bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2, borderLeft: '4px solid #3b82f6' }}>
-                  <Typography variant="caption" fontWeight={700} color="#1d4ed8" display="block">
+                  <Typography variant="caption" fontWeight={700} color="var(--rbg-text-accent)" display="block">
                     EXPLANATION
                   </Typography>
                   <Typography variant="body2" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>

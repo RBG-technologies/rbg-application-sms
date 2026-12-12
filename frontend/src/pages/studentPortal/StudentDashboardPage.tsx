@@ -105,10 +105,10 @@ export const StudentDashboardPage: React.FC = () => {
         >
           <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2}>
             <Box>
-              <Typography variant="subtitle2" fontWeight={700} color="#1e3a8a">
+              <Typography variant="subtitle2" fontWeight={700} color="var(--rbg-text-accent)">
                 Super Admin Preview Mode — Student Learning Portal
               </Typography>
-              <Typography variant="caption" color="#1e40af">
+              <Typography variant="caption" color="var(--rbg-text-accent)">
                 {overview.previewStudents && overview.previewStudents.length > 0
                   ? 'Select any student below to preview their dashboard, assigned materials, attendance, and classes.'
                   : 'Enroll a student in Students -> Add Student to preview live student portal data.'}
@@ -173,7 +173,14 @@ export const StudentDashboardPage: React.FC = () => {
               variant="contained"
               size="small"
               onClick={() => navigate(overview.previewMode && overview.studentId ? `/materials?studentId=${overview.studentId}` : '/materials')}
-              sx={{ bgcolor: 'var(--rbg-bg-surface)', color: '#1e40af', fontWeight: 700, textTransform: 'none', '&:hover': { bgcolor: 'var(--rbg-bg-muted)' } }}
+              sx={{
+                bgcolor: 'var(--rbg-bg-surface)',
+                color: 'var(--rbg-text-primary)',
+                border: '1px solid var(--rbg-border-strong)',
+                fontWeight: 700,
+                textTransform: 'none',
+                '&:hover': { bgcolor: 'var(--rbg-bg-muted)' },
+              }}
             >
               Browse Materials
             </Button>
@@ -231,7 +238,7 @@ export const StudentDashboardPage: React.FC = () => {
             <CardContent sx={{ p: 2.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
                 <Typography variant="caption" fontWeight={700} color="text.secondary">UPCOMING EXAMS</Typography>
-                <QuizIcon sx={{ color: '#0284c7' }} fontSize="small" />
+                <QuizIcon sx={{ color: 'var(--rbg-text-accent)' }} fontSize="small" />
               </Stack>
               <Typography variant="h4" fontWeight={800} color="var(--rbg-text-primary)">
                 {overview.upcomingExamsCount}

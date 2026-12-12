@@ -536,10 +536,10 @@ export const AttendancePage: React.FC = () => {
             </Grid>
             <Grid item xs={12} sm={2.4}>
               <Paper variant="outlined" sx={{ p: 2, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-blue)', borderRadius: 2 }}>
-                <Typography variant="caption" color="#1e40af" fontWeight={600}>
+                <Typography variant="caption" color="var(--rbg-text-accent)" fontWeight={600}>
                   ATTENDANCE %
                 </Typography>
-                <Typography variant="h5" fontWeight={800} color="#1e40af" mt={0.5}>
+                <Typography variant="h5" fontWeight={800} color="var(--rbg-text-accent)" mt={0.5}>
                   {attendancePercentage}%
                 </Typography>
               </Paper>

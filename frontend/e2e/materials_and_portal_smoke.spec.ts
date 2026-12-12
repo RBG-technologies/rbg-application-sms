@@ -239,6 +239,10 @@ test('Super Admin /materials-admin and /staff-learning-hub render cleanly withou
     const toolbar = img?.closest('.MuiToolbar-root');
     return toolbar ? getComputedStyle(toolbar).backgroundColor : '';
   })).toBe('rgb(15, 23, 42)');
+  await expect.poll(() => page.evaluate(() => {
+    const chip = Array.from(document.querySelectorAll('.MuiChip-label')).find(el => el.textContent === 'SUPER_ADMIN');
+    return chip ? getComputedStyle(chip).color : '';
+  })).toBe('rgb(241, 245, 249)');
   await page.reload({ waitUntil: 'networkidle' });
   await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('dark');
   await page.getByRole('button', { name: 'toggle color mode' }).click();

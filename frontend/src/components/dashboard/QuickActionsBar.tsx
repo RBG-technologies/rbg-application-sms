@@ -99,9 +99,9 @@ export const QuickActionsBar: React.FC = () => {
                 borderColor: 'var(--rbg-border-strong)',
                 color: 'var(--rbg-text-heading)',
                 '&:hover': {
-                  borderColor: '#1e40af',
+                  borderColor: 'var(--rbg-text-accent)',
                   bgcolor: 'var(--rbg-bg-soft-blue)',
-                  color: '#1e40af',
+                  color: 'var(--rbg-text-accent)',
                 },
               }}
             >

@@ -161,7 +161,7 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
           <Chip label="P: Present" size="small" sx={{ bgcolor: 'var(--rbg-bg-soft-green)', color: '#166534', fontWeight: 600 }} />
           <Chip label="A: Absent" size="small" sx={{ bgcolor: '#fee2e2', color: '#991b1b', fontWeight: 600 }} />
           <Chip label="L: Leave" size="small" sx={{ bgcolor: '#fef3c7', color: '#92400e', fontWeight: 600 }} />
-          <Chip label="S: Sunday" size="small" sx={{ bgcolor: '#e0f2fe', color: '#0369a1', fontWeight: 600 }} />
+          <Chip label="S: Sunday" size="small" sx={{ bgcolor: '#e0f2fe', color: 'var(--rbg-text-accent)', fontWeight: 600 }} />
           <Chip label="H: Holiday" size="small" sx={{ bgcolor: '#f3e8ff', color: '#6b21a8', fontWeight: 600 }} />
           <Chip label="NC: No Class" size="small" sx={{ bgcolor: 'var(--rbg-bg-muted)', color: '#64748b', fontWeight: 600 }} />
         </Stack>
@@ -192,7 +192,7 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
             <Grid item xs={6} sm={3} md={1.5}>
               <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-subtle)' }}>
                 <Typography variant="caption" color="text.secondary">Sundays</Typography>
-                <Typography variant="h6" fontWeight={700} color="#0369a1">{matrixData.overallSummary.sundays}</Typography>
+                <Typography variant="h6" fontWeight={700} color="var(--rbg-text-accent)">{matrixData.overallSummary.sundays}</Typography>
               </Paper>
             </Grid>
             <Grid item xs={6} sm={3} md={1.5}>
@@ -216,7 +216,7 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
             <Grid item xs={12} sm={6} md={2}>
               <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', bgcolor: 'var(--rbg-bg-soft-blue)' }}>
                 <Typography variant="caption" color="text.secondary">Overall %</Typography>
-                <Typography variant="h6" fontWeight={800} color="#1e40af">
+                <Typography variant="h6" fontWeight={800} color="var(--rbg-text-accent)">
                   {matrixData.overallSummary.attendancePercentage}%
                 </Typography>
               </Paper>
@@ -301,7 +301,7 @@ export const MonthlyMatrixView: React.FC<MonthlyMatrixViewProps> = ({
                       <TableCell align="center" sx={{ fontWeight: 700, color: 'warning.main' }}>
                         {student.leaveCount}
                       </TableCell>
-                      <TableCell align="center" sx={{ fontWeight: 800, color: '#1e40af' }}>
+                      <TableCell align="center" sx={{ fontWeight: 800, color: 'var(--rbg-text-accent)' }}>
                         {student.attendancePercentage}%
                       </TableCell>
                     </TableRow>
